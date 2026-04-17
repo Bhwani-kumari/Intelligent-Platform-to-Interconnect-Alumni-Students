@@ -1,0 +1,1431 @@
+.top-bar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+.top-bar-link {
+  background-color: #f5067d;
+  color: white;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+#language-switcher {
+  padding: 4px 2px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fc037f;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4);
+}
+
+
+.modal-content {
+  background-color: hsl(0, 0%, 100%);
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 10px;
+  position: relative;
+}
+
+.close-button {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* =========================
+   LOGIN PAGE
+========================= */
+.dashboard-image {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.login-body {
+  margin: 0;
+  height: 120vh;
+  background-image: url("/static/images/login.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.login-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Re-added background-color for overlay */
+  z-index: 1;
+}
+
+.login-container {
+  text-align: center;
+  padding-top: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.project-title {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #f3047b;
+  margin-bottom: 40px;
+  background: rgba(255,255,255,0.75);
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 10px;
+}
+
+.login-card {
+  background: rgba(255,255,255,0.95);
+  width: 350px;
+  padding: 30px;
+  margin: auto;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.login-card h2 {
+  margin: 0;
+  color: #ff037d;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #fa027e;
+  color: #ffffff;
+}
+
+.login-card button:hover {
+  background-color: #fa027a;
+}
+
+/* =========================
+   REGISTER PAGE
+========================= */
+.register-body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url("/static/images/login.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  position: relative;
+}
+
+.register-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.box-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+}
+
+.box {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #fd0380;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+#create-account-box {
+  color: white;
+}
+
+.delete-account-box {
+  color: white;
+}
+
+.register-container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 600px; /* Adjust width as needed */
+  margin-top: 80px;
+}
+
+.register-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.register-card h2 {
+  margin: 0 0 10px;
+  color: #fc027b;
+  text-align: center;
+}
+
+.register-card .subtitle {
+  text-align: center;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+#registerForm input,
+#registerForm select,
+#registerForm textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px; /* Add some space between fields */
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+#registerForm button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #ff0281;
+  color: #ffffff;
+}
+
+/* =========================
+   DOCUMENT PAGE
+========================= */
+@keyframes starMove {
+  from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+  to {background-position: 0 600px, 40px 660px, 130px 870px, 70px 700px;}
+}
+
+.doc-body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #000;
+  background-image: 
+      radial-gradient(white, rgba(255,255,255,.2) 4px, transparent 6px),
+      radial-gradient(white, rgba(255,255,255,.15) 3px, transparent 5px),
+      radial-gradient(white, rgba(255,255,255,.1) 4px, transparent 6px),
+      radial-gradient(rgba(255,255,255,0.8), rgba(255,255,255,.1) 2px, transparent 3px);
+  background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+  animation: starMove 20s linear infinite;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.doc-container {
+  background: #ffffff;
+  width: 440px;
+  padding: 20px 30px 35px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* Header inside ground */
+.doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.doc-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #f7037d;
+  margin: 0;
+}
+
+.icon-btn {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fd0280;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 50%;
+}
+
+.icon-btn:hover {
+  background-color: #e5e7eb;
+}
+
+.doc-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+  margin: 12px 0 20px;
+}
+
+.doc-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #374151;
+  margin: 12px 0 6px;
+}
+
+.doc-form input,
+.doc-form select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+.doc-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #f5077e;
+  color: #ffffff;
+}
+
+.doc-form button:hover {
+  background-color: #f70479;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+.dash-body {
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: #fc0580;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: relative;
+  transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar.collapsed .logo,
+.sidebar.collapsed .menu li,
+.sidebar.collapsed .logout-btn {
+  display: none;
+}
+
+/* Toggle */
+.toggle-btn {
+  position: absolute;
+  right: -20px;
+  top: 25px;
+  background: linear-gradient(135deg, #cf02f8, #fd0581);
+  color: #fc0781;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+.sidebar.collapsed .toggle-btn {
+  transform: rotate(180deg);
+}
+
+/* Logo */
+.logo {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+/* Menu */
+.menu {
+  list-style: none;
+  padding: 0;
+  flex: 1;
+}
+
+.menu li {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.menu li:hover {
+  background: #f0f0f0;
+}
+
+/* Logout */
+.logout-btn {
+  background: #ffffff;
+  color: #f5057d;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  position: relative;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* College background */
+.main-bg {
+  height: 100vh;
+  background-image: url("images/alumni-management.png");
+  background-size: cover;
+  background-position: center 70%;
+  background-repeat: no-repeat;
+}
+
+.main-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+}
+
+.content {
+  display: none;
+  position: relative;
+  z-index: 1;
+  padding: 40px;
+}
+
+.content.active {
+  display: block;
+}
+
+.center-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.center-content h1 {
+  font-size: 50px;
+  color: white;
+  letter-spacing: 5px;
+}
+
+.center-content h2 {
+  margin-top: 20px;
+  font-size: 26px;
+  color: white;
+  letter-spacing: 3px;
+}
+/* Sidebar menu link text white */
+.menu li a {
+  color: #f5057d;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Hover effect (optional but professional) */
+.menu li a:hover {
+  color: #f5057d;
+}
+/* LANGUAGE BUTTON STYLE */
+.language-box {
+  padding: 10px;
+  text-align: center;
+}
+
+#languageSelect {
+  width: 100%;
+  padding: 6px;
+  background: white;   /* 👈 WHITE BACKGROUND */
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 14px;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#f4f7fb;
+}
+
+/* TOP BAR RIGHT */
+.top-bar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:12px 25px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  z-index:1000;
+}
+
+.right-bar{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+}
+
+.top-bar select{
+  padding:8px 12px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.create-btn{
+  background:#f5047d;
+  color:white;
+  border:none;
+  padding:8px 18px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* PAGE */
+.page-wrapper{
+  margin-top:120px;
+  text-align:center;
+}
+
+.page-header h1{
+  color:#f0047a;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:2000;
+}
+
+.modal-content{
+  background:white;
+  width:350px;
+  margin:120px auto;
+  padding:25px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.modal-content input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.modal-content button{
+  background:#f8037e;
+  color:white;
+  padding:8px 16px;
+  border:none;
+  border-radius:6px;
+  margin-top:8px;
+  cursor:pointer;
+}
+
+.close{
+  float:right;
+  font-size:22px;
+  cursor:pointer;
+}
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#f4f7fb;
+  color:#333;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+  position:fixed;
+  top:0;
+  right:0;
+  width:100%;
+  padding:12px 25px;
+  background:#ffffff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  z-index:1000;
+}
+
+.right-bar{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+}
+
+.top-bar select{
+  padding:8px 12px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  background:#fff;
+}
+
+.create-btn{
+  background:#f1047b;
+  color:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.create-btn:hover{
+  background:#f00576;
+}
+
+/* ================= PAGE HEADER ================= */
+.page-header{
+  margin-top:110px;
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.page-header h1{
+  color:#f0057a;
+  font-size:32px;
+}
+
+.page-header p{
+  color:#555;
+  margin-top:6px;
+}
+
+/* ================= CARD ================= */
+.card{
+  max-width:1100px;
+  margin:20px auto;
+  background:#ffffff;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* ================= FORM ================= */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:15px;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  border-radius:7px;
+  border:1px solid #ccc;
+}
+
+.label{
+  display:block;
+  margin:12px 0 6px;
+  font-weight:600;
+}
+
+/* ================= SKILLS ================= */
+.skills-box{
+  background:#f9fafc;
+  padding:15px;
+  border-radius:10px;
+  margin-top:6px;
+}
+
+.skills-box label{
+  display:inline-block;
+  margin-right:15px;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+/* ================= BUTTONS ================= */
+.primary-btn{
+  background:#f8057f;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  border-radius:7px;
+  margin-top:18px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.primary-btn:hover{
+  background:#fd057d;
+}
+
+/* ================= RESULT ================= */
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:18px;
+}
+
+.alumni-card{
+  border:1px solid #ddd;
+  padding:18px;
+  border-radius:12px;
+  background:#fafafa;
+  transition:0.3s;
+}
+
+.alumni-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.alumni-card h3{
+  color:#f7067e;
+  margin-bottom:6px;
+}
+
+.no-result{
+  text-align:center;
+  color:#888;
+}
+
+/* ================= MODAL ================= */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:3000;
+}
+
+.big-modal{
+  width:420px;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.modal-content{
+  background:#ffffff;
+  margin:60px auto;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  text-align:center;
+}
+
+.modal-content h2{
+  color:#f8057f;
+}
+
+.subtext{
+  font-size:13px;
+  color:#666;
+  margin-bottom:12px;
+}
+
+.modal-content input,
+.modal-content select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:7px;
+  border:1px solid #ccc;
+}
+
+.modal-content button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:7px;  background:#f8037e;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.modal-content button:hover{
+  background:#fa027a;
+}
+
+.close{
+  float:right;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* =========================
+   TOP BAR TOGGLE
+========================= */
+.top-bar-toggle-btn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #f5067d;
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1001;
+  border: none;
+}
+
+.top-bar.hidden {
+  display: none;
+}
+
+.box-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.box {
+  padding: 20px 40px;
+  border-radius: 10px;
+  background: #f5067d;;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+#create-account-box {
+  background-color: #f5067d;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#create-account-box img {
+  border-radius: 8px;
+}
+
+.delete-account-box {
+  color: white;
+}
+
+.back-button {
+  background-color: #f5067d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.close-btn-form {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+
+.close-btn-form:hover {
+  color: #f5067d;
+}
+
+/* Enhancements for forms (register and update profile) */
+.register-card {
+  max-height: 90vh; /* Allow scrolling within the card if content overflows */
+  overflow-y: auto;
+  position: relative; /* Ensure absolute positioning of child elements like back/close buttons */
+}
+
+.register-card {
+  max-height: 90vh; /* Allow scrolling within the card if content overflows */
+  overflow-y: auto;
+  position: relative; /* Ensure absolute positioning of child elements like back/close buttons */
+}
+
+#skills {
+  min-height: 120px; /* Make more skill options visible by default */
+}
+
+/* Custom Multi-Select for Skills */
+.custom-multi-select {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px; /* Matches other form fields */
+}
+
+.selected-skills-display {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* Ensure consistent height */
+  box-sizing: border-box; /* Include padding and border in element's total width and height */
+  color: #6c757d; /* Placeholder-like color */
+}
+
+.selected-skills-display.has-selection {
+  color: #333; /* Text color when selections are made */
+}
+
+.selected-skills-display:focus {
+  border-color: #f5067d; /* Highlight on focus */
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(245, 6, 125, 0.25);
+}
+
+.checkboxes-dropdown {
+  position: absolute;
+  top: 100%; /* Position below the display element */
+  left: 0;
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #fff;
+  z-index: 100; /* Ensure it's above other content */
+  display: none; /* Hidden by default */
+  max-height: 200px; /* Limit height and add scroll */
+  overflow-y: auto;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  padding: 10px 0; /* Padding inside the dropdown */
+}
+
+.custom-multi-select-option {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none; /* Prevent text selection on option */
+}
+
+.custom-multi-select-option:hover {
+  background-color: #f0f0f0;
+}
+
+.custom-multi-select-option input[type="checkbox"] {
+  margin-right: 10px;
+  width: auto; /* Override default input width */
+  margin-bottom: 0; /* Override default input margin */
+}
+
+/* Ensure form-row inputs don't override new custom-multi-select styles */
+#registerForm input,
+#registerForm select:not([multiple]), /* Exclude the original skills select */
+#registerForm textarea {
+  /* Existing styles for regular inputs */
+}
+
+#registerForm .custom-multi-select .selected-skills-display,
+#registerForm .custom-multi-select .checkboxes-dropdown {
+    margin-bottom: 0; /* Remove extra margin from the wrapper */
+}
+
+/* OTP Section Styling */
+.otp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px; /* Consistent with other form fields */
+}
+
+.otp-section input[type='text'],
+.otp-section input[type='email'],
+.otp-section button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+.otp-button {
+  background-color: #f5067d; /* Matches other primary buttons */
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+.otp-button:hover {
+  background-color:#d0056a; /* Slightly darker on hover */
+}
+
+.otp-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+#otpInput {
+  text-align: center; /* Center the OTP input text */
+  font-size: 1.1em;
+  letter-spacing: 2px;
+}
+
+#otpStatusMsg {
+  margin-top: 5px;
+  font-size: 0.9em;
+  text-align: center;
+  color: #6c757d; /* Default text color */
+}
+/* Success Message Balloon */
+.success-balloon {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);    background-color: #f5067d; /* Green for success */
+    color: white;
+    padding: 15px 30px;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999; /* Ensure it's on top */
+    display: none; /* Hidden by default */
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.success-balloon.show {
+    opacity: 1;
+}
+
+/* ================= STAR BACKGROUND FOR ACCOUNT MODAL ================= */
+@keyframes starMove {
+  from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+  to {background-position: 0 600px, 40px 660px, 130px 870px, 70px 700px;}
+}
+
+#accountModal {
+  background-color: #000;
+  background-image: 
+      radial-gradient(white, rgba(255,255,255,.2) 4px, transparent 6px),
+      radial-gradient(white, rgba(255,255,255,.15) 3px, transparent 5px),
+      radial-gradient(white, rgba(255,255,255,.1) 4px, transparent 6px),
+      radial-gradient(rgba(255,255,255,0.8), rgba(255,255,255,.1) 2px, transparent 3px);
+  background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+  animation: starMove 20s linear infinite;
+}
+
+#accountModal .modal-content {
+  background-color: white;
+  color: #333;
+  border: 1px solid #f5067d;
+  box-shadow: 0 0 25px rgba(245, 6, 125, 0.4);
+  
+  /* Center the modal content vertically and horizontally */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: 90%;
+  max-width: 450px;
+}
+
+#accountModal h2 {
+  color: #f5067d;
+  text-shadow: 0 0 5px rgba(245, 6, 125, 0.5);
+}
+
+#accountModal .subtext {
+  color: #666;
+}
+
+#accountModal input, 
+#accountModal select {
+  background-color: white;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+#accountModal input:focus, 
+#accountModal select:focus {
+  border-color: #f5067d;
+  outline: none;
+}
+
+#accountModal .close {
+  color: #333;
+  opacity: 0.8;
+}
+
+#accountModal .close:hover {
+  color: #f5067d;
+  opacity: 1;
+}
+
+/* ================= CHAT BOX SCROLLBAR ================= */
+/* Adds a scrollbar to the chat section so all messages can be seen */
+.chat-messages, .chat-box, .message-container, .chat-history, .msg-page {
+  overflow-y: auto !important;
+  height: 500px; /* Fixed height to ensure scrollbar appears */
+  padding-right: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #f5067d #f1f1f1;
+}
+
+.chat-messages::-webkit-scrollbar, .chat-box::-webkit-scrollbar, .message-container::-webkit-scrollbar, .chat-history::-webkit-scrollbar, .msg-page::-webkit-scrollbar {
+  width: 12px;
+}
+
+.chat-messages::-webkit-scrollbar-track, .chat-box::-webkit-scrollbar-track, .message-container::-webkit-scrollbar-track, .chat-history::-webkit-scrollbar-track, .msg-page::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb, .chat-box::-webkit-scrollbar-thumb, .message-container::-webkit-scrollbar-thumb, .chat-history::-webkit-scrollbar-thumb, .msg-page::-webkit-scrollbar-thumb {
+  background: #f5067d;
+  border-radius: 4px;
+}
+
+/* ================= GLOBAL PAGE SCROLLBAR ================= */
+/* Adds a pink scrollbar to the right side of the page so you can scroll up/down */
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f5067d;
+  border-radius: 8px;
+  border: 4px solid #f1f1f1; /* Creates padding around the thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d0056a;
+}
+
+/* Ensure the body allows scrolling */
+html, body {
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: #f5067d #f1f1f1;
+}
+
+/* ================= MAIN CONTENT SCROLLBAR ================= */
+.main-content::-webkit-scrollbar {
+  width: 16px;
+}
+.main-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.main-content::-webkit-scrollbar-thumb {
+  background: #f5067d;
+  border-radius: 8px;
+  border: 4px solid #f1f1f1;
+}
+.main-content::-webkit-scrollbar-thumb:hover {
+  background: #d0056a;
+}
+
+/* Document Modal Star Background */
+#document-modal {
+  background-color: #000;
+  background-image: 
+      radial-gradient(white, rgba(255,255,255,.2) 4px, transparent 6px),
+      radial-gradient(white, rgba(255,255,255,.15) 3px, transparent 5px),
+      radial-gradient(white, rgba(255,255,255,.1) 4px, transparent 6px),
+      radial-gradient(rgba(255,255,255,0.8), rgba(255,255,255,.1) 2px, transparent 3px);
+  background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+  animation: starMove 20s linear infinite;
+}
+
+/* ================= JOB POST FORM STYLES ================= */
+.job-post-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.job-post-card {
+    background: white;
+    width: 100%;
+    max-width: 900px;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.job-post-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;    height: 6px;
+    background: linear-gradient(90deg, #f5067d, #ff6b6b);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.job-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.job-header h2 {
+    color: #333;
+    font-size: 30px;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.job-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+.form-row-split {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row-split .form-group {
+    flex: 1;
+}
+
+.job-post-card .form-group {
+    margin-bottom: 20px;
+}
+
+.job-post-card label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.job-post-card input, 
+.job-post-card select, 
+.job-post-card textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.job-post-card input:focus, 
+.job-post-card select:focus, 
+.job-post-card textarea:focus {
+    border-color: #f5067d;
+    outline: none;
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(245, 6, 125, 0.15);
+}
+
+.readonly-input {
+    background-color: #e9ecef !important;
+    color: #6c757d !important;
+    cursor: not-allowed;
+    border-color: #e9ecef !important;
+}
+
+.submit-job-btn {
+    width: 100%;
+    padding: 16px;    background: linear-gradient(45deg, #f5067d, #ff5e62);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;    margin-top: 15px;
+    box-shadow: 0 10px 20px rgba(245, 6, 125, 0.3);
+}
+
+.submit-job-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(245, 6, 125, 0.4);
+}
+
+@media (max-width: 600px) {
+    .form-row-split {
+        flex-direction: column;
+        gap: 0;
+    }
+}

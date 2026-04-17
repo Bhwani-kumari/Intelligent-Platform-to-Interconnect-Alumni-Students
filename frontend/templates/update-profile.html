@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Your Profile</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body class="register-body">
+  <button class="top-bar-toggle-btn" onclick="toggleTopBar()">☰</button>
+  <div class="top-bar">
+    <div class="right-bar">
+      <a href="/dashboard" class="top-bar-link">Dashboard</a>
+      <a href="/profile-view" class="top-bar-link">Check Alumni Profile</a>
+      <select id="language-switcher" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+      </select>
+      <a href="#" id="logout-link" class="top-bar-link">Logout</a>
+    </div>
+  </div>
+
+  <div class="register-container">
+    <div class="register-card">
+      <button type="button" id="backButton" class="back-button">&larr; Back</button>
+      <span class="close-btn-form" id="closeFormButton">&times;</span>
+      <h2 id="registerTitle">Update Your Profile</h2>
+      <p class="subtitle" id="registerSubtitle">Update your profile information</p>
+
+      <form id="updateForm">
+        <div class="form-row">
+          <input type="text" id="fullName" placeholder="Full Name" required>
+          <input type="text" id="registrationNumber" placeholder="Registration Number" required>
+        </div>
+
+        <input type="text" id="collegeName" placeholder="College Name" required>
+        <input type="email" id="email" placeholder="Email Address" required readonly>
+
+        <label class="label" id="photoLabel">Upload Profile Photo</label>
+        <input type="file" id="profilePhoto" accept="image/*">
+
+        <label class="label" id="developerLabel">Developer Type / Domain</label>
+        <select id="developerType" required>
+          <option value="">Select Domain</option>
+          <option value="Web Development">Web Development</option>
+          <option value="AI / ML">AI / ML</option>
+          <option value="Data Science">Data Science</option>
+          <option value="Cyber Security">Cyber Security</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Mobile App Development">Mobile App Development</option>
+        </select>
+
+        <label class="label" id="skillsLabel">Skills</label>
+        <div class="custom-multi-select" id="skills-multi-select-container">
+            <div class="selected-skills-display" id="selectedSkillsDisplay" tabindex="0">Select Skills</div>
+            <div class="checkboxes-dropdown" id="skillsCheckboxesDropdown">
+                <!-- Checkboxes will be generated here by JavaScript -->
+            </div>
+            <select id="skills" multiple required style="display: none;">
+                <option value="Python">Python</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="React">React</option>
+                <option value="Node.js">Node.js</option>
+                <option value="AI">AI</option>
+                <option value="ML">ML</option>
+                <option value="Deep Learning">Deep Learning</option>
+                <option value="SQL">SQL</option>
+                <option value="Java">Java</option>
+                <option value="C++">C++</option>
+                <option value="C#">C#</option>
+                <option value="Go">Go</option>
+                <option value="Ruby">Ruby</option>
+                <option value="PHP">PHP</option>
+                <option value="Swift">Swift</option>
+                <option value="Kotlin">Kotlin</option>
+                <option value="TypeScript">TypeScript</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="Vue.js">Vue.js</option>
+                <option value="Angular">Angular</option>
+                <option value="Django">Django</option>
+                <option value="Flask">Flask</option>
+                <option value="Spring">Spring</option>
+                <option value=".NET">.NET</option>
+                <option value="AWS">AWS</option>
+                <option value="Azure">Azure</option>
+                <option value="Google Cloud">Google Cloud</option>
+                <option value="Docker">Docker</option>
+                <option value="Kubernetes">Kubernetes</option>
+                <option value="Git">Git</option>
+                <option value="MongoDB">MongoDB</option>
+                <option value="Figma">Figma</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Project Management">Project Management</option>
+            </select>
+        </div>
+
+        <label class="label" id="companyLabel">Current Company (Optional)</label>
+        <input type="text" id="company" placeholder="Company Name">
+
+        <label class="label" id="batchLabel">B.Tech Graduate Year</label>
+        <input type="date" id="batch" placeholder="e.g., 2020, 2021">
+
+        <label class="label" id="aboutLabel">About Yourself</label>
+        <textarea id="about" rows="3" placeholder="Tell us about yourself, your experience, achievements..."></textarea>
+
+        <label class="label" id="resumeLabel">Upload Your Resume</label>
+        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+
+        <button type="submit" id="submitButton">Save Changes</button>
+      </form>
+
+      <p id="statusMsg" style="margin-top: 15px; text-align: center;"></p>
+    </div>
+  </div>
+
+  <!-- Standard Footer (Inline Styles for Non-Tailwind Page) -->
+  <footer style="background-color: #111827; color: white; padding: 2.5rem 0; border-top: 4px solid #db2777; position: relative; z-index: 20; margin-top: 2.5rem; font-family: 'Segoe UI', sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+      
+      <!-- Brand -->
+      <div style="flex: 1 1 300px; text-align: left;">
+        <h3 style="font-size: 1.5rem; font-weight: bold; color: #ec4899; margin-bottom: 1rem;">ALUMNI PLATFORM</h3>
+        <p style="color: #9ca3af; font-size: 0.875rem; line-height: 1.6;">
+          Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div style="flex: 1 1 150px; text-align: left;">
+        <h4 style="font-size: 1.125rem; font-weight: bold; color: white; margin-bottom: 1rem; border-bottom: 2px solid #db2777; display: inline-block; padding-bottom: 4px;">Quick Links</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: #9ca3af;">
+          <li style="margin-bottom: 0.5rem;"><a href="/" style="color: #9ca3af; text-decoration: none;">Home</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/dashboard" style="color: #9ca3af; text-decoration: none;">Dashboard</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/jobs" style="color: #9ca3af; text-decoration: none;">Jobs & Internships</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/profile-view" style="color: #9ca3af; text-decoration: none;">Alumni Profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div style="flex: 1 1 150px; text-align: left;">
+        <h4 style="font-size: 1.125rem; font-weight: bold; color: white; margin-bottom: 1rem; border-bottom: 2px solid #db2777; display: inline-block; padding-bottom: 4px;">Support</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: #9ca3af;">
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Help Center</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Privacy Policy</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Terms of Service</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Developer -->
+      <div style="flex: 1 1 200px; text-align: right;">
+        <div style="font-size: 0.875rem; font-style: italic; color: #6b7280; margin-bottom: 0.25rem;">Designed & Developed by</div>
+        <div style="font-size: 2.25rem; color: #ec4899; font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+        <div style="font-size: 0.75rem; color: #4b5563; margin-top: 0.5rem;">© 2026 Alumni Portal Project</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const email = new URLSearchParams(window.location.search).get('email');
+      if (email) {
+        // Fetch user data and populate the form
+        // This part will be implemented later
+        console.log("Email found:", email);
+        document.getElementById("email").value = email;
+      }
+
+      // Initialize custom multi-select for skills
+      initializeCustomMultiSelect('skills', 'selectedSkillsDisplay', 'skillsCheckboxesDropdown');
+    });
+
+    const returnToDashboard = () => {
+        window.location.href = "/dashboard";
+    }
+
+    document.getElementById('backButton').addEventListener('click', returnToDashboard);
+    document.getElementById('closeFormButton').addEventListener('click', returnToDashboard);
+
+    document.getElementById("updateForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      handleUpdate(e);
+    });
+
+    function handleUpdate(e) {
+      const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+      const statusMsg = document.getElementById("statusMsg");
+      statusMsg.style.display = "block";
+      
+      const skillsSelect = document.getElementById("skills");
+      const selectedSkills = [...skillsSelect.options].filter(option => option.selected).map(option => option.value);
+
+      const formData = {
+        fullName: document.getElementById("fullName").value,
+        registrationNumber: document.getElementById("registrationNumber").value,
+        collegeName: document.getElementById("collegeName").value,
+        email: document.getElementById("email").value,
+        developerType: document.getElementById("developerType").value,
+        skills: selectedSkills,
+        company: document.getElementById("company").value,
+        batch: document.getElementById("batch").value,
+        about: document.getElementById("about").value
+      };
+
+      const profilePhoto = document.getElementById("profilePhoto").files[0];
+      const resumeFile = document.getElementById("resumeFile").files[0];
+
+      const handleFilesAndSubmit = () => {
+        const filePromises = [];
+
+        if (profilePhoto) {
+          filePromises.push(readFileAsDataURL(profilePhoto).then(result => {
+            formData.profilePhoto = result;
+          }));
+        }
+
+        if (resumeFile) {
+          filePromises.push(readFileAsDataURL(resumeFile).then(result => {
+            formData.resume = result;
+          }));
+        }
+
+        Promise.all(filePromises).then(() => {
+          submitUpdate(formData, savedLang, statusMsg);
+        });
+      };
+
+      const readFileAsDataURL = (file) => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      };
+
+      handleFilesAndSubmit();
+    }
+
+    function submitUpdate(formData, lang, statusMsg) {
+      statusMsg.style.color = "#007bff";
+      statusMsg.innerHTML = lang === 'hi' ? "Updating profile..." : "Updating profile...";
+
+      fetch("/update-account", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          statusMsg.style.color = "#28a745";
+          statusMsg.innerHTML = lang === 'hi' 
+            ? "✅ Profile updated successfully! / प्रोफ़ाइल सफलतापूर्वक अपडेट किया गया!" 
+            : "✅ Profile updated successfully!";
+          setTimeout(() => {
+            window.location.href = "/profile-view?email=" + encodeURIComponent(formData.email);
+          }, 2000);
+        } else {
+          statusMsg.style.color = "#dc3545";
+          statusMsg.innerHTML = "❌ " + (data.message || "Error updating profile");
+        }
+      })
+      .catch(error => {
+        statusMsg.style.color = "#dc3545";
+        statusMsg.innerHTML = "❌ Error: " + error.message;
+      });
+    }
+
+    // Language switcher and other functions can remain as they are
+    // ...
+  </script>
+</body>
+</html>

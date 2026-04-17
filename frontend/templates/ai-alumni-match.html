@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Alumni Match</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* Balloon Animation */
+.balloon {
+    position: fixed;
+    top: -100px;
+    width: 30px;
+    height: 40px;
+    border-radius: 50%;
+    z-index: 10000;
+    opacity: 0.9;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+    animation: fall linear forwards;
+}
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 10px;
+    background: #666;
+}
+@keyframes fall {
+    0% { top: -100px; transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(20px) rotate(5deg); }
+    50% { transform: translateX(-20px) rotate(-5deg); }
+    75% { transform: translateX(20px) rotate(5deg); }
+    100% { top: 110vh; transform: translateX(0) rotate(0deg); }
+}
+
+/* Star Background Animation */
+@keyframes starMove {
+    from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+    to {background-position: 0 600px, 40px 660px, 130px 870px, 70px 700px;}
+}
+body {
+    background-color: #000 !important;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px),
+        radial-gradient(rgba(255,255,255,0.4), rgba(255,255,255,.1) 2px, transparent 3px);
+    background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+    background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+    animation: starMove 20s linear infinite;
+    min-height: 100vh;
+}
+#desc {
+    color: #ccc !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="top-bar">
+  <div class="right-bar">
+
+    <!-- Create Account -->
+    <button class="create-btn" onclick="openRegister()">Create Your Account</button>
+    <button class="create-btn" onclick="openUpdate()" style="background-color: #ffc107; color: #000; margin-left: 5px;">Update</button>
+    <button class="create-btn" onclick="openDelete()" style="background-color: #dc3545; margin-left: 5px;">Delete</button>
+  </div>
+</div>
+
+<!-- ================= REGISTER MODAL ================= -->
+<div id="accountModal" class="modal">
+  <div class="modal-content big-modal">
+    <span class="close" onclick="closeRegister()">&times;</span>
+
+    <h2>Create Your Account</h2>
+    <p class="subtext">Email OTP verification</p>
+
+    <input type="text" id="regFullName" placeholder="Full Name">
+    <input type="text" id="regRegNo" placeholder="Registration Number">
+    <input type="text" id="regCollege" placeholder="College Name">
+
+    <label class="label">Course / Degree</label>
+    <select id="regCourse">
+      <option value="">Select Course</option>
+      <option value="B.Tech">B.Tech</option>
+      <option value="Diploma">Diploma</option>
+      <option value="Phyto">Phyto</option>
+      <option value="Agriculture">Agriculture</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label class="label">Duration (Start Year - Pass out Year)</label>
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;"><input type="number" id="regStartYear" placeholder="Start Year"></div>
+      <div style="flex: 1;"><input type="number" id="regEndYear" placeholder="End Year (Pass out)"></div>
+    </div>
+
+    <label class="label">Upload Profile Photo</label>
+    <input type="file" id="regPhoto">
+
+    <label class="label">Developer Type</label>
+    <select id="regDevType">
+      <option>Web Developer</option>
+      <option>AI / ML Developer</option>
+      <option>App Developer</option>
+      <option>Data Scientist</option>
+      <option>Cyber Security</option>
+    </select>
+
+    <input type="email" id="regEmail" placeholder="Gmail Address">
+    <input type="password" id="regPassword" placeholder="Create Password" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 7px; border: 1px solid #ccc;">
+    <button onclick="sendOTP()">Send OTP</button>
+
+    <input type="text" id="regOtp" placeholder="Enter OTP">
+    <button onclick="verifyOTP()">Verify & Create Account</button>
+
+    <p id="statusMsg"></p>
+  </div>
+</div>
+
+<!-- ================= SUCCESS MODAL ================= -->
+<div id="successModal" class="modal">
+  <div class="modal-content big-modal" style="text-align: center; max-width: 400px;">
+    <span class="close" onclick="closeSuccessModal()">&times;</span>
+    <div style="font-size: 60px; margin-bottom: 10px;">🎉</div>
+    <h2 style="color: #28a745; margin-bottom: 10px;">Congratulations!</h2>
+    <p style="font-size: 18px; color: #555;">Your account is successfully created.</p>
+    <button class="primary-btn" onclick="closeSuccessModal()" style="margin-top: 20px; width: 100%;">OK</button>
+  </div>
+</div>
+
+<!-- ================= PAGE HEADER ================= -->
+<div class="page-header">
+  <h1 id="title">AI Alumni Matching System</h1>
+  <p id="desc">Connect with alumni mentors using skill & domain matching</p>
+</div>
+
+<!-- ================= STUDENT FORM ================= -->
+<div class="card">
+  <h2>Current Student Details</h2>
+
+  <div class="form-grid">
+    <input type="text" id="studentName" placeholder="Student Name">
+    <input type="text" id="registrationNumber" placeholder="Registration Number">
+    <input type="text" id="collegeName" placeholder="College Name">
+    <input type="email" id="studentEmail" placeholder="Email Address">
+  </div>
+
+  <label class="label" id="domainLabel">Select Domain</label>
+  <select id="domain" required>
+    <option value="">Choose Domain</option>
+    <option value="Computer Science">Computer Science</option>
+    <option value="Mathematics">Mathematics</option>
+    <option value="Physics">Physics</option>
+    <option value="Chemistry">Chemistry</option>
+    <option value="Web Development">Web Development</option>
+    <option value="AI / ML">AI / ML</option>
+    <option value="Data Science">Data Science</option>
+    <option value="Cyber Security">Cyber Security</option>
+ <option value="Embedded Systems">Embedded Systems</option>
+    <option value="Technology">Technology</option>
+  </select>
+  <p style="font-size: 12px; color: #666; margin-top: 5px;" id="domainInfo">ℹ️ Only selected domain students will receive emails</p>
+
+  <label class="label">Select Skills</label>
+  <div class="skills-box">
+    <!-- Web Development Skills -->
+    <label><input type="checkbox" value="HTML"> HTML</label>
+    <label><input type="checkbox" value="CSS"> CSS</label>
+    <label><input type="checkbox" value="JavaScript"> JavaScript</label>
+    <label><input type="checkbox" value="React"> React</label>
+    <label><input type="checkbox" value="Node.js"> Node.js</label>
+    <label><input type="checkbox" value="Express"> Express</label>
+    <label><input type="checkbox" value="Vue.js"> Vue.js</label>
+    <label><input type="checkbox" value="Angular"> Angular</label>
+    
+    <!-- AI / ML & Data Science Skills -->
+    <label><input type="checkbox" value="Python"> Python</label>
+    <label><input type="checkbox" value="AI"> AI</label>
+    <label><input type="checkbox" value="ML"> ML</label>
+    <label><input type="checkbox" value="Machine Learning"> Machine Learning</label>
+    <label><input type="checkbox" value="Deep Learning"> Deep Learning</label>
+    <label><input type="checkbox" value="TensorFlow"> TensorFlow</label>
+    <label><input type="checkbox" value="PyTorch"> PyTorch</label>
+    <label><input type="checkbox" value="Scikit-learn"> Scikit-learn</label>
+    <label><input type="checkbox" value="Natural Language Processing"> Natural Language Processing</label>
+    <label><input type="checkbox" value="Computer Vision"> Computer Vision</label>
+    <label><input type="checkbox" value="Data Analysis"> Data Analysis</label>
+    <label><input type="checkbox" value="Data Visualization"> Data Visualization</label>
+    <label><input type="checkbox" value="Pandas"> Pandas</label>
+    <label><input type="checkbox" value="NumPy"> NumPy</label>
+    <label><input type="checkbox" value="Matplotlib"> Matplotlib</label>
+    
+    <!-- Backend & Database Skills -->
+    <label><input type="checkbox" value="Flask"> Flask</label>
+    <label><input type="checkbox" value="Django"> Django</label>
+    <label><input type="checkbox" value="MongoDB"> MongoDB</label>
+    <label><input type="checkbox" value="SQL"> SQL</label>
+    <label><input type="checkbox" value="MySQL"> MySQL</label>
+    <label><input type="checkbox" value="PostgreSQL"> PostgreSQL</label>
+    <label><input type="checkbox" value="REST API"> REST API</label>
+    <label><input type="checkbox" value="GraphQL"> GraphQL</label>
+    
+    <!-- Embedded Systems Skills -->
+    <label><input type="checkbox" value="Embedded C Programming"> Embedded C Programming</label>
+    <label><input type="checkbox" value="Embedded C++"> Embedded C++</label>
+    <label><input type="checkbox" value="C++ (Basic for Embedded)"> C++ (Basic for Embedded)</label>
+    <label><input type="checkbox" value="Microcontroller Programming"> Microcontroller Programming</label>
+    <label><input type="checkbox" value="ARM Cortex"> ARM Cortex</label>
+    <label><input type="checkbox" value="STM32"> STM32</label>
+    <label><input type="checkbox" value="RTOS"> RTOS</label>
+    <label><input type="checkbox" value="Embedded System Design"> Embedded System Design</label>
+    <label><input type="checkbox" value="IoT Development"> IoT Development</label>
+    <label><input type="checkbox" value="ESP32 / ESP8266"> ESP32 / ESP8266</label>
+    <label><input type="checkbox" value="Arduino"> Arduino</label>
+    <label><input type="checkbox" value="Wireless Communication (WiFi, Bluetooth)"> Wireless Communication (WiFi, Bluetooth)</label>
+    <label><input type="checkbox" value="Cloud Integration"> Cloud Integration</label>
+    <label><input type="checkbox" value="Edge Computing"> Edge Computing</label>
+    <label><input type="checkbox" value="PCB Design"> PCB Design</label>
+    
+    <!-- Cyber Security Skills -->
+    <label><input type="checkbox" value="Networking"> Networking</label>
+    <label><input type="checkbox" value="Ethical Hacking"> Ethical Hacking</label>
+    <label><input type="checkbox" value="Cryptography"> Cryptography</label>
+    <label><input type="checkbox" value="Penetration Testing"> Penetration Testing</label>
+    <label><input type="checkbox" value="Network Security"> Network Security</label>
+    <label><input type="checkbox" value="Firewalls"> Firewalls</label>
+    <label><input type="checkbox" value="Security Protocols"> Security Protocols</label>
+    <label><input type="checkbox" value="Vulnerability Assessment"> Vulnerability Assessment</label>
+    
+    <!-- Computer Science/Programming Skills -->
+    <label><input type="checkbox" value="Programming"> Programming</label>
+    <label><input type="checkbox" value="Data Structures"> Data Structures</label>
+    <label><input type="checkbox" value="Algorithms"> Algorithms</label>
+    <label><input type="checkbox" value="Java"> Java</label>
+    <label><input type="checkbox" value="C"> C</label>
+    <label><input type="checkbox" value="C++"> C++</label>
+    <label><input type="checkbox" value="Object-Oriented Programming"> Object-Oriented Programming</label>
+    <label><input type="checkbox" value="MERN Stack"> MERN Stack</label>
+    <label><input type="checkbox" value="Full Stack"> Full Stack</label>
+    
+    <!-- Physics Skills -->
+    <label><input type="checkbox" value="Mechanics"> Mechanics</label>
+    <label><input type="checkbox" value="Thermodynamics"> Thermodynamics</label>
+    <label><input type="checkbox" value="Optics"> Optics</label>
+    <label><input type="checkbox" value="Electromagnetism"> Electromagnetism</label>
+    <label><input type="checkbox" value="Quantum Mechanics"> Quantum Mechanics</label>
+    <label><input type="checkbox" value="Waves"> Waves</label>
+    
+    <!-- Chemistry Skills -->
+    <label><input type="checkbox" value="Organic Chemistry"> Organic Chemistry</label>
+    <label><input type="checkbox" value="Inorganic Chemistry"> Inorganic Chemistry</label>
+    <label><input type="checkbox" value="Physical Chemistry"> Physical Chemistry</label>
+    <label><input type="checkbox" value="Lab Skills"> Lab Skills</label>
+    <label><input type="checkbox" value="Chemical Analysis"> Chemical Analysis</label>
+    <label><input type="checkbox" value="Analytical Chemistry"> Analytical Chemistry</label>
+    
+    <!-- Mathematics Skills -->
+    <label><input type="checkbox" value="Calculus"> Calculus</label>
+    <label><input type="checkbox" value="Algebra"> Algebra</label>
+    <label><input type="checkbox" value="Statistics"> Statistics</label>
+    <label><input type="checkbox" value="Linear Algebra"> Linear Algebra</label>
+    <label><input type="checkbox" value="Probability"> Probability</label>
+    <label><input type="checkbox" value="Discrete Mathematics"> Discrete Mathematics</label>
+    
+    <!-- General IT/Technology Skills -->
+    <label><input type="checkbox" value="Basic IT Skills"> Basic IT Skills</label>
+    <label><input type="checkbox" value="Troubleshooting"> Troubleshooting</label>
+    <label><input type="checkbox" value="Software Tools"> Software Tools</label>
+    <label><input type="checkbox" value="Cloud Computing"> Cloud Computing</label>
+    <label><input type="checkbox" value="AWS"> AWS</label>
+    <label><input type="checkbox" value="Azure"> Azure</label>
+    <label><input type="checkbox" value="Git"> Git</label>
+    <label><input type="checkbox" value="Docker"> Docker</label>
+    <label><input type="checkbox" value="Linux"> Linux</label>
+  </div>
+
+  <button class="primary-btn" onclick="matchAlumni()">Find Matching Alumni</button>
+  
+  <!-- Custom Message Checkbox -->
+  <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+    <label style="display: flex; align-items: center; cursor: pointer;">
+      <input type="checkbox" id="customMessageCheckbox" onchange="toggleCustomMessage()" style="width: 20px; height: 20px; margin-right: 10px;">
+      <span style="font-weight: bold;" id="customMessageLabel">Send Custom Message to Students</span>
+    </label>
+    
+    <div id="customMessageBox" style="display: none; margin-top: 15px;">
+      <label class="label" id="messageLabel">Your Message:</label>
+      <textarea id="customMessage" placeholder="Write your message here that will be sent to all students in email..." rows="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+    </div>
+  </div>
+
+  <button class="primary-btn" onclick="submitAndSendEmails()" style="margin-top: 20px; background: #f5067d; font-size: 16px; padding: 12px 24px;" id="submitButton">Submit & Send Emails to Selected Domain Alumni</button>
+</div>
+
+<!-- ================= RESULT ================= -->
+<div class="card">
+  <h2>Recommended Alumni</h2>
+  <div id="result" class="result-grid"></div>
+</div>
+
+<!-- ================= EMAIL STATUS ================= -->
+<div class="card" id="emailStatusCard" style="display: none;">
+  <h2>Email Status - Student Details</h2>
+  <div id="emailStatus" style="padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 10px;">
+    <p id="emailCount" style="font-size: 18px; font-weight: bold; color: #28a745;"></p>
+    <p id="emailDetails" style="margin-top: 10px; color: #666;"></p>
+    <div id="studentsList" style="margin-top: 20px; max-height: 500px; overflow-y: auto; background: white; padding: 15px; border-radius: 8px; border: 1px solid #ddd;"></div>
+  </div>
+</div>
+
+<!-- Standard Footer (Inline Styles for Non-Tailwind Page) -->
+<footer style="background-color: #111827; color: white; padding: 2.5rem 0; border-top: 4px solid #db2777; position: relative; z-index: 20; margin-top: 2.5rem; font-family: 'Segoe UI', sans-serif;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+    
+    <!-- Brand -->
+    <div style="flex: 1 1 300px; text-align: left;">
+      <h3 style="font-size: 1.5rem; font-weight: bold; color: #ec4899; margin-bottom: 1rem;">ALUMNI PLATFORM</h3>
+      <p style="color: #9ca3af; font-size: 0.875rem; line-height: 1.6;">
+        Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex: 1 1 150px; text-align: left;">
+      <h4 style="font-size: 1.125rem; font-weight: bold; color: white; margin-bottom: 1rem; border-bottom: 2px solid #db2777; display: inline-block; padding-bottom: 4px;">Quick Links</h4>
+      <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: #9ca3af;">
+        <li style="margin-bottom: 0.5rem;"><a href="/" style="color: #9ca3af; text-decoration: none;">Home</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="/dashboard" style="color: #9ca3af; text-decoration: none;">Dashboard</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="/jobs" style="color: #9ca3af; text-decoration: none;">Jobs & Internships</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="/profile-view" style="color: #9ca3af; text-decoration: none;">Alumni Profiles</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div style="flex: 1 1 150px; text-align: left;">
+      <h4 style="font-size: 1.125rem; font-weight: bold; color: white; margin-bottom: 1rem; border-bottom: 2px solid #db2777; display: inline-block; padding-bottom: 4px;">Support</h4>
+      <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: #9ca3af;">
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Help Center</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Privacy Policy</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Terms of Service</a></li>
+        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Developer -->
+    <div style="flex: 1 1 200px; text-align: right;">
+      <div style="font-size: 0.875rem; font-style: italic; color: #6b7280; margin-bottom: 0.25rem;">Designed & Developed by</div>
+      <div style="font-size: 2.25rem; color: #ec4899; font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+      <div style="font-size: 0.75rem; color: #4b5563; margin-top: 0.5rem;">© 2026 Alumni Portal Project</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+function matchAlumni(){
+  const domain = document.getElementById("domain").value;
+  const skills = Array.from(document.querySelectorAll(".skills-box input:checked")).map(s=>s.value);
+  const result = document.getElementById("result");
+  result.innerHTML = "<p>Loading...</p>";
+
+  if(!domain || skills.length === 0){
+    alert("Please select domain and at least one skill");
+    result.innerHTML = "";
+    return;
+  }
+
+  // Get student data
+  const studentData = {
+    studentName: document.getElementById("studentName").value,
+    registrationNumber: document.getElementById("registrationNumber").value,
+    collegeName: document.getElementById("collegeName").value,
+    email: document.getElementById("studentEmail").value,
+    domain: domain,
+    skills: skills
+  };
+
+  // Call backend API
+  fetch("/submit-student", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(studentData)
+  })
+  .then(response => response.json())
+  .then(data => {
+    result.innerHTML = "";
+    if(data.error){
+      result.innerHTML = `<p class='no-result'>Error: ${data.error}</p>`;
+      return;
+    }
+    
+    if(data.length === 0){
+      result.innerHTML = "<p class='no-result'>No matching alumni found</p>";
+      return;
+    }
+
+    data.forEach(a => {
+      const name = a.Name || a.name || "Unknown";
+      const company = a.Company || a.company || "Not specified";
+      const alumniSkills = a.Skills || a.skills || [];
+      const email = a.Email || a.email || "";
+      const score = a.match_score ? Math.round(a.match_score) : 0;
+      const photo = a.profilePhoto || a.ProfilePhoto || "";
+      
+      result.innerHTML += `
+        <div class="alumni-card" style="text-align: center;">
+          ${photo ? `<img src="${photo}" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 3px solid #f5067d;">` : ''}
+          <h3>${name}</h3>
+          <p><b>Domain:</b> ${a.Domain || a.domain || ""}</p>
+          <p><b>Company:</b> ${company}</p>
+          <p><b>Skills:</b> ${Array.isArray(alumniSkills) ? alumniSkills.join(", ") : alumniSkills}</p>
+          <p><b>AI Match Score:</b> <span style="color: #f5067d; font-weight: bold;">${score}%</span></p>
+          ${email ? `<a href="mailto:${email}"><button class="primary-btn">📧 Connect</button></a>` : ""}
+        </div>
+      `;
+    });
+  })
+  .catch(error => {
+    console.error("Error:", error);
+    result.innerHTML = "<p class='no-result'>Error connecting to server</p>";
+  });
+}
+
+let currentStudentEmail = ""; // Store for status checking
+
+function submitAndSendEmails(){
+  const studentName = document.getElementById("studentName").value;
+  const studentEmail = document.getElementById("studentEmail").value;
+  const domain = document.getElementById("domain").value;
+  const skills = Array.from(document.querySelectorAll(".skills-box input:checked")).map(s=>s.value);
+
+  if(!studentName || !studentEmail || !domain || skills.length === 0){
+    alert("Please fill all fields");
+    return;
+  }
+
+  currentStudentEmail = studentEmail; // Save for refreshing status
+
+  // Get custom message if checkbox is checked
+  const customMessageCheckbox = document.getElementById("customMessageCheckbox");
+  const customMessage = customMessageCheckbox.checked ? document.getElementById("customMessage").value : "";
+
+  const studentData = {
+    studentName: studentName,
+    email: studentEmail,
+    domain: domain,
+    skills: skills,
+    registrationNumber: document.getElementById("registrationNumber").value,
+    collegeName: document.getElementById("collegeName").value,
+    customMessage: customMessage,
+    sendToAll: false  // Send only to selected domain students
+  };
+
+  // Show loading
+  const emailStatusCard = document.getElementById("emailStatusCard");
+  const emailCount = document.getElementById("emailCount");
+  const emailDetails = document.getElementById("emailDetails");
+  
+  emailStatusCard.style.display = "block";
+  emailCount.innerHTML = "Sending emails...";
+  emailDetails.innerHTML = "";
+
+  // Call backend API to send emails
+  fetch("/send-emails-to-alumni", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(studentData)
+  })
+  .then(response => response.json())
+  .then(data => {
+    if(data.error){
+      emailCount.innerHTML = `❌ Error: ${data.error}`;
+      emailCount.style.color = "#dc3545";
+      return;
+    }
+
+    // Show success message with count (based on selected language)
+    const selectedDomain = data.selected_domain || "Selected Domain";
+    emailCount.innerHTML = `✅ ${data.emails_sent} alumni students from '${selectedDomain}' domain received emails!`;
+    emailDetails.innerHTML = `
+      <p><b>Selected Domain:</b> <span style="color: #007bff; font-weight: bold;">${selectedDomain}</span></p>
+      <p><b>Total College Alumni in Excel Dataset:</b> ${data.total_alumni_in_dataset || data.total_alumni || 0}</p>
+      <p><b>Matching Alumni (${selectedDomain} Domain):</b> ${data.matching_alumni_count || data.emails_sent || 0}</p>
+      <p><b>Emails Sent Successfully:</b> <span style="color: #28a745; font-weight: bold; font-size: 20px;">${data.emails_sent}</span></p>
+      <p><b>Accepted Requests:</b> <span id="acceptedCount" style="color: #f5067d; font-weight: bold; font-size: 20px;">0</span></p>
+      ${data.emails_failed > 0 ? `<p style="color: #dc3545;"><b>Failed:</b> ${data.emails_failed}</p>` : ""}
+      <p style="margin-top: 10px; color: #666; font-size: 14px;">${data.message || ''}</p>
+    `;
+    emailCount.style.color = "#28a745";
+
+    // Show detailed list of college alumni students who received emails
+    // Since sending is background, we might not have the list immediately in data.students_sent
+    // So we trigger a status check immediately
+    renderStudentTable([]); 
+    setTimeout(checkStatus, 2000); // Check status after 2 seconds
+    
+    // Add Refresh Button
+    const refreshBtn = document.createElement("button");
+    refreshBtn.innerText = "🔄 Refresh Status (Check Accepted)";
+    refreshBtn.className = "primary-btn";
+    refreshBtn.style.marginTop = "10px";
+    refreshBtn.style.backgroundColor = "#17a2b8";
+    refreshBtn.onclick = checkStatus;
+    emailDetails.appendChild(refreshBtn);
+    
+  })
+  .catch(error => {
+    console.error("Error:", error);
+    emailCount.innerHTML = "❌ Error connecting to server";
+    emailCount.style.color = "#dc3545";
+  });
+}
+
+function pollEmailProgress(taskId, selectedDomain, totalToProcess, totalDataset) {
+    const emailCount = document.getElementById("emailCount");
+    const emailDetails = document.getElementById("emailDetails");
+
+    fetch(`/get-sending-progress/${taskId}`)
+    .then(res => res.json())
+    .then(data => {
+        const sent = data.sent || 0;
+        const failed = data.failed || 0;
+        const isComplete = data.completed;
+
+        // Update UI Text
+        emailCount.innerHTML = isComplete 
+            ? `✅ Sending Complete! ${sent} Emails Sent.` 
+            : `⏳ Sending... ${sent} / ${totalToProcess} Emails Sent`;
+        
+        // Update Details
+        emailDetails.innerHTML = `
+            <p><b>Selected Domain:</b> <span style="color: #007bff; font-weight: bold;">${selectedDomain}</span></p>
+            <p><b>Total Matching:</b> ${totalToProcess}</p>
+            <p><b>Sent:</b> <span style="color: #28a745; font-weight: bold;">${sent}</span></p>
+            <p><b>Accepted:</b> <span id="acceptedCount" style="color: #f5067d; font-weight: bold;">0</span></p>
+        `;
+
+        // Update Table
+        renderStudentTable(data.students_sent);
+
+        // Continue polling if not complete
+        if (!isComplete) {
+            setTimeout(() => pollEmailProgress(taskId, selectedDomain, totalToProcess, totalDataset), 1000);
+        } else {
+             // Add Refresh Button at the end
+            const refreshBtn = document.createElement("button");
+            refreshBtn.innerText = "🔄 Refresh Status (Check Accepted)";
+            refreshBtn.className = "primary-btn";
+            refreshBtn.style.marginTop = "10px";
+            refreshBtn.style.backgroundColor = "#17a2b8";
+            refreshBtn.onclick = checkStatus;
+            emailDetails.appendChild(refreshBtn);
+        }
+    })
+    .catch(err => console.error("Polling error:", err));
+}
+
+function renderStudentTable(students) {
+    const studentsList = document.getElementById("studentsList");
+    
+    if(students && students.length > 0){
+      const listTitle = `College Alumni Students who received emails (${students.length}):`;
+      let listHTML = `<h3 style="margin-bottom: 15px; color: #333;">${listTitle}</h3>`;
+      listHTML += `<table style="width: 100%; border-collapse: collapse;">`;
+      listHTML += `<thead><tr style="background: #007bff; color: white;">
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">S.No</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Name</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Email</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Domain</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Status</th>
+      </tr></thead><tbody>`;
+      
+      let acceptedCount = 0;
+      
+      students.forEach((student, index) => {
+        const name = student.Name || student.name || student.alumni_name || "N/A";
+        const email = student.Email || student.email || student.alumni_email || "N/A";
+        const domain = student.Domain || student.domain || "N/A";
+        const status = student.Status || student.status || "Pending";
+        const requestId = student.request_id || student.requestId || student.RequestId || "";
+        
+        if(status === "Accepted") acceptedCount++;
+        
+        const statusColor = status === "Accepted" ? "#28a745" : "#ffc107";
+        const statusText = status === "Accepted" ? "✅ Accepted" : "⏳ Pending";
+
+        listHTML += `<tr style="background: ${index % 2 === 0 ? '#f8f9fa' : 'white'};">
+          <td style="padding: 8px; border: 1px solid #ddd;">${index + 1}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">${name}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">${email}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">${domain}</td>
+          <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; color: ${statusColor};">${statusText}</td>
+        </tr>`;
+      });
+      
+      listHTML += `</tbody></table>`;
+      studentsList.innerHTML = listHTML;
+      
+      // Update count
+      const countEl = document.getElementById("acceptedCount");
+      if(countEl) countEl.innerText = acceptedCount;
+      
+    } else {
+      studentsList.innerHTML = `<p style="color: #666;">No emails sent yet.</p>`;
+    }
+}
+
+function checkStatus(event) {
+    if(!currentStudentEmail) return;
+    
+    const btn = (event && event.target) ? event.target : null;
+    const originalText = btn ? btn.innerText : "";
+    if(btn) btn.innerText = "Checking...";
+    
+    fetch("/get-email-status", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({student_email: currentStudentEmail})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(btn) btn.innerText = originalText;
+        if(data.requests) {
+            renderStudentTable(data.requests);
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        if(btn) btn.innerText = originalText;
+    });
+}
+
+let formMode = "create";
+
+function openRegister(){
+  formMode = "create";
+  document.getElementById("accountModal").style.display="block";
+  document.querySelector("#accountModal h2").innerText = "Create Your Account";
+  document.querySelector("#accountModal button[onclick='verifyOTP()']").innerText = "Verify & Create Account";
+}
+
+function openUpdate(){
+  formMode = "update";
+  document.getElementById("accountModal").style.display="block";
+  document.querySelector("#accountModal h2").innerText = "Update Your Account";
+  document.querySelector("#accountModal button[onclick='verifyOTP()']").innerText = "Verify & Update Account";
+}
+
+function openDelete(){
+  const email = prompt("Please enter your email to delete your account:");
+  if(email){
+    if(confirm("Are you sure you want to delete your account? This cannot be undone.")){
+      fetch("/delete-account", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email: email})
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        if(data.success) location.reload();
+      })
+      .catch(err => alert("Error deleting account"));
+    }
+  }
+}
+
+function closeRegister(){
+  document.getElementById("accountModal").style.display="none";
+}
+function closeSuccessModal(){
+  document.getElementById("successModal").style.display="none";
+}
+
+function sendOTP(){
+  const email = document.getElementById("regEmail").value;
+  const statusMsg = document.getElementById("statusMsg");
+  const sendBtn = document.querySelector("button[onclick='sendOTP()']");
+  
+  if(!email){
+    alert("Please enter your Gmail address first.");
+    return;
+  }
+  
+  statusMsg.innerText = "Sending OTP to " + email + "...";
+  statusMsg.style.color = "blue";
+  
+  // Disable button to prevent double clicking
+  if(sendBtn) sendBtn.disabled = true;
+  
+  fetch("/send-otp", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({email: email})
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      statusMsg.innerText = "✅ OTP sent successfully to " + email;
+      statusMsg.style.color = "green";
+    } else {
+      statusMsg.innerText = "❌ Error: " + data.message;
+      statusMsg.style.color = "red";
+      if(sendBtn) sendBtn.disabled = false; // Re-enable if error
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    statusMsg.innerText = "❌ Network Error";
+    statusMsg.style.color = "red";
+    if(sendBtn) sendBtn.disabled = false; // Re-enable if error
+  });
+}
+function verifyOTP(){
+  const email = document.getElementById("regEmail").value;
+  const otp = document.getElementById("regOtp").value;
+  const statusMsg = document.getElementById("statusMsg");
+  
+  if(!email || !otp){
+    alert("Please enter both Email and OTP.");
+    return;
+  }
+  
+  statusMsg.innerText = "Verifying OTP...";
+  statusMsg.style.color = "blue";
+  
+  fetch("/verify-otp", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({email: email, otp: otp})
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      statusMsg.innerText = "✅ OTP Verified! Processing...";
+      createAccount();
+    } else {
+      statusMsg.innerText = "❌ Invalid OTP. Please try again.";
+      statusMsg.style.color = "red";
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    statusMsg.innerText = "❌ Error verifying OTP";
+    statusMsg.style.color = "red";
+  });
+}
+
+function createAccount(){
+  const fileInput = document.getElementById("regPhoto");
+  const file = fileInput.files[0];
+  
+  // Function to send data to backend
+  const sendData = (base64Photo) => {
+    const data = {
+      mode: formMode,
+      fullName: document.getElementById("regFullName").value,
+      registrationNumber: document.getElementById("regRegNo").value,
+      collegeName: document.getElementById("regCollege").value,
+      course: document.getElementById("regCourse").value,
+      startYear: document.getElementById("regStartYear").value,
+      endYear: document.getElementById("regEndYear").value,
+      developerType: document.getElementById("regDevType").value,
+      email: document.getElementById("regEmail").value,
+      password: document.getElementById("regPassword").value,
+      profilePhoto: base64Photo || ""
+    };
+    
+    fetch("/create-account", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(data => {
+      const statusMsg = document.getElementById("statusMsg");
+      if(data.success){
+        closeRegister();
+        document.getElementById("successModal").style.display = "block";
+        startBalloons();
+      } else {
+        statusMsg.innerText = "❌ Error creating account: " + data.message;
+        statusMsg.style.color = "red";
+      }
+    })
+    .catch(err => {
+      document.getElementById("statusMsg").innerText = "❌ Server error during account creation";
+    });
+  };
+
+  // Convert file to Base64 if selected
+  if(file){
+    const reader = new FileReader();
+    reader.onloadend = function() {
+      sendData(reader.result);
+    }
+    reader.readAsDataURL(file);
+  } else {
+    sendData("");
+  }
+}
+
+function startBalloons() {
+    const colors = ['#ff4d4d', '#4dff4d', '#4d4dff', '#ffff4d', '#ff4dff', '#4dffff', '#ff9933'];
+    for (let i = 0; i < 60; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.animationDuration = (Math.random() * 2 + 3) + 's'; // 3-5s
+        balloon.style.animationDelay = Math.random() * 2 + 's';
+        document.body.appendChild(balloon);
+        
+        setTimeout(() => {
+            balloon.remove();
+        }, 6000);
+    }
+}
+
+function toggleCustomMessage(){
+  const checkbox = document.getElementById("customMessageCheckbox");
+  const messageBox = document.getElementById("customMessageBox");
+  if(checkbox.checked){
+    messageBox.style.display = "block";
+  } else {
+    messageBox.style.display = "none";
+  }
+}
+
+// Close modal when clicking outside of the form
+window.onclick = function(event) {
+  const modal = document.getElementById("accountModal");
+  if (event.target == modal) {
+    closeRegister();
+  }
+}
+</script>
+
+</body>
+</html>

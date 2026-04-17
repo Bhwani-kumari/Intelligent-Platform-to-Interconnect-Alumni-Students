@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    .detail-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .detail-icon {
+      color: #f5067d;
+      margin-right: 1rem;
+      width: 24px;
+      text-align: center;
+    }
+    /* Chat Star Animation */
+    @keyframes starMove {
+      from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+      to {background-position: 0 600px, 40px 660px, 130px 870px, 70px 700px;}
+    }
+    .chat-bg {
+      background-color: #000;
+      background-image: 
+          radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+          radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+          radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px),
+          radial-gradient(rgba(255,255,255,0.4), rgba(255,255,255,.1) 2px, transparent 3px);
+      background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+      background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+      animation: starMove 20s linear infinite;
+    }
+    /* Custom Scrollbar for Emoji List */
+    #emojiList::-webkit-scrollbar {
+      width: 6px;
+    }
+    #emojiList::-webkit-scrollbar-thumb {
+      background-color: #f5067d;
+      border-radius: 3px;
+    }
+    /* Modal Styles for Skills/Achievements */
+    .custom-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Top Buttons (Full Width) -->
+  <div class="w-full px-8 py-6 flex justify-between items-center">
+      <a href="/profile-view" class="bg-gray-600 text-white py-3 px-6 rounded-full hover:bg-gray-700 transition no-underline font-bold shadow-lg">&larr; Back to Profiles</a>
+      
+      <div class="flex items-center gap-4">
+        <!-- Owner Actions (Post Resume, Achievements, Skills) -->
+        <div id="ownerActions" class="flex flex-wrap gap-4">
+          <button onclick="triggerResumeUpload()" class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-3 px-6 rounded-full font-bold shadow-lg hover:scale-105 transition transform">
+            <i class="fas fa-file-upload mr-2"></i> Post Resume
+          </button>
+          <button onclick="openAchievementModal()" class="bg-gradient-to-r from-yellow-500 to-orange-600 text-white py-3 px-6 rounded-full font-bold shadow-lg hover:scale-105 transition transform">
+            <i class="fas fa-trophy mr-2"></i> Post Achievement
+          </button>
+          <button onclick="openSkillsModal()" class="bg-gradient-to-r from-green-500 to-teal-600 text-white py-3 px-6 rounded-full font-bold shadow-lg hover:scale-105 transition transform">
+            <i class="fas fa-code mr-2"></i> Post Skills
+          </button>
+        </div>
+        <button onclick="toggleChat()" class="bg-gradient-to-r from-pink-600 to-pink-800 text-white py-3 px-6 rounded-full font-bold shadow-lg hover:scale-105 transition transform flex items-center gap-2">
+          <i class="fas fa-comments"></i> Chat Box
+        </button>
+      </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container mx-auto p-5 max-w-4xl mb-10 mt-24">
+    <!-- Profile Card -->
+    <div id="profileContent" class="bg-white rounded-2xl shadow-xl p-8">
+      <!-- Loading state -->
+      <p id="loading">Loading profile...</p>
+    </div>
+
+  </div>
+
+  <!-- Standard Footer -->
+  <footer class="bg-gray-900 text-white py-10 border-t-4 border-pink-600 relative z-20 mt-10">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between gap-8">
+      
+      <!-- Brand / About -->
+      <div class="mb-6 md:mb-0 max-w-sm text-left">
+        <h3 class="text-2xl font-bold text-pink-500 mb-4">ALUMNI PLATFORM</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/" class="hover:text-pink-500 transition no-underline text-gray-400">Home</a></li>
+          <li><a href="/dashboard" class="hover:text-pink-500 transition no-underline text-gray-400">Dashboard</a></li>
+          <li><a href="/jobs" class="hover:text-pink-500 transition no-underline text-gray-400">Jobs & Internships</a></li>
+          <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Alumni Profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal / Support -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Support</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Help Center</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Developer Info -->
+      <div class="text-right">
+        <div class="text-sm italic text-gray-500 mb-1">Designed & Developed by</div>
+        <div class="text-4xl text-pink-500" style="font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+        <div class="text-xs text-gray-600 mt-2">© 2026 Alumni Portal Project</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden items-center justify-center" onclick="closeImageModal()">
+    <span class="absolute top-5 right-8 text-white text-4xl font-bold cursor-pointer hover:text-pink-500 transition">&times;</span>
+    <div class="relative flex flex-col items-center" onclick="event.stopPropagation()">
+      <img id="modalImage" src="" class="max-w-[90vw] max-h-[80vh] rounded-lg shadow-2xl border-4 border-white">
+      <!-- Edit Photo Button inside Modal -->
+      <div class="flex gap-4 mt-4">
+        <button id="editPhotoBtn" onclick="triggerPhotoEdit()" class="bg-white text-black font-bold py-2 px-6 rounded-full hover:bg-pink-600 hover:text-white transition shadow-lg">
+          <i class="fas fa-camera mr-2"></i> Edit
+        </button>
+        <button id="savePhotoBtn" onclick="savePhoto()" class="hidden bg-green-500 text-white font-bold py-2 px-6 rounded-full hover:bg-green-600 transition shadow-lg">
+          <i class="fas fa-check mr-2"></i> Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Selection Modal -->
+  <div id="skillsModal" class="custom-modal">
+    <div class="bg-white rounded-xl p-6 w-11/12 max-w-2xl max-h-[90vh] overflow-y-auto relative">
+      <span onclick="closeSkillsModal()" class="absolute top-4 right-4 text-2xl cursor-pointer text-gray-500 hover:text-red-500">&times;</span>
+      <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Select Your Skills</h2>
+      <div id="skillsListContainer" class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+        <!-- Skills checkboxes will be injected here -->
+      </div>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeSkillsModal()" class="px-4 py-2 bg-gray-300 rounded-lg font-bold hover:bg-gray-400">Cancel</button>
+        <button onclick="saveSkills()" class="px-6 py-2 bg-pink-600 text-white rounded-lg font-bold hover:bg-pink-700">Save Skills</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Modal -->
+  <div id="achievementModal" class="custom-modal">
+    <div class="bg-white rounded-xl p-6 w-11/12 max-w-lg relative">
+      <span onclick="closeAchievementModal()" class="absolute top-4 right-4 text-2xl cursor-pointer text-gray-500 hover:text-red-500">&times;</span>
+      <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-medal text-yellow-500 mr-2"></i> Post Achievement</h2>
+      
+      <label class="block font-bold text-gray-700 mb-2">Achievement Title</label>
+      <input type="text" id="achieveTitle" class="w-full p-3 border rounded-lg mb-4" placeholder="e.g. Hackathon Winner 2025">
+      
+      <label class="block font-bold text-gray-700 mb-2">Description</label>
+      <textarea id="achieveDesc" class="w-full p-3 border rounded-lg mb-4" rows="3" placeholder="Describe your achievement..."></textarea>
+      
+      <label class="block font-bold text-gray-700 mb-2">Upload Certificate (Image)</label>
+      <input type="file" id="achieveCert" accept="image/*" class="w-full p-3 border rounded-lg mb-4">
+
+      <div class="flex justify-end gap-3">
+        <button onclick="closeAchievementModal()" class="px-4 py-2 bg-gray-300 rounded-lg font-bold hover:bg-gray-400">Cancel</button>
+        <button onclick="saveAchievement()" class="px-6 py-2 bg-pink-600 text-white rounded-lg font-bold hover:bg-pink-700">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="resumeUploadInput" accept=".pdf,.doc,.docx" class="hidden" onchange="handleResumeUpload(this)">
+  <input type="file" id="photoEditInput" accept="image/*" class="hidden" onchange="handlePhotoEdit(this)">
+
+  <!-- Chat Overlay (Click outside to close) -->
+  <div id="chatOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-[190] hidden" onclick="toggleChat()"></div>
+
+  <!-- Chat Sidebar -->
+  <div id="chatSidebar" class="fixed right-0 top-0 h-full w-96 bg-gray-900 text-white transform translate-x-full transition-transform duration-300 z-[200] shadow-2xl flex flex-col border-l border-gray-700">
+    <!-- Header -->
+    <div class="p-4 border-b border-gray-700 flex justify-between items-center bg-gray-800 z-20">
+      <div class="flex items-center gap-3">
+        <div id="chatUserAvatar" class="w-10 h-10 rounded-full bg-pink-500 flex items-center justify-center font-bold">U</div>
+        <div>
+          <h3 class="font-bold text-white" id="chatUserName">User</h3>
+          <span id="chatUserStatus" class="text-xs text-green-400">● Online</span>
+        </div>
+      </div>
+      <button onclick="toggleChat()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+    </div>
+    
+    <!-- Messages Area -->
+    <div class="flex-1 relative overflow-hidden">
+      <div class="absolute inset-0 chat-bg z-0"></div>
+      <!-- Scroll to Top Button for Chat -->
+      <button onclick="scrollToTopChat()" id="chatScrollTopBtn" class="absolute bottom-4 right-4 z-30 bg-pink-600 text-white p-2 rounded-full shadow-lg hidden hover:bg-pink-700 transition" title="Scroll to Top">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+      <div id="chatMessages" class="relative z-10 h-full overflow-y-auto p-4 flex flex-col gap-4">
+        <!-- Messages will appear here -->
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="p-3 bg-gray-800 border-t border-gray-700 relative z-20">
+      <!-- Attachment Menu -->
+      <div id="attachmentMenu" class="absolute bottom-16 left-2 bg-gray-700 rounded-lg shadow-xl p-2 hidden flex-col gap-2 w-40 border border-gray-600">
+        <button class="flex items-center gap-3 p-2 hover:bg-gray-600 rounded text-sm text-white w-full text-left" onclick="sendAttachment('Image')"><i class="fas fa-image text-pink-400"></i> Image</button>
+        <button class="flex items-center gap-3 p-2 hover:bg-gray-600 rounded text-sm text-white w-full text-left" onclick="sendAttachment('PDF')"><i class="fas fa-file-pdf text-red-400"></i> PDF</button>
+        <button class="flex items-center gap-3 p-2 hover:bg-gray-600 rounded text-sm text-white w-full text-left" onclick="sendAttachment('Location')"><i class="fas fa-map-marker-alt text-green-400"></i> Location</button>
+      </div>
+
+      <!-- Emoji Picker -->
+      <div id="emojiPicker" class="absolute bottom-16 left-10 bg-gray-800 rounded-lg shadow-xl p-2 hidden flex-col gap-2 w-64 border border-gray-600 h-64 z-30">
+        <input type="text" id="emojiSearch" placeholder="Search emoji..." class="w-full bg-gray-700 text-white border-none rounded px-2 py-1 text-sm outline-none mb-2 focus:ring-1 focus:ring-pink-500" onkeyup="filterEmojis()">
+        <div id="emojiList" class="grid grid-cols-6 gap-1 overflow-y-auto h-full content-start">
+          <!-- Emojis will be loaded here -->
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAttachments()" class="text-pink-500 text-2xl p-2 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center transition">+</button>
+        <button id="emojiToggleBtn" onclick="toggleEmojiPicker()" class="text-yellow-400 text-2xl p-2 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center transition"><i class="far fa-smile"></i></button>
+        <input type="text" id="messageInput" placeholder="Type a message..." class="flex-1 bg-gray-700 text-white border-none rounded-full px-4 py-2 focus:ring-2 focus:ring-pink-600 outline-none" onkeypress="handleEnter(event)">
+        <button onclick="sendMessage()" class="text-pink-500 p-2 hover:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center transition"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleFileSelect(this, 'Image')">
+  <input type="file" id="pdfInput" accept="application/pdf" style="display:none" onchange="handleFileSelect(this, 'PDF')">
+
+  <script>
+    // Emoji Data
+    const emojiData = [
+      { char: '😀', keywords: 'smile happy face' }, { char: '😁', keywords: 'grin happy face' },
+      { char: '😂', keywords: 'joy laugh cry face' }, { char: '🤣', keywords: 'rofl laugh floor face' },
+      { char: '😃', keywords: 'smiley happy face' }, { char: '😄', keywords: 'smile happy face' },
+      { char: '😅', keywords: 'sweat smile face' }, { char: '😆', keywords: 'laugh happy face' },
+      { char: '😉', keywords: 'wink face' }, { char: '😊', keywords: 'blush smile happy face' },
+      { char: '😋', keywords: 'yum tongue face' }, { char: '😎', keywords: 'cool sunglasses face' },
+      { char: '😍', keywords: 'love heart eyes face' }, { char: '😘', keywords: 'kiss face' },
+      { char: '🥰', keywords: 'love hearts face' }, { char: '😗', keywords: 'kiss face' },
+      { char: '😙', keywords: 'kiss smile face' }, { char: '😚', keywords: 'kiss closed eyes face' },
+      { char: '🙂', keywords: 'smile face' }, { char: '🤗', keywords: 'hug face' },
+      { char: '🤔', keywords: 'think face' }, { char: '😐', keywords: 'neutral face' },
+      { char: '😑', keywords: 'expressionless face' }, { char: '😶', keywords: 'silent face' },
+      { char: '🙄', keywords: 'roll eyes face' }, { char: '😏', keywords: 'smirk face' },
+      { char: '😣', keywords: 'persevere face' }, { char: '😥', keywords: 'sad relief face' },
+      { char: '😮', keywords: 'open mouth face' }, { char: '🤐', keywords: 'zipper mouth face' },
+      { char: '😯', keywords: 'hushed face' }, { char: '😪', keywords: 'sleepy face' },
+      { char: '😫', keywords: 'tired face' }, { char: '😴', keywords: 'sleeping face' },
+      { char: '😌', keywords: 'relieved face' }, { char: '😛', keywords: 'tongue face' },
+      { char: '😜', keywords: 'wink tongue face' }, { char: '😝', keywords: 'squint tongue face' },
+      { char: '🤤', keywords: 'drool face' }, { char: '😒', keywords: 'unamused face' },
+      { char: '😓', keywords: 'sweat face' }, { char: '😔', keywords: 'pensive sad face' },
+      { char: '😕', keywords: 'confused face' }, { char: '🙃', keywords: 'upside down face' },
+      { char: '🤑', keywords: 'money face' }, { char: '😲', keywords: 'astonished face' },
+      { char: '☹️', keywords: 'frown sad face' }, { char: '🙁', keywords: 'slightly frowning face' },
+      { char: '😖', keywords: 'confounded face' }, { char: '😞', keywords: 'disappointed face' },
+      { char: '😟', keywords: 'worried face' }, { char: '😤', keywords: 'triumph steam face' },
+      { char: '😢', keywords: 'cry tear face' }, { char: '😭', keywords: 'sob cry face' },
+      { char: '😦', keywords: 'frowning open mouth face' }, { char: '😧', keywords: 'anguished face' },
+      { char: '😨', keywords: 'fear face' }, { char: '😩', keywords: 'weary face' },
+      { char: '🤯', keywords: 'exploding head face' }, { char: '😬', keywords: 'grimace face' },
+      { char: '😰', keywords: 'anxious face' }, { char: '😱', keywords: 'scream fear face' },
+      { char: '🥵', keywords: 'hot face' }, { char: '🥶', keywords: 'cold face' },
+      { char: '😳', keywords: 'flushed face' }, { char: '🤪', keywords: 'zany crazy face' },
+      { char: '😵', keywords: 'dizzy face' }, { char: '😡', keywords: 'pout angry face' },
+      { char: '😠', keywords: 'angry face' }, { char: '🤬', keywords: 'cursing face' },
+      { char: '😷', keywords: 'mask face' }, { char: '🤒', keywords: 'thermometer sick face' },
+      { char: '🤕', keywords: 'bandage head face' }, { char: '🤢', keywords: 'nauseated face' },
+      { char: '🤮', keywords: 'vomit face' }, { char: '🤧', keywords: 'sneeze face' },
+      { char: '😇', keywords: 'angel halo face' }, { char: '🤠', keywords: 'cowboy face' },
+      { char: '🤡', keywords: 'clown face' }, { char: '🥳', keywords: 'party face' },
+      { char: '🥴', keywords: 'woozy face' }, { char: '🥺', keywords: 'pleading face' },
+      { char: '🤥', keywords: 'lying pinocchio face' }, { char: '🤫', keywords: 'shushing face' },
+      { char: '🤭', keywords: 'hand over mouth face' }, { char: '🧐', keywords: 'monocle face' },
+      { char: '🤓', keywords: 'nerd face' }, { char: '😈', keywords: 'devil smile face' },
+      { char: '👿', keywords: 'devil angry face' }, { char: '👹', keywords: 'ogre' },
+      { char: '👺', keywords: 'goblin' }, { char: '💀', keywords: 'skull death' },
+      { char: '👻', keywords: 'ghost' }, { char: '👽', keywords: 'alien' },
+      { char: '🤖', keywords: 'robot' }, { char: '💩', keywords: 'poop' },
+      { char: '😺', keywords: 'cat smile' }, { char: '😸', keywords: 'cat grin' },
+      { char: '😹', keywords: 'cat joy' }, { char: '😻', keywords: 'cat love' },
+      { char: '😼', keywords: 'cat wry' }, { char: '😽', keywords: 'cat kiss' },
+      { char: '🙀', keywords: 'cat weary' }, { char: '😿', keywords: 'cat crying' },
+      { char: '😾', keywords: 'cat pouting' }, { char: '👋', keywords: 'wave hand' },
+      { char: '🤚', keywords: 'back of hand' }, { char: '🖐️', keywords: 'hand fingers splayed' },
+      { char: '✋', keywords: 'hand raised' }, { char: '🖖', keywords: 'vulcan salute' },
+      { char: '👌', keywords: 'ok hand' }, { char: '🤏', keywords: 'pinching hand' },
+      { char: '✌️', keywords: 'victory hand' }, { char: '🤞', keywords: 'crossed fingers' },
+      { char: '🤟', keywords: 'love-you gesture' }, { char: '🤘', keywords: 'sign of horns' },
+      { char: '🤙', keywords: 'call me hand' }, { char: '👈', keywords: 'point left' },
+      { char: '👉', keywords: 'point right' }, { char: '👆', keywords: 'point up' },
+      { char: '🖕', keywords: 'middle finger' }, { char: '👇', keywords: 'point down' },
+      { char: '☝️', keywords: 'point up' }, { char: '👍', keywords: 'thumbs up' },
+      { char: '👎', keywords: 'thumbs down' }, { char: '✊', keywords: 'fist raised' },
+      { char: '👊', keywords: 'fist oncoming' }, { char: '🤛', keywords: 'fist left' },
+      { char: '🤜', keywords: 'fist right' }, { char: '👏', keywords: 'clap hands' },
+      { char: '🙌', keywords: 'raising hands' }, { char: '👐', keywords: 'open hands' },
+      { char: '🤲', keywords: 'palms up together' }, { char: '🤝', keywords: 'handshake' },
+      { char: '🙏', keywords: 'pray folded hands' }, { char: '✍️', keywords: 'writing hand' },
+      { char: '💅', keywords: 'nail polish' }, { char: '🤳', keywords: 'selfie' },
+      { char: '💪', keywords: 'muscle flex' }, { char: '🧠', keywords: 'brain' },
+      { char: '🦴', keywords: 'bone' }, { char: '👀', keywords: 'eyes' },
+      { char: '👁️', keywords: 'eye' }, { char: '💋', keywords: 'kiss mark' },
+      { char: '👄', keywords: 'mouth' }, { char: '🦷', keywords: 'tooth' },
+      { char: '👅', keywords: 'tongue' }, { char: '👂', keywords: 'ear' },
+      { char: '👃', keywords: 'nose' }, { char: '👣', keywords: 'footprints' },
+      { char: '❤️', keywords: 'red heart love' }, { char: '🧡', keywords: 'orange heart' },
+      { char: '💛', keywords: 'yellow heart' }, { char: '💚', keywords: 'green heart' },
+      { char: '💙', keywords: 'blue heart' }, { char: '💜', keywords: 'purple heart' },
+      { char: '🖤', keywords: 'black heart' }, { char: '💔', keywords: 'broken heart' },
+      { char: '❣️', keywords: 'heavy heart exclamation' }, { char: '💕', keywords: 'two hearts' },
+      { char: '💞', keywords: 'revolving hearts' }, { char: '💓', keywords: 'beating heart' },
+      { char: '💗', keywords: 'growing heart' }, { char: '💖', keywords: 'sparkling heart' },
+      { char: '💘', keywords: 'heart with arrow' }, { char: '💝', keywords: 'heart with ribbon' },
+      { char: '💟', keywords: 'heart decoration' }, { char: '☮️', keywords: 'peace symbol' },
+      { char: '✝️', keywords: 'latin cross' }, { char: '☪️', keywords: 'star and crescent' },
+      { char: '🕉️', keywords: 'om' }, { char: '☸️', keywords: 'wheel of dharma' },
+      { char: '✡️', keywords: 'star of david' }, { char: '🔯', keywords: 'dotted six-pointed star' },
+      { char: '🕎', keywords: 'menorah' }, { char: '☯️', keywords: 'yin yang' },
+      { char: '☦️', keywords: 'orthodox cross' }, { char: '🛐', keywords: 'place of worship' },
+      { char: '⛎', keywords: 'ophiuchus' }, { char: '♈', keywords: 'aries' },
+      { char: '♉', keywords: 'taurus' }, { char: '♊', keywords: 'gemini' },
+      { char: '♋', keywords: 'cancer' }, { char: '♌', keywords: 'leo' },
+      { char: '♍', keywords: 'virgo' }, { char: '♎', keywords: 'libra' },
+      { char: '♏', keywords: 'scorpio' }, { char: '♐', keywords: 'sagittarius' },
+      { char: '♑', keywords: 'capricorn' }, { char: '♒', keywords: 'aquarius' },
+      { char: '♓', keywords: 'pisces' }, { char: '🆔', keywords: 'id button' },
+      { char: '⚛️', keywords: 'atom symbol' }, { char: '🉑', keywords: 'japanese acceptable button' },
+      { char: '☢️', keywords: 'radioactive' }, { char: '☣️', keywords: 'biohazard' },
+      { char: '📴', keywords: 'mobile phone off' }, { char: '📳', keywords: 'vibration mode' },
+      { char: '🈶', keywords: 'japanese not free of charge button' }, { char: '🈚', keywords: 'japanese free of charge button' },
+      { char: '🈸', keywords: 'japanese application button' }, { char: '🈺', keywords: 'japanese open for business button' },
+      { char: '🈷️', keywords: 'japanese monthly amount button' }, { char: '✴️', keywords: 'eight-pointed star' },
+      { char: '🆚', keywords: 'vs button' }, { char: '💮', keywords: 'white flower' },
+      { char: '🉐', keywords: 'japanese bargain button' }, { char: '㊙️', keywords: 'japanese secret button' },
+      { char: '㊗️', keywords: 'japanese congratulations button' }, { char: '🈴', keywords: 'japanese passing grade button' },
+      { char: '🈵', keywords: 'japanese no vacancy button' }, { char: '🈹', keywords: 'japanese discount button' },
+      { char: '🈲', keywords: 'japanese prohibited button' }, { char: '🅰️', keywords: 'a button blood type' },
+      { char: '🅱️', keywords: 'b button blood type' }, { char: '🆎', keywords: 'ab button blood type' },
+      { char: '🆑', keywords: 'cl button' }, { char: '🅾️', keywords: 'o button blood type' },
+      { char: '🆘', keywords: 'sos button' }, { char: '❌', keywords: 'cross mark' },
+      { char: '⭕', keywords: 'hollow red circle' }, { char: '🛑', keywords: 'stop sign' },
+      { char: '⛔', keywords: 'no entry' }, { char: '📛', keywords: 'name badge' },
+      { char: '🚫', keywords: 'prohibited' }, { char: '💯', keywords: 'hundred points' },
+      { char: '💢', keywords: 'anger symbol' }, { char: '♨️', keywords: 'hot springs' },
+      { char: '🚷', keywords: 'no pedestrians' }, { char: '🚯', keywords: 'no littering' },
+      { char: '🚳', keywords: 'no bicycles' }, { char: '🚱', keywords: 'non-potable water' },
+      { char: '🔞', keywords: 'no one under eighteen' }, { char: '📵', keywords: 'no mobile phones' },
+      { char: '🚭', keywords: 'no smoking' }, { char: '❗', keywords: 'exclamation mark' },
+      { char: '❕', keywords: 'white exclamation mark' }, { char: '❓', keywords: 'question mark' },
+      { char: '❔', keywords: 'white question mark' }, { char: '‼️', keywords: 'double exclamation mark' },
+      { char: '⁉️', keywords: 'exclamation question mark' }, { char: '🔅', keywords: 'dim button' },
+      { char: '🔆', keywords: 'bright button' }, { char: '〽️', keywords: 'part alternation mark' },
+      { char: '⚠️', keywords: 'warning' }, { char: '🚸', keywords: 'children crossing' },
+      { char: '🔱', keywords: 'trident emblem' }, { char: '⚜️', keywords: 'fleur-de-lis' },
+      { char: '🔰', keywords: 'japanese symbol for beginner' }, { char: '♻️', keywords: 'recycling symbol' },
+      { char: '✅', keywords: 'check mark button' }, { char: '🈯', keywords: 'japanese reserved button' },
+      { char: '💹', keywords: 'chart increasing with yen' }, { char: '❇️', keywords: 'sparkle' },
+      { char: '✳️', keywords: 'eight-spoked asterisk' }, { char: '❎', keywords: 'cross mark button' },
+      { char: '🌐', keywords: 'globe with meridians' }, { char: '💠', keywords: 'diamond with a dot' },
+      { char: 'Ⓜ️', keywords: 'circled m' }, { char: '🌀', keywords: 'cyclone' },
+      { char: '💤', keywords: 'zzz sleep' }, { char: '🏧', keywords: 'atm sign' },
+      { char: '🚾', keywords: 'water closet' }, { char: '♿', keywords: 'wheelchair symbol' },
+      { char: '🅿️', keywords: 'p button' }, { char: '🈳', keywords: 'japanese vacancy button' },
+      { char: '🈂️', keywords: 'japanese service charge button' }, { char: '🛂', keywords: 'passport control' },
+      { char: '🛃', keywords: 'customs' }, { char: '🛄', keywords: 'baggage claim' },
+      { char: '🛅', keywords: 'left luggage' }, { char: '🚹', keywords: 'mens room' },
+      { char: '🚺', keywords: 'womens room' }, { char: '🚼', keywords: 'baby symbol' },
+      { char: '🚻', keywords: 'restroom' }, { char: '🚮', keywords: 'litter in bin sign' },
+      { char: '🎦', keywords: 'cinema' }, { char: '📶', keywords: 'antenna bars' },
+      { char: '🈁', keywords: 'japanese here button' }, { char: '🔣', keywords: 'input symbols' },
+      { char: 'ℹ️', keywords: 'information' }, { char: '🔤', keywords: 'input latin letters' },
+      { char: '🔡', keywords: 'input latin lowercase' }, { char: '🔠', keywords: 'input latin uppercase' },
+      { char: '🆖', keywords: 'ng button' }, { char: '🆗', keywords: 'ok button' },
+      { char: '🆙', keywords: 'up! button' }, { char: '🆒', keywords: 'cool button' },
+      { char: '🆕', keywords: 'new button' }, { char: '🆓', keywords: 'free button' },
+      { char: '0️⃣', keywords: 'keycap: 0' }, { char: '1️⃣', keywords: 'keycap: 1' },
+      { char: '2️⃣', keywords: 'keycap: 2' }, { char: '3️⃣', keywords: 'keycap: 3' },
+      { char: '4️⃣', keywords: 'keycap: 4' }, { char: '5️⃣', keywords: 'keycap: 5' },
+      { char: '6️⃣', keywords: 'keycap: 6' }, { char: '7️⃣', keywords: 'keycap: 7' },
+      { char: '8️⃣', keywords: 'keycap: 8' }, { char: '9️⃣', keywords: 'keycap: 9' },
+      { char: '🔟', keywords: 'keycap: 10' }, { char: '🔢', keywords: 'input numbers' },
+      { char: '#️⃣', keywords: 'keycap: #' }, { char: '*️⃣', keywords: 'keycap: *' },
+      { char: '⏏️', keywords: 'eject button' }, { char: '▶️', keywords: 'play button' },
+      { char: '⏸️', keywords: 'pause button' }, { char: '⏯️', keywords: 'play or pause button' },
+      { char: '⏹️', keywords: 'stop button' }, { char: '⏺️', keywords: 'record button' },
+      { char: '⏭️', keywords: 'next track button' }, { char: '⏮️', keywords: 'last track button' },
+      { char: '⏩', keywords: 'fast-forward button' }, { char: '⏪', keywords: 'fast reverse button' },
+      { char: '⏫', keywords: 'fast up button' }, { char: '⏬', keywords: 'fast down button' },
+      { char: '◀️', keywords: 'reverse button' }, { char: '🔼', keywords: 'up button' },
+      { char: '🔽', keywords: 'down button' }, { char: '➡️', keywords: 'right arrow' },
+      { char: '⬅️', keywords: 'left arrow' }, { char: '⬆️', keywords: 'up arrow' },
+      { char: '⬇️', keywords: 'down arrow' }, { char: '↗️', keywords: 'up-right arrow' },
+      { char: '↘️', keywords: 'down-right arrow' }, { char: '↙️', keywords: 'down-left arrow' },
+      { char: '↖️', keywords: 'up-left arrow' }, { char: '↕️', keywords: 'up-down arrow' },
+      { char: '↔️', keywords: 'left-right arrow' }, { char: '↪️', keywords: 'left arrow curving right' },
+      { char: '↩️', keywords: 'right arrow curving left' }, { char: '⤴️', keywords: 'right arrow curving up' },
+      { char: '⤵️', keywords: 'right arrow curving down' }, { char: '🔀', keywords: 'shuffle tracks button' },
+      { char: '🔁', keywords: 'repeat button' }, { char: '🔂', keywords: 'repeat single button' },
+      { char: '🔄', keywords: 'counterclockwise arrows button' }, { char: '🔃', keywords: 'clockwise vertical arrows' },
+      { char: '🎵', keywords: 'musical note' }, { char: '🎶', keywords: 'musical notes' },
+      { char: '➕', keywords: 'plus' }, { char: '➖', keywords: 'minus' },
+      { char: '➗', keywords: 'divide' }, { char: '✖️', keywords: 'multiply' },
+      { char: '♾️', keywords: 'infinity' }, { char: '💲', keywords: 'heavy dollar sign' },
+      { char: '💱', keywords: 'currency exchange' }, { char: '™️', keywords: 'trade mark' },
+      { char: '©️', keywords: 'copyright' }, { char: '®️', keywords: 'registered' },
+      { char: '〰️', keywords: 'wavy dash' }, { char: '➰', keywords: 'curly loop' },
+      { char: '➿', keywords: 'double curly loop' }, { char: '🔚', keywords: 'end arrow' },
+      { char: '🔙', keywords: 'back arrow' }, { char: '🔛', keywords: 'on! arrow' },
+      { char: '🔝', keywords: 'top arrow' }, { char: '🔜', keywords: 'soon arrow' },
+      { char: '✔️', keywords: 'check mark' }, { char: '☑️', keywords: 'check box with check' },
+      { char: '🔘', keywords: 'radio button' }, { char: '⚪', keywords: 'white circle' },
+      { char: '⚫', keywords: 'black circle' }, { char: '🔴', keywords: 'red circle' },
+      { char: '🔵', keywords: 'blue circle' }, { char: '🔺', keywords: 'red triangle pointed up' },
+      { char: '🔻', keywords: 'red triangle pointed down' }, { char: '🔸', keywords: 'small orange diamond' },
+      { char: '🔹', keywords: 'small blue diamond' }, { char: '🔶', keywords: 'large orange diamond' },
+      { char: '🔷', keywords: 'large blue diamond' }, { char: '🔳', keywords: 'white square button' },
+      { char: '🔲', keywords: 'black square button' }, { char: '▪️', keywords: 'black small square' },
+      { char: '▫️', keywords: 'white small square' }, { char: '◾', keywords: 'black medium-small square' },
+      { char: '◽', keywords: 'white medium-small square' }, { char: '◼️', keywords: 'black medium square' },
+      { char: '◻️', keywords: 'white medium square' }, { char: '⬛', keywords: 'black large square' },
+      { char: '⬜', keywords: 'white large square' }, { char: '🔈', keywords: 'speaker low volume' },
+      { char: '🔇', keywords: 'muted speaker' }, { char: '🔉', keywords: 'speaker medium volume' },
+      { char: '🔊', keywords: 'speaker high volume' }, { char: '🔔', keywords: 'bell' },
+      { char: '🔕', keywords: 'bell with slash' }, { char: '📣', keywords: 'megaphone' },
+      { char: '📢', keywords: 'loudspeaker' }, { char: '👁️‍🗨️', keywords: 'eye in speech bubble' },
+      { char: '💬', keywords: 'speech balloon' }, { char: '💭', keywords: 'thought balloon' },
+      { char: '🗯️', keywords: 'right anger bubble' }, { char: '♠️', keywords: 'spade suit' },
+      { char: '♣️', keywords: 'club suit' }, { char: '♥️', keywords: 'heart suit' },
+      { char: '♦️', keywords: 'diamond suit' }, { char: '🃏', keywords: 'joker' },
+      { char: '🎴', keywords: 'flower playing cards' }, { char: '🀄', keywords: 'mahjong red dragon' },
+      { char: '🕐', keywords: 'one oclock' }, { char: '🕑', keywords: 'two oclock' },
+      { char: '🕒', keywords: 'three oclock' }, { char: '🕓', keywords: 'four oclock' },
+      { char: '🕔', keywords: 'five oclock' }, { char: '🕕', keywords: 'six oclock' },
+      { char: '🕖', keywords: 'seven oclock' }, { char: '🕗', keywords: 'eight oclock' },
+      { char: '🕘', keywords: 'nine oclock' }, { char: '🕙', keywords: 'ten oclock' },
+      { char: '🕚', keywords: 'eleven oclock' }, { char: '🕛', keywords: 'twelve oclock' },
+      { char: '🕜', keywords: 'one-thirty' }, { char: '🕝', keywords: 'two-thirty' },
+      { char: '🕞', keywords: 'three-thirty' }, { char: '🕟', keywords: 'four-thirty' },
+      { char: '🕠', keywords: 'five-thirty' }, { char: '🕡', keywords: 'six-thirty' },
+      { char: '🕢', keywords: 'seven-thirty' }, { char: '🕣', keywords: 'eight-thirty' },
+      { char: '🕤', keywords: 'nine-thirty' }, { char: '🕥', keywords: 'ten-thirty' },
+      { char: '🕦', keywords: 'eleven-thirty' }, { char: '🕧', keywords: 'twelve-thirty' }
+    ];
+
+    // Engineering & Programming Skills List
+    const engineeringSkills = [
+      "C", "C++", "Java", "Python", "JavaScript", "TypeScript", "HTML", "CSS", 
+      "React", "Angular", "Vue.js", "Node.js", "Express.js", "Django", "Flask", 
+      "Spring Boot", "SQL", "MySQL", "PostgreSQL", "MongoDB", "Firebase", 
+      "AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "Git", "GitHub", 
+      "Machine Learning", "Deep Learning", "Artificial Intelligence", "Data Science", 
+      "Natural Language Processing", "Computer Vision", "Cyber Security", "Ethical Hacking", 
+      "Blockchain", "Solidity", "Smart Contracts", "IoT (Internet of Things)", 
+      "Arduino", "Raspberry Pi", "Embedded Systems", "Verilog", "VHDL", "FPGA", 
+      "MATLAB", "Simulink", "AutoCAD", "SolidWorks", "CATIA", "ANSYS", 
+      "Revit", "STAAD.Pro", "Civil 3D", "PLC", "SCADA", "Automation", 
+      "Android Development", "iOS Development", "Flutter", "React Native", 
+      "Unity 3D", "Unreal Engine", "Game Development", "UI/UX Design", "Figma"
+    ];
+
+    let currentProfileEmail = "";
+    let currentProfileData = {};
+    let editingAchievementIndex = null; // Track which achievement is being edited
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const email = new URLSearchParams(window.location.search).get('email');
+      if (!email) {
+        document.getElementById("profileContent").innerHTML = '<p class="text-red-500">Error: No profile email specified.</p>';
+        return;
+      }
+      
+      // Check if we should open chat automatically (from email link)
+      const openChat = new URLSearchParams(window.location.search).get('open_chat');
+      if (openChat === 'true') {
+        toggleChat();
+      }
+      currentProfileEmail = email;
+      fetchProfile(email);
+      renderEmojiList(emojiData);
+
+      // Close emoji picker when clicking outside
+      document.addEventListener('click', function(event) {
+        const emojiPicker = document.getElementById('emojiPicker');
+        const emojiBtn = document.getElementById('emojiToggleBtn');
+        
+        if (!emojiPicker.classList.contains('hidden') && 
+            !emojiPicker.contains(event.target) && 
+            !emojiBtn.contains(event.target)) {
+          toggleEmojiPicker();
+        }
+      });
+
+      // Simulate Online/Offline Status randomly for demo
+      const isOnline = Math.random() > 0.5;
+      const statusEl = document.getElementById('chatUserStatus');
+      
+      if (isOnline) {
+        statusEl.innerHTML = '● Online';
+        statusEl.className = 'text-xs text-green-400';
+        window.isUserOnline = true;
+      } else {
+        // Generate random last seen
+        const date = new Date();
+        date.setMinutes(date.getMinutes() - Math.floor(Math.random() * 60));
+        const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        statusEl.innerHTML = `Last seen today at ${timeStr}`;
+        statusEl.className = 'text-xs text-gray-400';
+        window.isUserOnline = false;
+      }
+
+      // Close menus when clicking outside
+      document.addEventListener('click', function() {
+        document.querySelectorAll('[id^="ach-menu-"], [id^="resume-menu"], [id^="skill-menu-"]').forEach(el => el.classList.add('hidden'));
+      });
+    });
+
+    function fetchProfile(email) {
+      fetch(`/get-profile/${email}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            currentProfileData = data.profile;
+            renderProfile(data.profile);
+          } else {
+            document.getElementById("profileContent").innerHTML = `<p class="text-red-500">Error: ${data.message}</p>`;
+          }
+        })
+        .catch(error => {
+          console.error("Error fetching profile:", error);
+          document.getElementById("profileContent").innerHTML = '<p class="text-red-500">Error loading profile data.</p>';
+        });
+    }
+
+    function renderProfile(profile) {
+      const content = document.getElementById("profileContent");
+      
+      const name = profile.Name || profile.fullName || "Unknown";
+      const domain = profile.Domain || profile.developerType || "Not specified";
+      const company = profile.Company || profile.company || "Not specified";
+      const skills = profile.Skills || profile.skills || [];
+      const batch = profile.Batch || profile.batch || "";
+      const about = profile.About || profile.about || "";
+      const avatar = profile.profilePhoto || "";
+      const email = profile.Email || profile.email || "";
+      const regNo = profile.registrationNumber || "N/A";
+      const resume = profile.resume || ""; // Base64 or link
+      const achievements = profile.achievements || []; // Array of objects {title, desc}
+
+      // Update Chat Header
+      document.getElementById("chatUserName").innerText = name;
+      // Avatar logic for chat header can be added here if needed
+      
+      const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+      
+      // Robust skills parsing: Prefer the array version if available (from updates), else parse string
+      let rawSkills = profile.skills || profile.Skills || [];
+      const skillsArray = Array.isArray(rawSkills) ? rawSkills : (typeof rawSkills === 'string' ? rawSkills.split(',') : []);
+
+      // Check Ownership to show/hide buttons - DISABLED to show for all
+      // const loggedInEmail = sessionStorage.getItem('userEmail');
+      // if (loggedInEmail && (loggedInEmail.toLowerCase() === email.toLowerCase())) {
+      //   document.getElementById('ownerActions').classList.remove('hidden');
+      //   document.getElementById('ownerActions').classList.add('flex');
+      //   document.getElementById('editPhotoBtn').classList.remove('hidden');
+      // }
+
+      let avatarHtml = avatar 
+        ? `<img src="${avatar}" class="w-40 h-40 rounded-full object-cover border-4 border-white shadow-lg cursor-pointer" onclick="openImageModal('${avatar}', true)">`
+        : `<div class="w-40 h-40 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-white text-5xl font-bold border-4 border-white shadow-lg cursor-pointer" onclick="openImageModal('', true)">${initials}</div>`;
+
+      content.innerHTML = `
+        <div class="flex flex-col items-center text-center">
+          <!-- Avatar -->
+          <div class="p-2 rounded-full bg-pink-100 -mt-24 mb-4">
+            ${avatarHtml}
+          </div>
+          
+          <!-- Name and Domain -->
+          <h1 class="text-4xl font-bold text-gray-800">${name}</h1>
+          <p class="text-xl text-pink-600 font-medium mt-1">${domain}</p>
+        </div>
+
+        <!-- Details Section -->
+        <div class="mt-10 border-t border-gray-200 pt-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+            <div class="detail-item"><i class="fas fa-envelope detail-icon"></i><span>${email}</span></div>
+            <div class="detail-item"><i class="fas fa-id-card detail-icon"></i><span>Reg No: ${regNo}</span></div>
+            ${company !== "Not specified" ? `<div class="detail-item"><i class="fas fa-building detail-icon"></i><span>Works at <strong>${company}</strong></span></div>` : ''}
+            ${batch ? `<div class="detail-item"><i class="fas fa-graduation-cap detail-icon"></i><span>Batch of ${new Date(batch).getFullYear()}</span></div>` : ''}
+          </div>
+
+          <!-- About Section -->
+          ${about ? `
+            <div class="mt-8">
+              <h3 class="text-2xl font-semibold text-gray-700 mb-2">About Me</h3>
+              <p class="text-gray-600 leading-relaxed">${about}</p>
+            </div>
+          ` : ''}
+
+          <!-- Resume Section -->
+          ${resume ? `
+            <div class="mt-12 mb-8 text-left">
+              <h3 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-purple-600 mb-8 uppercase tracking-widest drop-shadow-sm" style="font-family: 'Segoe UI', sans-serif;">RESUME</h3>
+              <div class="p-6 bg-blue-50 rounded-xl border border-blue-200 flex items-center justify-between relative overflow-visible shadow-md">
+              <div>
+                <p class="text-lg text-blue-800 font-bold"><i class="fas fa-file-alt mr-2"></i> Document</p>
+                <p class="text-sm text-blue-600">Click to view or download</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <a href="${resume}" download="Resume_${name}.pdf" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-700 transition no-underline shadow-lg" target="_blank">Download</a>
+                
+                <!-- Resume Menu -->
+                <div class="relative">
+                    <button onclick="toggleMenu(event, 'resume-menu')" class="text-blue-800 hover:text-blue-600 p-2 focus:outline-none rounded-full hover:bg-blue-100 transition"><i class="fas fa-ellipsis-v"></i></button>
+                    <div id="resume-menu" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-xl border border-gray-100 z-30 overflow-hidden">
+                        <a href="#" onclick="triggerResumeUpload(); return false;" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition border-b border-gray-50"><i class="fas fa-sync-alt mr-2"></i> Update</a>
+                        <a href="#" onclick="deleteResume(); return false;" class="block px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition"><i class="fas fa-trash-alt mr-2"></i> Delete</a>
+                    </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          ` : ''}
+
+          <!-- Achievements Section -->
+          ${achievements && achievements.length > 0 ? `
+            <div class="mt-12 mb-8 text-left">
+              <h3 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-purple-600 mb-8 uppercase tracking-widest drop-shadow-sm" style="font-family: 'Segoe UI', sans-serif;">ACHIEVEMENTS</h3>
+              <div class="space-y-6">
+                ${achievements.map((ach, index) => `
+                  <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-xl relative overflow-visible transition hover:shadow-2xl group">
+                    <div class="absolute top-0 left-0 w-3 h-full bg-gradient-to-b from-pink-500 to-purple-600 rounded-l-2xl"></div>
+                    
+                    <!-- Achievement Menu -->
+                    <div class="absolute top-4 right-4 z-20">
+                        <button onclick="toggleMenu(event, 'ach-menu-${index}')" class="text-gray-400 hover:text-gray-700 p-2 rounded-full hover:bg-gray-100 transition focus:outline-none">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div id="ach-menu-${index}" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-xl border border-gray-100 z-30 overflow-hidden">
+                            <a href="#" onclick="editAchievement(${index}); return false;" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition border-b border-gray-50">
+                                <i class="fas fa-edit mr-2"></i> Update
+                            </a>
+                            <a href="#" onclick="deleteAchievement(${index}); return false;" class="block px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition">
+                                <i class="fas fa-trash-alt mr-2"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+
+                    <h4 class="text-3xl font-extrabold text-gray-800 mb-3">${ach.title}</h4>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">${ach.desc}</p>
+                    ${ach.certificate ? `
+                      <div class="mt-4 border-t border-gray-100 pt-4">
+                        <p class="text-sm font-bold text-gray-500 mb-3 uppercase tracking-wide">Certificate</p>
+                        <img src="${ach.certificate}" class="h-48 object-contain rounded-lg shadow-md border border-gray-200 cursor-pointer hover:scale-105 transition bg-gray-50" onclick="openImageModal('${ach.certificate}', false)">
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Skills Section -->
+          ${skillsArray.length > 0 ? `
+            <div class="mt-12 mb-8 text-left">
+              <h3 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-purple-600 mb-8 uppercase tracking-widest drop-shadow-sm" style="font-family: 'Segoe UI', sans-serif;">SKILLS</h3>
+              <div class="flex flex-wrap gap-4">
+                ${skillsArray.map((skill, index) => `
+                  <div class="relative group inline-block">
+                      <span class="bg-white border-2 border-pink-500 text-pink-600 py-3 pl-6 pr-10 rounded-full text-lg font-bold shadow-md hover:bg-pink-50 transition transform hover:-translate-y-1 cursor-default block">${skill.trim()}</span>
+                      <button onclick="toggleMenu(event, 'skill-menu-${index}')" class="absolute right-3 top-1/2 -translate-y-1/2 text-pink-400 hover:text-pink-700 p-1 rounded-full focus:outline-none">
+                          <i class="fas fa-ellipsis-v text-sm"></i>
+                      </button>
+                      <div id="skill-menu-${index}" class="hidden absolute left-1/2 -translate-x-1/2 top-full mt-2 w-32 bg-white rounded-lg shadow-xl border border-gray-100 z-30 overflow-hidden">
+                          <a href="#" onclick="deleteSkill('${skill.trim()}'); return false;" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition text-center"><i class="fas fa-trash-alt mr-1"></i> Delete</a>
+                      </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openImageModal(src, editable = true) {
+      const img = document.getElementById('modalImage');
+      if (src) {
+        img.src = src;
+      } else {
+        img.src = "https://via.placeholder.com/400x400?text=No+Image";
+      }
+      
+      if (editable) {
+        document.getElementById('editPhotoBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('editPhotoBtn').classList.add('hidden');
+      }
+      document.getElementById('savePhotoBtn').classList.add('hidden');
+      document.getElementById('imageModal').classList.remove('hidden');
+      document.getElementById('imageModal').classList.add('flex');
+    }
+
+    function closeImageModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+      document.getElementById('imageModal').classList.remove('flex');
+    }
+
+    // --- Menu Logic ---
+    function toggleMenu(event, menuId) {
+      event.stopPropagation();
+      // Close all other menus first
+      document.querySelectorAll('[id^="ach-menu-"], [id^="resume-menu"], [id^="skill-menu-"]').forEach(el => {
+          if (el.id !== menuId) el.classList.add('hidden');
+      });
+      const menu = document.getElementById(menuId);
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // --- Resume Upload Logic ---
+    function triggerResumeUpload() {
+      document.getElementById('resumeUploadInput').click();
+    }
+
+    function handleResumeUpload(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const base64Resume = e.target.result;
+          updateProfileData({ resume: base64Resume }, "Resume uploaded successfully!");
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function deleteResume() {
+      if(!confirm("Are you sure you want to delete your resume?")) return;
+      updateProfileData({ resume: "" }, "Resume deleted successfully!");
+    }
+
+    // --- Photo Edit Logic ---
+    function triggerPhotoEdit() {
+      document.getElementById('photoEditInput').click();
+    }
+
+    let tempPhotoData = null;
+
+    function handlePhotoEdit(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          tempPhotoData = e.target.result;
+          // Show preview
+          document.getElementById('modalImage').src = tempPhotoData;
+          // Show Save button
+          document.getElementById('savePhotoBtn').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function savePhoto() {
+      if (tempPhotoData) {
+        updateProfileData({ profilePhoto: tempPhotoData }, "Profile photo updated!");
+        document.getElementById('savePhotoBtn').classList.add('hidden');
+      }
+    }
+
+    // --- Skills Modal Logic ---
+    function openSkillsModal() {
+      const container = document.getElementById('skillsListContainer');
+      container.innerHTML = '';
+      
+      // Get current skills to check them
+      const currentSkills = currentProfileData.skills || [];
+      
+      engineeringSkills.forEach(skill => {
+        const isChecked = currentSkills.includes(skill) ? 'checked' : '';
+        const div = document.createElement('div');
+        div.className = 'flex items-center gap-2 p-2 hover:bg-gray-100 rounded cursor-pointer';
+        div.innerHTML = `
+          <input type="checkbox" value="${skill}" id="skill_${skill}" class="w-4 h-4 text-pink-600" ${isChecked}>
+          <label for="skill_${skill}" class="cursor-pointer text-sm font-medium text-gray-700">${skill}</label>
+        `;
+        container.appendChild(div);
+      });
+      
+      const modal = document.getElementById('skillsModal');
+      modal.style.display = 'flex';
+    }
+
+    function closeSkillsModal() {
+      document.getElementById('skillsModal').style.display = 'none';
+    }
+
+    function saveSkills() {
+      const checkboxes = document.querySelectorAll('#skillsListContainer input[type="checkbox"]:checked');
+      const selectedSkills = Array.from(checkboxes).map(cb => cb.value);
+      
+      updateProfileData({ skills: selectedSkills }, "Skills updated successfully!");
+      closeSkillsModal();
+    }
+
+    function deleteSkill(skillToDelete) {
+      if(!confirm(`Are you sure you want to delete the skill "${skillToDelete}"?`)) return;
+      const currentSkills = currentProfileData.skills || [];
+      const updatedSkills = currentSkills.filter(s => s !== skillToDelete);
+      
+      updateProfileData({ skills: updatedSkills }, "Skill deleted successfully!");
+    }
+
+    // --- Achievement Modal Logic ---
+    function openAchievementModal() {
+      document.getElementById('achieveTitle').value = '';
+      document.getElementById('achieveDesc').value = '';
+      document.getElementById('achieveCert').value = ''; // Clear file input
+      editingAchievementIndex = null; // Reset editing index
+      document.querySelector('#achievementModal button[onclick="saveAchievement()"]').innerText = "Post"; // Reset button text
+      const modal = document.getElementById('achievementModal');
+      modal.style.display = 'flex';
+    }
+
+    function closeAchievementModal() {
+      document.getElementById('achievementModal').style.display = 'none';
+    }
+
+    function deleteAchievement(index) {
+      if(!confirm("Are you sure you want to delete this achievement?")) return;
+      const currentAchievements = currentProfileData.achievements || [];
+      currentAchievements.splice(index, 1);
+      updateProfileData({ achievements: currentAchievements }, "Achievement deleted successfully!");
+    }
+
+    function editAchievement(index) {
+      const currentAchievements = currentProfileData.achievements || [];
+      const ach = currentAchievements[index];
+      if (!ach) return;
+
+      document.getElementById('achieveTitle').value = ach.title;
+      document.getElementById('achieveDesc').value = ach.desc;
+      document.getElementById('achieveCert').value = ''; // Cannot pre-fill file input
+      
+      editingAchievementIndex = index; // Set editing index
+      document.querySelector('#achievementModal button[onclick="saveAchievement()"]').innerText = "Update Post"; // Change button text
+      
+      const modal = document.getElementById('achievementModal');
+      modal.style.display = 'flex';
+      document.getElementById(`ach-menu-${index}`).classList.add('hidden'); // Close menu
+    }
+
+    function saveAchievement() {
+      const title = document.getElementById('achieveTitle').value;
+      const desc = document.getElementById('achieveDesc').value;
+      const certInput = document.getElementById('achieveCert');
+      
+      if (!title) {
+        alert("Please enter an achievement title.");
+        return;
+      }
+
+      const processSave = (certBase64) => {
+        // Get existing achievements and add new one
+        const currentAchievements = currentProfileData.achievements || [];
+        
+        if (editingAchievementIndex !== null && editingAchievementIndex >= 0) {
+            // Update existing
+            const existing = currentAchievements[editingAchievementIndex];
+            currentAchievements[editingAchievementIndex] = {
+                title, 
+                desc, 
+                certificate: certBase64 || existing.certificate // Keep old cert if no new one
+            };
+            updateProfileData({ achievements: currentAchievements }, "Achievement updated successfully!");
+        } else {
+            // Add new
+            const newAchievement = { title, desc, certificate: certBase64 };
+            const updatedAchievements = [...currentAchievements, newAchievement];
+            updateProfileData({ achievements: updatedAchievements }, "Achievement posted successfully!");
+        }
+        
+        closeAchievementModal();
+      };
+
+      if (certInput.files && certInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) { processSave(e.target.result); };
+        reader.readAsDataURL(certInput.files[0]);
+      } else {
+        processSave(null);
+      }
+    }
+
+    // --- Generic Update Function ---
+    function updateProfileData(dataToUpdate, successMsg) {
+      // Add email to identify user
+      dataToUpdate.email = currentProfileEmail;
+
+      // Show loading indicator (optional)
+      const loadingToast = document.createElement('div');
+      loadingToast.className = 'fixed top-5 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg z-[3000]';
+      loadingToast.innerText = 'Saving changes...';
+      document.body.appendChild(loadingToast);
+
+      fetch("/update-account", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dataToUpdate)
+      })
+      .then(response => response.json())
+      .then(data => {
+        loadingToast.remove();
+        if (data.success) {
+          alert(successMsg);
+          // Refresh profile data
+          fetchProfile(currentProfileEmail);
+        } else {
+          alert("Error updating profile: " + data.message);
+        }
+      })
+      .catch(error => {
+        loadingToast.remove();
+        alert("Server error: " + error.message);
+      });
+    }
+
+    // Chat Functions
+    function toggleChat() {
+      const sidebar = document.getElementById('chatSidebar');
+      const overlay = document.getElementById('chatOverlay');
+      const emojiPicker = document.getElementById('emojiPicker');
+      
+      if (sidebar.classList.contains('translate-x-full')) {
+        sidebar.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+        emojiPicker.classList.add('hidden'); // Close emoji picker when chat closes
+        emojiPicker.classList.remove('flex');
+      }
+    }
+
+    function toggleAttachments() {
+      const menu = document.getElementById('attachmentMenu');
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+      
+      // Close emoji picker if open
+      const emojiPicker = document.getElementById('emojiPicker');
+      emojiPicker.classList.add('hidden');
+      emojiPicker.classList.remove('flex');
+    }
+
+    function toggleEmojiPicker() {
+      const picker = document.getElementById('emojiPicker');
+      picker.classList.toggle('hidden');
+      picker.classList.toggle('flex');
+      
+      // Close attachment menu if open
+      const attachmentMenu = document.getElementById('attachmentMenu');
+      attachmentMenu.classList.add('hidden');
+      attachmentMenu.classList.remove('flex');
+    }
+
+    function renderEmojiList(emojis) {
+      const list = document.getElementById('emojiList');
+      list.innerHTML = emojis.map(e => 
+        `<button class="text-xl p-1 hover:bg-gray-700 rounded transition" onclick="addEmoji('${e.char}')" title="${e.keywords}">${e.char}</button>`
+      ).join('');
+    }
+
+    function filterEmojis() {
+      const query = document.getElementById('emojiSearch').value.toLowerCase();
+      const filtered = emojiData.filter(e => e.keywords.includes(query));
+      renderEmojiList(filtered);
+    }
+
+    function addEmoji(char) {
+      const input = document.getElementById('messageInput');
+      input.value += char;
+      input.focus();
+    }
+
+    function handleEnter(e) {
+      if (e.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage(text, 'sent');
+      input.value = '';
+      
+      // If user is offline, send email notification
+      if (!window.isUserOnline) {
+        const recipientEmail = new URLSearchParams(window.location.search).get('email');
+        const senderEmail = sessionStorage.getItem('userEmail') || "guest@example.com";
+        const senderName = "Student"; // You could fetch this from profile if available
+
+        fetch('/send-chat-notification', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                recipient_email: recipientEmail,
+                sender_email: senderEmail,
+                sender_name: senderName,
+                message: text
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) {
+                const container = document.getElementById('chatMessages');
+                const notif = document.createElement('div');
+                notif.className = 'text-center text-xs text-gray-500 my-2 italic';
+                notif.innerHTML = '<i class="fas fa-envelope"></i> User is offline. Notification sent to their email.';
+                container.appendChild(notif);
+            }
+        });
+      } else {
+          // Simulate reply if online
+          setTimeout(() => {
+            appendMessage("Thanks for connecting! How can I help you?", 'received');
+          }, 1500);
+      }
+    }
+
+    function sendAttachment(type) {
+      toggleAttachments();
+      
+      if (type === 'Image') {
+        document.getElementById('imageInput').click();
+      } else if (type === 'PDF') {
+        document.getElementById('pdfInput').click();
+      } else if (type === 'Location') {
+        if (navigator.geolocation) {
+            appendMessage('<i class="fas fa-spinner fa-spin"></i> Fetching location...', 'sent');
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const mapLink = `https://www.google.com/maps?q=${lat},${lng}`;
+                    
+                    // Remove loading message
+                    const messages = document.getElementById('chatMessages');
+                    if (messages.lastElementChild && messages.lastElementChild.innerHTML.includes('Fetching location')) {
+                        messages.lastElementChild.remove();
+                    }
+                    
+                    const locationMsg = `📍 My Location:<br><a href="${mapLink}" target="_blank" class="text-blue-400 underline text-xs">View on Google Maps</a>`;
+                    appendMessage(locationMsg, 'sent');
+                },
+                (error) => {
+                    alert("Error fetching location: " + error.message);
+                }
+            );
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+      }
+    }
+
+    function handleFileSelect(input, type) {
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            
+            if (type === 'Image') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appendMessage(`📷 Sent Image:<br><img src="${e.target.result}" class="max-w-full rounded-lg border border-gray-600 mt-1" style="max-height: 150px;">`, 'sent');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                appendMessage(`📄 Sent PDF:<br><div class="flex items-center gap-2 mt-1 bg-gray-800 p-2 rounded border border-gray-600"><i class="fas fa-file-pdf text-red-400 text-xl"></i> <span class="text-sm underline">${file.name}</span></div>`, 'sent');
+            }
+            input.value = ''; // Reset
+        }
+    }
+
+    function appendMessage(text, type) {
+      const container = document.getElementById('chatMessages');
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      const msgDiv = document.createElement('div');
+      msgDiv.className = type === 'sent' ? 'self-end max-w-[85%]' : 'self-start max-w-[85%]';
+      
+      const senderName = type === 'sent' ? 'You' : document.getElementById("chatUserName").innerText;
+      const bubbleColor = type === 'sent' ? 'bg-pink-600' : 'bg-gray-700';
+      const rounded = type === 'sent' ? 'rounded-tr-none' : 'rounded-tl-none';
+
+      msgDiv.innerHTML = `
+        <div class="text-xs text-pink-500 mb-1 ${type === 'sent' ? 'text-right' : 'text-left'} font-bold">${senderName}</div>
+        <div class="${bubbleColor} text-white p-3 rounded-2xl ${rounded} shadow-md text-sm">
+          ${text}
+        </div>
+        <div class="text-[10px] text-gray-400 mt-1 ${type === 'sent' ? 'text-right' : 'text-left'}">
+          ${time} ${type === 'sent' ? '<i class="fas fa-check-double text-blue-400 ml-1"></i>' : ''}
+        </div>
+      `;
+      
+      container.appendChild(msgDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // Chat Scroll to Top Logic
+    const chatContainer = document.getElementById('chatMessages');
+    const chatScrollBtn = document.getElementById('chatScrollTopBtn');
+
+    chatContainer.addEventListener('scroll', () => {
+      if (chatContainer.scrollTop > 200) {
+        chatScrollBtn.classList.remove('hidden');
+      } else {
+        chatScrollBtn.classList.add('hidden');
+      }
+    });
+
+    function scrollToTopChat() {
+      chatContainer.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html> chatScrollBtn.classList.add('hidden');
+      }
+    });
+
+    function scrollToTopChat() {
+      chatContainer.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

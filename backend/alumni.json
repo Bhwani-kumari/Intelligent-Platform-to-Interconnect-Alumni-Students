@@ -1,0 +1,1811 @@
+[
+  {
+    "StudentID": 3336,
+    "Name": "David Palmer",
+    "Age": 19,
+    "Email": "230101130086@centurionuniv.edu.in",
+    "Domain": "Mathematics",
+    "GPA": 3.16,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 8774,
+    "Name": "Andrew Roach",
+    "Age": 23,
+    "Email": "vbecker@harvey.com",
+    "Domain": "Chemistry",
+    "GPA": 3.75,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 1396,
+    "Name": "Jonathan Gonzalez",
+    "Age": 22,
+    "Email": "hollydavis@gmail.com",
+    "Domain": "Physics",
+    "GPA": 2.95,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6716,
+    "Name": "Kenneth Morrow",
+    "Age": 24,
+    "Email": "ganderson@wheeler-atkins.info",
+    "Domain": "Physics",
+    "GPA": 3.55,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 8830,
+    "Name": "Kaitlyn Martinez",
+    "Age": 18,
+    "Email": "hayesdiane@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 2.29,
+    "GraduationYear": 202
+  },
+  {
+    "StudentID": 5305,
+    "Name": "Tiffany Wolf",
+    "Age": 23,
+    "Email": "qanderson@taylor.com",
+    "Domain": "Mathematics",
+    "GPA": 3.3,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 5048,
+    "Name": "James Reyes",
+    "Age": 20,
+    "Email": "drodriguez@nguyen-cooper.info",
+    "Domain": "Chemistry",
+    "GPA": 2.44,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 5986,
+    "Name": "Samantha Sellers",
+    "Age": 20,
+    "Email": "michelle27@hubbard-webster.com",
+    "Domain": "Mathematics",
+    "GPA": 3.44,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 8721,
+    "Name": "Michael Kim",
+    "Age": 25,
+    "Email": "jacksonhannah@miles.com",
+    "Domain": "Computer Science",
+    "GPA": 3.27,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6622,
+    "Name": "Emily Davis",
+    "Age": 18,
+    "Email": "george02@hotmail.com",
+    "Domain": "Physics",
+    "GPA": 3.09,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 3254,
+    "Name": "Adam Evans",
+    "Age": 20,
+    "Email": "bryantmargaret@hernandez.com",
+    "Domain": "Physics",
+    "GPA": 3.42,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 8021,
+    "Name": "Alejandra Galloway",
+    "Age": 20,
+    "Email": "danielpowers@schmidt.com",
+    "Domain": "Chemistry",
+    "GPA": 2.33,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 9477,
+    "Name": "Cindy Johnston",
+    "Age": 22,
+    "Email": "james96@webb.org",
+    "Domain": "Mathematics",
+    "GPA": 3.76,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 9144,
+    "Name": "Taylor Krueger II",
+    "Age": 20,
+    "Email": "hleon@smith.net",
+    "Domain": "Computer Science",
+    "GPA": 2.02,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 4854,
+    "Name": "Kimberly Vang",
+    "Age": 23,
+    "Email": "carolyn34@yahoo.com",
+    "Domain": "Computer Science",
+    "GPA": 3.35,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 3690,
+    "Name": "Alex Allen",
+    "Age": 24,
+    "Email": "shawkaren@smith.net",
+    "Domain": "Physics",
+    "GPA": 3.21,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 4462,
+    "Name": "Dawn Caldwell",
+    "Age": 24,
+    "Email": "kelly96@gmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.92,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 3255,
+    "Name": "Connie Cline",
+    "Age": 22,
+    "Email": "patelmercedes@green.com",
+    "Domain": "Chemistry",
+    "GPA": 3.42,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 5446,
+    "Name": "Christine Smith",
+    "Age": 21,
+    "Email": "nicholasmejia@hotmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.43,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 8125,
+    "Name": "Dana Burke",
+    "Age": 23,
+    "Email": "davismichael@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 2.05,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 3052,
+    "Name": "Suzanne Lopez",
+    "Age": 18,
+    "Email": "thomasbennett@gmail.com",
+    "Domain": "Computer Science",
+    "GPA": 2.33,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 2602,
+    "Name": "Meagan Thompson",
+    "Age": 23,
+    "Email": "robert13@gmail.com",
+    "Domain": "Physics",
+    "GPA": 3.68,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 1866,
+    "Name": "Erica Welch",
+    "Age": 25,
+    "Email": "hernandezbrent@delgado-terry.com",
+    "Domain": "Mathematics",
+    "GPA": 3.84,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 4908,
+    "Name": "Debra Reilly",
+    "Age": 21,
+    "Email": "amy78@jackson.com",
+    "Domain": "Chemistry",
+    "GPA": 3.82,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6711,
+    "Name": "Rachel Hill",
+    "Age": 22,
+    "Email": "elizabeth41@hill-johnson.com",
+    "Domain": "Computer Science",
+    "GPA": 2.99,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 1165,
+    "Name": "Lauren Hill",
+    "Age": 22,
+    "Email": "timothy00@lopez.com",
+    "Domain": "Biology",
+    "GPA": 2.49,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 7657,
+    "Name": "Andrea Castro",
+    "Age": 19,
+    "Email": "valvarez@hotmail.com",
+    "Domain": "Mathematics",
+    "GPA": 3.16,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 4776,
+    "Name": "Sarah Cruz",
+    "Age": 24,
+    "Email": "melissa92@hicks.com",
+    "Domain": "Physics",
+    "GPA": 3.56,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 5711,
+    "Name": "Teresa Patrick PhD",
+    "Age": 25,
+    "Email": "hbrooks@nelson-bennett.info",
+    "Domain": "Physics",
+    "GPA": 3.58,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 8511,
+    "Name": "Brittany Thompson",
+    "Age": 19,
+    "Email": "chavezallison@yahoo.com",
+    "Domain": "Chemistry",
+    "GPA": 2.82,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 4009,
+    "Name": "Sean Wells",
+    "Age": 21,
+    "Email": "barreracourtney@nguyen.com",
+    "Domain": "Physics",
+    "GPA": 2.98,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 7998,
+    "Name": "Robert Simmons",
+    "Age": 24,
+    "Email": "daniel00@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.21,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 5676,
+    "Name": "William Holt",
+    "Age": 22,
+    "Email": "warrensmith@yahoo.com",
+    "Domain": "Chemistry",
+    "GPA": 2.15,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 8134,
+    "Name": "Brandon Garcia",
+    "Age": 19,
+    "Email": "brandon58@cummings-johnson.biz",
+    "Domain": "Computer Science",
+    "GPA": 2.73,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 5119,
+    "Name": "Alexander Jones",
+    "Age": 25,
+    "Email": "emily28@hotmail.com",
+    "Domain": "Physics",
+    "GPA": 2.92,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 7304,
+    "Name": "William Anderson",
+    "Age": 25,
+    "Email": "jacob29@gmail.com",
+    "Domain": "Mathematics",
+    "GPA": 3.51,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 3663,
+    "Name": "Shawna Glover",
+    "Age": 19,
+    "Email": "alison62@barrett.com",
+    "Domain": "Biology",
+    "GPA": 2.75,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 6423,
+    "Name": "Susan Galvan",
+    "Age": 22,
+    "Email": "theresa04@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.26,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 5155,
+    "Name": "Jason King",
+    "Age": 24,
+    "Email": "oliviawalls@hotmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.74,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 1066,
+    "Name": "Alexander Simmons",
+    "Age": 19,
+    "Email": "jrodriguez@cox.info",
+    "Domain": "Biology",
+    "GPA": 3.26,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 5773,
+    "Name": "James Moore",
+    "Age": 24,
+    "Email": "daniel72@long.com",
+    "Domain": "Physics",
+    "GPA": 2.37,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 8417,
+    "Name": "Frank Garza",
+    "Age": 19,
+    "Email": "jennifer82@cruz.com",
+    "Domain": "Mathematics",
+    "GPA": 2.67,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 4235,
+    "Name": "Cynthia Parker DVM",
+    "Age": 22,
+    "Email": "jasminelewis@washington.com",
+    "Domain": "Mathematics",
+    "GPA": 2.02,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 7002,
+    "Name": "Robert Smith",
+    "Age": 18,
+    "Email": "amanda74@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 2.7,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 5998,
+    "Name": "Marie Valdez",
+    "Age": 18,
+    "Email": "xwarner@nelson.com",
+    "Domain": "Computer Science",
+    "GPA": 3.5,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 9661,
+    "Name": "Patty Duke",
+    "Age": 18,
+    "Email": "sparksanna@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.6,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 5144,
+    "Name": "Teresa Lucas",
+    "Age": 20,
+    "Email": "epatel@edwards-smith.info",
+    "Domain": "Biology",
+    "GPA": 3.47,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 3719,
+    "Name": "Melanie Lowe",
+    "Age": 25,
+    "Email": "nicolepruitt@bell-gibson.org",
+    "Domain": "Computer Science",
+    "GPA": 3.05,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 9310,
+    "Name": "Isaiah Morales",
+    "Age": 25,
+    "Email": "lutzjason@neal.biz",
+    "Domain": "Physics",
+    "GPA": 3.06,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 9271,
+    "Name": "Connor Fry",
+    "Age": 19,
+    "Email": "masseytom@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.94,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4603,
+    "Name": "Autumn Nguyen",
+    "Age": 22,
+    "Email": "john53@hotmail.com",
+    "Domain": "Mathematics",
+    "GPA": 2.13,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 5001,
+    "Name": "Jasmin Pena",
+    "Age": 23,
+    "Email": "ajackson@hotmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.64,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 5618,
+    "Name": "Mrs. Carol Williams MD",
+    "Age": 22,
+    "Email": "janice01@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.56,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 3205,
+    "Name": "Andrew Lutz",
+    "Age": 20,
+    "Email": "patrick16@yahoo.com",
+    "Domain": "Chemistry",
+    "GPA": 3.16,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 8431,
+    "Name": "Julie Martin",
+    "Age": 25,
+    "Email": "angelawilliams@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.56,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4604,
+    "Name": "Lisa Brown",
+    "Age": 19,
+    "Email": "annette64@gmail.com",
+    "Domain": "Physics",
+    "GPA": 2.81,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 7287,
+    "Name": "Holly King",
+    "Age": 23,
+    "Email": "williamsjack@randolph.com",
+    "Domain": "Chemistry",
+    "GPA": 2.94,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 3481,
+    "Name": "Ricky Sanders",
+    "Age": 19,
+    "Email": "buckleyandrew@gmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.8,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 3068,
+    "Name": "Gary Taylor",
+    "Age": 21,
+    "Email": "veronicarogers@yahoo.com",
+    "Domain": "Mathematics",
+    "GPA": 2.62,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4514,
+    "Name": "Arthur Thornton",
+    "Age": 25,
+    "Email": "kirstenowen@yahoo.com",
+    "Domain": "Biology",
+    "GPA": 2.1,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 2499,
+    "Name": "Eric Leonard",
+    "Age": 23,
+    "Email": "theresarosales@gmail.com",
+    "Domain": "Biology",
+    "GPA": 2.39,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 5212,
+    "Name": "William Smith",
+    "Age": 23,
+    "Email": "daniel93@lee-morris.com",
+    "Domain": "Mathematics",
+    "GPA": 3.29,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 5550,
+    "Name": "Daniel Daniel",
+    "Age": 22,
+    "Email": "christianbrown@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.51,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 8265,
+    "Name": "Joel Nicholson",
+    "Age": 24,
+    "Email": "michaelpratt@murray.net",
+    "Domain": "Chemistry",
+    "GPA": 2.79,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6398,
+    "Name": "Benjamin Burke",
+    "Age": 18,
+    "Email": "colemary@cochran.net",
+    "Domain": "Computer Science",
+    "GPA": 2.47,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 2706,
+    "Name": "Brandi Roberts",
+    "Age": 24,
+    "Email": "joshua76@yahoo.com",
+    "Domain": "Computer Science",
+    "GPA": 3.88,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 9410,
+    "Name": "Patrick Anderson",
+    "Age": 19,
+    "Email": "meganlewis@butler-bright.com",
+    "Domain": "Computer Science",
+    "GPA": 2.75,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 5851,
+    "Name": "Jerry Butler",
+    "Age": 19,
+    "Email": "sherri94@hines.net",
+    "Domain": "Computer Science",
+    "GPA": 2.18,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 9842,
+    "Name": "Cynthia Garrett",
+    "Age": 19,
+    "Email": "rhall@gmail.com",
+    "Domain": "Mathematics",
+    "GPA": 3.18,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6069,
+    "Name": "Carrie Hall",
+    "Age": 20,
+    "Email": "stewartlori@yahoo.com",
+    "Domain": "Chemistry",
+    "GPA": 2.33,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 7081,
+    "Name": "Paul Brown",
+    "Age": 22,
+    "Email": "uyoder@miller.com",
+    "Domain": "Chemistry",
+    "GPA": 3.46,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 9812,
+    "Name": "William Villarreal",
+    "Age": 20,
+    "Email": "petersoncheryl@davis-bush.com",
+    "Domain": "Physics",
+    "GPA": 3.92,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 1790,
+    "Name": "Randy Pittman",
+    "Age": 19,
+    "Email": "robin33@knapp.com",
+    "Domain": "Physics",
+    "GPA": 3.92,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 8268,
+    "Name": "Alexandra Roth",
+    "Age": 20,
+    "Email": "kristin46@hotmail.com",
+    "Domain": "Mathematics",
+    "GPA": 2.87,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 1383,
+    "Name": "Stephanie Mitchell",
+    "Age": 18,
+    "Email": "michellemoody@williams.com",
+    "Domain": "Chemistry",
+    "GPA": 3.68,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 4197,
+    "Name": "Michelle Kemp",
+    "Age": 23,
+    "Email": "susanwilliams@hotmail.com",
+    "Domain": "Computer Science",
+    "GPA": 2.53,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 4517,
+    "Name": "Corey Hicks",
+    "Age": 25,
+    "Email": "fosterglen@gmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.23,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6733,
+    "Name": "Melinda Hancock",
+    "Age": 25,
+    "Email": "linda93@gmail.com",
+    "Domain": "Biology",
+    "GPA": 2.6,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 5406,
+    "Name": "Julian Smith",
+    "Age": 22,
+    "Email": "joseph78@gmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.84,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 5652,
+    "Name": "Brooke Davis",
+    "Age": 19,
+    "Email": "millerkevin@white.com",
+    "Domain": "Chemistry",
+    "GPA": 3.35,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4846,
+    "Name": "Diane Williams",
+    "Age": 20,
+    "Email": "zmclean@boyd.net",
+    "Domain": "Computer Science",
+    "GPA": 2.83,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 9806,
+    "Name": "Stephanie Beck",
+    "Age": 18,
+    "Email": "rwinters@hotmail.com",
+    "Domain": "Biology",
+    "GPA": 2.74,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 8526,
+    "Name": "Joe Kim",
+    "Age": 23,
+    "Email": "salinaschristine@gmail.com",
+    "Domain": "Mathematics",
+    "GPA": 3.5,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 3257,
+    "Name": "Tammy Byrd",
+    "Age": 22,
+    "Email": "phillipsmith@gmail.com",
+    "Domain": "Mathematics",
+    "GPA": 3.67,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 1214,
+    "Name": "Scott Gomez",
+    "Age": 24,
+    "Email": "jacksonjulie@estrada.org",
+    "Domain": "Physics",
+    "GPA": 3.28,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 2921,
+    "Name": "Sean Davis",
+    "Age": 24,
+    "Email": "tina80@miller-navarro.com",
+    "Domain": "Computer Science",
+    "GPA": 3.97,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 1853,
+    "Name": "Luis Hunter",
+    "Age": 19,
+    "Email": "uschultz@palmer-lambert.biz",
+    "Domain": "Biology",
+    "GPA": 3.07,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 4418,
+    "Name": "Rachel Mahoney MD",
+    "Age": 25,
+    "Email": "teresamitchell@hernandez.net",
+    "Domain": "Computer Science",
+    "GPA": 2.14,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 6729,
+    "Name": "Christina Woodward",
+    "Age": 18,
+    "Email": "juan08@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.52,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 4509,
+    "Name": "Shawna Moore",
+    "Age": 21,
+    "Email": "joseyoung@richardson.net",
+    "Domain": "Physics",
+    "GPA": 3.16,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 8646,
+    "Name": "Stacy Jones",
+    "Age": 18,
+    "Email": "currymelissa@coleman-meza.info",
+    "Domain": "Mathematics",
+    "GPA": 2.84,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 4675,
+    "Name": "Ms. Susan Suarez",
+    "Age": 25,
+    "Email": "amanda13@smith.org",
+    "Domain": "Biology",
+    "GPA": 3.86,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 9291,
+    "Name": "Donna Briggs",
+    "Age": 23,
+    "Email": "avalenzuela@norris-wood.org",
+    "Domain": "Chemistry",
+    "GPA": 2.3,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 8808,
+    "Name": "Tiffany Russell",
+    "Age": 20,
+    "Email": "kimberly95@gmail.com",
+    "Domain": "Physics",
+    "GPA": 2.7,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 5441,
+    "Name": "Shawn Phillips",
+    "Age": 25,
+    "Email": "mbass@hotmail.com",
+    "Domain": "Mathematics",
+    "GPA": 3.77,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 6001,
+    "Name": "Peter Wilson",
+    "Age": 22,
+    "Email": "qcantu@woods.info",
+    "Domain": "Chemistry",
+    "GPA": 3.39,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 5630,
+    "Name": "Joe Bernard",
+    "Age": 21,
+    "Email": "kimberly88@herring.info",
+    "Domain": "Chemistry",
+    "GPA": 3.2,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 4311,
+    "Name": "Brittany Hamilton",
+    "Age": 21,
+    "Email": "smithkaren@yahoo.com",
+    "Domain": "Biology",
+    "GPA": 3.95,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 6577,
+    "Name": "Maria Rogers",
+    "Age": 20,
+    "Email": "reneemartinez@hotmail.com",
+    "Domain": "Physics",
+    "GPA": 2.11,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6809,
+    "Name": "Rebecca Miller",
+    "Age": 23,
+    "Email": "michaelconner@hotmail.com",
+    "Domain": "Biology",
+    "GPA": 2.76,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 2318,
+    "Name": "Bryan Velazquez",
+    "Age": 25,
+    "Email": "bpowell@gmail.com",
+    "Domain": "Mathematics",
+    "GPA": 3.0,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4948,
+    "Name": "William Montgomery",
+    "Age": 22,
+    "Email": "chavezryan@smith.com",
+    "Domain": "Chemistry",
+    "GPA": 2.85,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 7574,
+    "Name": "Robert Berg",
+    "Age": 24,
+    "Email": "stephensbrenda@perez.com",
+    "Domain": "Physics",
+    "GPA": 3.97,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 8155,
+    "Name": "Peter White",
+    "Age": 23,
+    "Email": "goodwinrachel@burke.org",
+    "Domain": "Computer Science",
+    "GPA": 3.52,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 5776,
+    "Name": "Ashley Garcia",
+    "Age": 20,
+    "Email": "daviscory@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.37,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 1857,
+    "Name": "Brandon Smith",
+    "Age": 25,
+    "Email": "ortizjoseph@moore.com",
+    "Domain": "Computer Science",
+    "GPA": 3.41,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 1742,
+    "Name": "Kristen Orozco",
+    "Age": 20,
+    "Email": "vbonilla@ho.com",
+    "Domain": "Biology",
+    "GPA": 2.86,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4406,
+    "Name": "Joanna Logan",
+    "Age": 21,
+    "Email": "yflores@brooks.info",
+    "Domain": "Physics",
+    "GPA": 3.86,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 2800,
+    "Name": "Mark Harper",
+    "Age": 19,
+    "Email": "mikayla15@chavez.com",
+    "Domain": "Computer Science",
+    "GPA": 2.99,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 1666,
+    "Name": "Jaime Hanson",
+    "Age": 20,
+    "Email": "whitechristine@gonzalez.info",
+    "Domain": "Computer Science",
+    "GPA": 3.23,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 1328,
+    "Name": "Johnathan Morris",
+    "Age": 21,
+    "Email": "cassiemcdonald@gmail.com",
+    "Domain": "Biology",
+    "GPA": 2.51,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 7728,
+    "Name": "Jeffrey Sosa",
+    "Age": 24,
+    "Email": "nhardin@thomas.com",
+    "Domain": "Computer Science",
+    "GPA": 2.38,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 6489,
+    "Name": "Mitchell Sharp",
+    "Age": 24,
+    "Email": "blackbrandi@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 3.25,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 9047,
+    "Name": "Jose Peters",
+    "Age": 23,
+    "Email": "zrowe@morales.net",
+    "Domain": "Chemistry",
+    "GPA": 2.14,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 5788,
+    "Name": "Jeffrey Torres",
+    "Age": 18,
+    "Email": "yvonnemiller@robinson.com",
+    "Domain": "Biology",
+    "GPA": 3.75,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 8426,
+    "Name": "Noah Lee",
+    "Age": 25,
+    "Email": "olucas@cline-robinson.com",
+    "Domain": "Physics",
+    "GPA": 2.2,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 8366,
+    "Name": "Jeremy Graham",
+    "Age": 20,
+    "Email": "dcontreras@hotmail.com",
+    "Domain": "Biology",
+    "GPA": 2.77,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 2963,
+    "Name": "Mary Harrison",
+    "Age": 21,
+    "Email": "tylerbaldwin@yahoo.com",
+    "Domain": "Biology",
+    "GPA": 2.99,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 3669,
+    "Name": "Meghan Roy",
+    "Age": 23,
+    "Email": "ystevens@yahoo.com",
+    "Domain": "Computer Science",
+    "GPA": 2.48,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 4925,
+    "Name": "Kevin Moore",
+    "Age": 20,
+    "Email": "michaelarroyo@guerrero.com",
+    "Domain": "Computer Science",
+    "GPA": 3.63,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6915,
+    "Name": "Pedro Roth",
+    "Age": 23,
+    "Email": "knightkelly@miller-wong.org",
+    "Domain": "Chemistry",
+    "GPA": 3.03,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4538,
+    "Name": "Holly Donaldson",
+    "Age": 23,
+    "Email": "katherine18@hammond.info",
+    "Domain": "Physics",
+    "GPA": 3.65,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 1663,
+    "Name": "Patricia Boyer",
+    "Age": 18,
+    "Email": "fcabrera@haynes-clark.com",
+    "Domain": "Physics",
+    "GPA": 3.32,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 1708,
+    "Name": "Alexander Mccarty",
+    "Age": 22,
+    "Email": "sandra21@burnett-gutierrez.com",
+    "Domain": "Biology",
+    "GPA": 3.37,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 9707,
+    "Name": "Michael Baldwin DDS",
+    "Age": 25,
+    "Email": "joshuagibbs@ross.biz",
+    "Domain": "Computer Science",
+    "GPA": 2.41,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 4188,
+    "Name": "Anna Harper",
+    "Age": 23,
+    "Email": "marcpatel@gmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.8,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 5902,
+    "Name": "Steve Green",
+    "Age": 24,
+    "Email": "gabrielbrown@hotmail.com",
+    "Domain": "Chemistry",
+    "GPA": 2.9,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 7107,
+    "Name": "Edwin Boyd",
+    "Age": 18,
+    "Email": "aaron93@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.44,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 8040,
+    "Name": "Emily Chambers",
+    "Age": 20,
+    "Email": "bridgessavannah@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 2.51,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 4140,
+    "Name": "Hunter Martinez",
+    "Age": 21,
+    "Email": "sandy22@rollins.com",
+    "Domain": "Physics",
+    "GPA": 2.02,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 3797,
+    "Name": "Victor Moss",
+    "Age": 21,
+    "Email": "morgan52@taylor.com",
+    "Domain": "Physics",
+    "GPA": 3.37,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 7752,
+    "Name": "Kelly Lucas",
+    "Age": 18,
+    "Email": "schwartztina@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.72,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 8473,
+    "Name": "Reginald Richardson",
+    "Age": 21,
+    "Email": "bakerjeremy@young-jones.info",
+    "Domain": "Computer Science",
+    "GPA": 2.04,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 1613,
+    "Name": "Patrick Sanchez",
+    "Age": 22,
+    "Email": "smithamanda@johnson.org",
+    "Domain": "Chemistry",
+    "GPA": 2.08,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 8298,
+    "Name": "Michelle Chen DDS",
+    "Age": 24,
+    "Email": "rebeccapreston@young.info",
+    "Domain": "Computer Science",
+    "GPA": 2.5,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6502,
+    "Name": "Richard Sherman",
+    "Age": 22,
+    "Email": "alexandra82@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 2.9,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 7506,
+    "Name": "Robert Williams",
+    "Age": 18,
+    "Email": "salvarado@yahoo.com",
+    "Domain": "Chemistry",
+    "GPA": 3.18,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 4633,
+    "Name": "Samuel Alexander",
+    "Age": 24,
+    "Email": "iherring@solis.com",
+    "Domain": "Computer Science",
+    "GPA": 3.77,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 9239,
+    "Name": "Anthony Graham",
+    "Age": 21,
+    "Email": "anamartin@hotmail.com",
+    "Domain": "Mathematics",
+    "GPA": 2.02,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 9872,
+    "Name": "Dr. Lynn Hoffman",
+    "Age": 25,
+    "Email": "jonathangarner@yahoo.com",
+    "Domain": "Mathematics",
+    "GPA": 3.26,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6585,
+    "Name": "Miss April Howard",
+    "Age": 21,
+    "Email": "brusso@hotmail.com",
+    "Domain": "Mathematics",
+    "GPA": 2.3,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 1594,
+    "Name": "Tyler Rodriguez",
+    "Age": 23,
+    "Email": "cruzjohn@hotmail.com",
+    "Domain": "Physics",
+    "GPA": 3.86,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 7265,
+    "Name": "Kevin Bowman",
+    "Age": 25,
+    "Email": "brownronald@clay.com",
+    "Domain": "Chemistry",
+    "GPA": 3.98,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 9985,
+    "Name": "Christopher Henry",
+    "Age": 19,
+    "Email": "steelejohn@nguyen.com",
+    "Domain": "Chemistry",
+    "GPA": 3.07,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 9204,
+    "Name": "Joshua Richardson",
+    "Age": 22,
+    "Email": "stephenanderson@gmail.com",
+    "Domain": "Chemistry",
+    "GPA": 2.14,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 1959,
+    "Name": "Amy Washington",
+    "Age": 21,
+    "Email": "stephen13@miller.com",
+    "Domain": "Biology",
+    "GPA": 3.85,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 4036,
+    "Name": "Amanda Cook",
+    "Age": 18,
+    "Email": "hannahdillon@giles.com",
+    "Domain": "Computer Science",
+    "GPA": 3.19,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 3694,
+    "Name": "Scott Montes",
+    "Age": 24,
+    "Email": "vanessameyers@hotmail.com",
+    "Domain": "Chemistry",
+    "GPA": 2.03,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 7829,
+    "Name": "Sean Thomas",
+    "Age": 21,
+    "Email": "april31@gmail.com",
+    "Domain": "Physics",
+    "GPA": 3.64,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 8694,
+    "Name": "Amanda Roberts",
+    "Age": 19,
+    "Email": "michael36@yahoo.com",
+    "Domain": "Biology",
+    "GPA": 2.55,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 9382,
+    "Name": "Joanna Rose",
+    "Age": 22,
+    "Email": "timothyfuentes@gmail.com",
+    "Domain": "Physics",
+    "GPA": 2.71,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 1113,
+    "Name": "Willie Russell",
+    "Age": 18,
+    "Email": "susan10@yahoo.com",
+    "Domain": "Computer Science",
+    "GPA": 2.51,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 7637,
+    "Name": "Peter Day",
+    "Age": 19,
+    "Email": "smaynard@cole.com",
+    "Domain": "Mathematics",
+    "GPA": 3.99,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 6344,
+    "Name": "Matthew Sherman",
+    "Age": 21,
+    "Email": "woodmonica@gmail.com",
+    "Domain": "Physics",
+    "GPA": 3.47,
+    "GraduationYear": 2024
+  },
+  {
+    "StudentID": 5468,
+    "Name": "Stephanie Moore DDS",
+    "Age": 19,
+    "Email": "cynthia58@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.78,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 2698,
+    "Name": "Brandon Fletcher",
+    "Age": 18,
+    "Email": "juliepeterson@pearson-shepherd.net",
+    "Domain": "Computer Science",
+    "GPA": 3.71,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 7871,
+    "Name": "Ryan Thomas",
+    "Age": 20,
+    "Email": "whitakerjoseph@yahoo.com",
+    "Domain": "Chemistry",
+    "GPA": 2.59,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 8556,
+    "Name": "Mrs. Amber Luna DVM",
+    "Age": 19,
+    "Email": "zgray@salazar.net",
+    "Domain": "Chemistry",
+    "GPA": 2.62,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 5031,
+    "Name": "Crystal Fry",
+    "Age": 20,
+    "Email": "xstewart@huff.org",
+    "Domain": "Computer Science",
+    "GPA": 3.0,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 2575,
+    "Name": "William Le",
+    "Age": 20,
+    "Email": "morr@gmail.com",
+    "Domain": "Physics",
+    "GPA": 2.78,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 2322,
+    "Name": "Antonio Carter",
+    "Age": 20,
+    "Email": "jameslisa@morrison.com",
+    "Domain": "Biology",
+    "GPA": 2.45,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 9056,
+    "Name": "Beth Abbott",
+    "Age": 24,
+    "Email": "jhill@bell.com",
+    "Domain": "Computer Science",
+    "GPA": 2.58,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 6326,
+    "Name": "Christine Howard",
+    "Age": 21,
+    "Email": "brianna99@hotmail.com",
+    "Domain": "Chemistry",
+    "GPA": 2.98,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 8790,
+    "Name": "Chelsea Arellano",
+    "Age": 23,
+    "Email": "gregory11@russell-morris.com",
+    "Domain": "Physics",
+    "GPA": 3.14,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 3873,
+    "Name": "Stacy Rodriguez",
+    "Age": 22,
+    "Email": "tranjulia@romero.biz",
+    "Domain": "Computer Science",
+    "GPA": 3.59,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 3176,
+    "Name": "Shannon Green",
+    "Age": 22,
+    "Email": "ogordon@guerrero-holt.com",
+    "Domain": "Chemistry",
+    "GPA": 2.22,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 9203,
+    "Name": "Donna Reed",
+    "Age": 19,
+    "Email": "dennisconner@sellers.com",
+    "Domain": "Physics",
+    "GPA": 3.12,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 9676,
+    "Name": "Michelle Wang",
+    "Age": 24,
+    "Email": "mikecollins@gmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.44,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 2142,
+    "Name": "Thomas Barker",
+    "Age": 25,
+    "Email": "mmelendez@lewis.com",
+    "Domain": "Chemistry",
+    "GPA": 2.54,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 4138,
+    "Name": "Kimberly Cline",
+    "Age": 23,
+    "Email": "davismatthew@gmail.com",
+    "Domain": "Biology",
+    "GPA": 2.1,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 8314,
+    "Name": "Clinton Weber",
+    "Age": 25,
+    "Email": "bhiggins@jenkins-stevenson.com",
+    "Domain": "Biology",
+    "GPA": 3.98,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 9826,
+    "Name": "Lindsay Murphy",
+    "Age": 19,
+    "Email": "tammyjones@clayton.info",
+    "Domain": "Computer Science",
+    "GPA": 3.71,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 5149,
+    "Name": "Mallory May",
+    "Age": 25,
+    "Email": "morrisonlucas@gmail.com",
+    "Domain": "Biology",
+    "GPA": 2.98,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 9098,
+    "Name": "Larry Torres",
+    "Age": 25,
+    "Email": "rachel70@hotmail.com",
+    "Domain": "Physics",
+    "GPA": 2.01,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 2991,
+    "Name": "Tina Mccormick",
+    "Age": 25,
+    "Email": "zthompson@lee.com",
+    "Domain": "Physics",
+    "GPA": 2.09,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6780,
+    "Name": "Brian Sampson",
+    "Age": 22,
+    "Email": "jamesgeorge@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 3.11,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 1363,
+    "Name": "Christine Park",
+    "Age": 19,
+    "Email": "goodwinerica@brown.com",
+    "Domain": "Computer Science",
+    "GPA": 2.0,
+    "GraduationYear": 2027
+  },
+  {
+    "StudentID": 6589,
+    "Name": "Vicki Lewis",
+    "Age": 22,
+    "Email": "bperry@hotmail.com",
+    "Domain": "Computer Science",
+    "GPA": 3.9,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 9377,
+    "Name": "Matthew Black",
+    "Age": 24,
+    "Email": "lewisbetty@hotmail.com",
+    "Domain": "Mathematics",
+    "GPA": 2.63,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 2982,
+    "Name": "Felicia Lee",
+    "Age": 18,
+    "Email": "torresjacqueline@chambers-woodard.net",
+    "Domain": "Biology",
+    "GPA": 2.61,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 7186,
+    "Name": "James Black",
+    "Age": 22,
+    "Email": "sgarza@nunez.net",
+    "Domain": "Physics",
+    "GPA": 2.04,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 4265,
+    "Name": "James Mitchell",
+    "Age": 21,
+    "Email": "gracejohnson@yahoo.com",
+    "Domain": "Mathematics",
+    "GPA": 3.27,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 9696,
+    "Name": "Alexander Mcconnell",
+    "Age": 24,
+    "Email": "corysmith@anderson-anderson.com",
+    "Domain": "Chemistry",
+    "GPA": 3.27,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 8291,
+    "Name": "Danielle Clark",
+    "Age": 24,
+    "Email": "crystal02@schmidt.com",
+    "Domain": "Mathematics",
+    "GPA": 3.41,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 5094,
+    "Name": "Robert Foster",
+    "Age": 24,
+    "Email": "teresamoreno@rubio-sanchez.com",
+    "Domain": "Computer Science",
+    "GPA": 2.08,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 7933,
+    "Name": "Gary Clark",
+    "Age": 23,
+    "Email": "alyssawagner@gmail.com",
+    "Domain": "Physics",
+    "GPA": 3.96,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 2962,
+    "Name": "Cynthia Martin",
+    "Age": 24,
+    "Email": "caitlynmoody@adams.com",
+    "Domain": "Physics",
+    "GPA": 3.42,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 7780,
+    "Name": "Brianna Cunningham",
+    "Age": 21,
+    "Email": "alexanderfernando@gmail.com",
+    "Domain": "Mathematics",
+    "GPA": 2.51,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 8082,
+    "Name": "Dr. Jesus Johnson",
+    "Age": 21,
+    "Email": "xharris@hotmail.com",
+    "Domain": "Chemistry",
+    "GPA": 2.14,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 7240,
+    "Name": "Jessica Jarvis",
+    "Age": 22,
+    "Email": "nhurst@hester.info",
+    "Domain": "Biology",
+    "GPA": 2.34,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 3033,
+    "Name": "Theresa Hensley",
+    "Age": 21,
+    "Email": "evance@moore.org",
+    "Domain": "Mathematics",
+    "GPA": 2.92,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 2538,
+    "Name": "James Mckee",
+    "Age": 23,
+    "Email": "andersonmichelle@yahoo.com",
+    "Domain": "Physics",
+    "GPA": 2.24,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 3406,
+    "Name": "Jonathan Blanchard",
+    "Age": 25,
+    "Email": "jonathanfoster@sanchez.com",
+    "Domain": "Computer Science",
+    "GPA": 2.06,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 5615,
+    "Name": "Melissa Estrada",
+    "Age": 18,
+    "Email": "bowmanmatthew@martin-duran.org",
+    "Domain": "Biology",
+    "GPA": 2.17,
+    "GraduationYear": 2029
+  },
+  {
+    "StudentID": 3994,
+    "Name": "John Gallagher",
+    "Age": 23,
+    "Email": "elliottsheryl@wilcox.net",
+    "Domain": "Chemistry",
+    "GPA": 2.57,
+    "GraduationYear": 2026
+  },
+  {
+    "StudentID": 3274,
+    "Name": "Catherine Velasquez",
+    "Age": 22,
+    "Email": "fsutton@gmail.com",
+    "Domain": "Physics",
+    "GPA": 2.71,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 3609,
+    "Name": "Joyce Thomas",
+    "Age": 19,
+    "Email": "zanderson@barrera.net",
+    "Domain": "Chemistry",
+    "GPA": 2.22,
+    "GraduationYear": 2030
+  },
+  {
+    "StudentID": 9179,
+    "Name": "Theresa Hughes",
+    "Age": 21,
+    "Email": "mstanley@yahoo.com",
+    "Domain": "Mathematics",
+    "GPA": 3.23,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 4463,
+    "Name": "Steven Golden",
+    "Age": 19,
+    "Email": "nvasquez@yahoo.com",
+    "Domain": "Computer Science",
+    "GPA": 3.9,
+    "GraduationYear": 2025
+  },
+  {
+    "StudentID": 6178,
+    "Name": "Miss April Smith",
+    "Age": 20,
+    "Email": "logansanchez@manning.com",
+    "Domain": "Mathematics",
+    "GPA": 3.15,
+    "GraduationYear": 2028
+  },
+  {
+    "StudentID": 30086,
+    "Name": "Bhwani kumari",
+    "Age": 22,
+    "Email": "230101130086@centurionuniv.edu.in",
+    "Domain": "Data Science",
+    "GPA": 3.75,
+    "GraduationYear": 2025
+  }
+]

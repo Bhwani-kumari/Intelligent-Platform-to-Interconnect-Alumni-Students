@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Your Account</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+  <div class="fixed top-5 right-5 flex gap-4 z-50">
+    <button id="top-update-btn" class="bg-pink-600 text-white py-2 px-4 rounded-lg font-bold shadow-lg hover:bg-pink-700 transition cursor-pointer">Update Your Account</button>
+    <button id="top-delete-btn" class="bg-pink-600 text-white py-2 px-4 rounded-lg font-bold shadow-lg hover:bg-pink-700 transition cursor-pointer">Delete Your Account</button>
+  </div>
+
+  <div id="main-options" class="flex justify-center items-center gap-5 p-5">
+    <a id="create-account-box" class="p-5 rounded-lg bg-pink-600 shadow-lg cursor-pointer text-center font-bold text-white no-underline">Create Your Account</a>
+    <a id="update-account-box" href="#" class="p-5 rounded-lg bg-pink-600 shadow-lg cursor-pointer text-center font-bold text-white no-underline">Update Your Profile</a>
+    <a href="/profile-view" class="p-5 rounded-lg bg-pink-600 shadow-lg cursor-pointer text-center font-bold text-white no-underline">Check Alumni Student Profile</a>
+    <a href="/profile-view" class="p-5 rounded-lg bg-pink-600 shadow-lg cursor-pointer text-center font-bold text-white no-underline">Check Students Profile</a>
+    <a id="delete-account-box" href="#" class="p-5 rounded-lg bg-pink-600 shadow-lg cursor-pointer text-center font-bold text-white no-underline">Delete Your Account</a>
+  </div>
+
+  <div class="fixed inset-0 bg-black bg-opacity-50 z-20 items-center justify-center hidden" id="register-container">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-2xl max-h-screen overflow-y-auto relative">
+      <button type="button" id="backButton" class="absolute top-4 left-4 bg-pink-600 text-white border-none py-2 px-4 rounded-md cursor-pointer text-sm font-bold">&larr; Back</button>
+      <span class="absolute top-4 right-4 text-3xl text-gray-700 cursor-pointer" id="closeFormButton">&times;</span>
+      <h2 id="registerTitle" class="text-center text-2xl font-bold text-pink-600 mb-2">Create Your Account</h2>
+      <p class="text-center text-gray-500 mb-6" id="registerSubtitle">Join the alumni network and connect with your college community</p>
+
+      <form id="registerForm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <input type="text" id="fullName" placeholder="Full Name" required class="w-full p-3 rounded-lg border border-gray-300">
+          <input type="text" id="registrationNumber" placeholder="Registration Number" required class="w-full p-3 rounded-lg border border-gray-300">
+        </div>
+
+        <input type="text" id="collegeName" placeholder="College Name" required class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+        <input type="email" id="email" placeholder="Email Address" required class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+        <input type="password" id="password" placeholder="Create Password" required class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+
+        <label class="block mb-2 font-bold text-gray-700" id="photoLabel">Upload Profile Photo</label>
+        <input type="file" id="profilePhoto" accept="image/*" class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+
+        <label class="block mb-2 font-bold text-gray-700" id="educationLabel">Education Qualification</label>
+        <select id="education" required class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+          <option value="">Select Qualification</option>
+          <option value="BTech">BTech</option>
+          <option value="Diploma">Diploma</option>
+          <option value="PhD">PhD</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label class="block mb-2 font-bold text-gray-700" id="developerLabel">Developer Type / Domain</label>
+        <select id="developerType" required class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+          <option value="">Select Domain</option>
+          <option value="Web Development">Web Development</option>
+          <option value="AI / ML">AI / ML</option>
+          <option value="Data Science">Data Science</option>
+          <option value="Cyber Security">Cyber Security</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Mobile App Development">Mobile App Development</option>
+        </select>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block mb-2 font-bold text-gray-700" id="yearsLabel">Years of Experience</label>
+            <input type="number" id="yearsExperience" placeholder="e.g., 5" min="0" max="60" class="w-full p-3 rounded-lg border border-gray-300">
+          </div>
+          <div>
+            <label class="block mb-2 font-bold text-gray-700" id="whenLabel">When Did You Start</label>
+            <input type="date" id="experienceStartDate" class="w-full p-3 rounded-lg border border-gray-300">
+          </div>
+        </div>
+
+        <label class="block mb-2 font-bold text-gray-700" id="skillsLabel">Skills</label>
+        <div class="relative w-full mb-4" id="skills-multi-select-container">
+            <div class="w-full p-3 border border-gray-300 rounded-lg bg-white cursor-pointer text-left flex items-center min-h-[44px] text-gray-500" id="selectedSkillsDisplay" tabindex="0">Select Skills</div>
+            <div class="absolute top-full left-0 w-full border border-gray-300 rounded-lg bg-white z-30 hidden max-h-52 overflow-y-auto shadow-lg p-2.5" id="skillsCheckboxesDropdown">
+                <!-- Checkboxes will be generated here by JavaScript -->
+            </div>
+            <select id="skills" multiple required class="hidden">
+                <option value="Python">Python</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="React">React</option>
+                <option value="Node.js">Node.js</option>
+                <option value="AI">AI</option>
+                <option value="ML">ML</option>
+                <option value="Deep Learning">Deep Learning</option>
+                <option value="SQL">SQL</option>
+                <option value="Java">Java</option>
+            </select>
+        </div>
+
+        <label class="block mb-2 font-bold text-gray-700" id="companyLabel">Current Company (Optional)</label>
+        <input type="text" id="company" placeholder="Company Name" class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+
+        <label class="block mb-2 font-bold text-gray-700" id="batchLabel">Batch / Graduation Year</label>
+        <input type="date" id="batch" class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+
+        <label class="block mb-2 font-bold text-gray-700" id="aboutLabel">About Yourself</label>
+        <textarea id="about" rows="3" placeholder="Tell us about yourself, your experience, achievements..." class="w-full p-3 mb-4 rounded-lg border border-gray-300"></textarea>
+
+        <label class="block mb-2 font-bold text-gray-700" id="resumeLabel">Upload Your Resume</label>
+        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" class="w-full p-3 mb-4 rounded-lg border border-gray-300">
+
+        <!-- OTP Section -->
+        <div class="flex flex-col gap-2.5 mb-4 mt-5">
+          <button type="button" id="sendOtpButton" class="w-full p-3 rounded-lg border-none bg-pink-600 text-white font-bold cursor-pointer hover:bg-pink-500 disabled:bg-gray-400">Send OTP</button>
+          <p id="otpStatusMsg" class="mt-2.5 text-center text-sm"></p>
+          <input type="text" id="otpInput" placeholder="Enter OTP" class="w-full p-3 rounded-lg border border-gray-300 text-center text-lg tracking-wider hidden">
+          <button type="button" id="verifyOtpButton" class="w-full p-3 rounded-lg border-none bg-pink-600 text-white font-bold cursor-pointer hover:bg-pink-500 disabled:bg-gray-400 hidden">Verify OTP</button>
+        </div>
+        <!-- End OTP Section -->
+
+        <button type="submit" id="submitButton" disabled class="w-full p-3 mt-2.5 border-none rounded-full font-bold cursor-pointer bg-pink-600 text-white disabled:bg-gray-400">Create Account</button>
+      </form>
+
+      <p id="statusMsg" class="mt-4 text-center"></p>
+    </div>
+  </div>
+  <div id="successMessageBalloon" class="fixed top-5 left-1/2 -translate-x-1/2 bg-green-500 text-white py-4 px-8 rounded-full shadow-lg z-50 hidden opacity-0 transition-opacity duration-500 text-center font-bold text-lg"></div>
+
+  <!-- Standard Footer -->
+  <footer class="bg-gray-900 text-white py-10 border-t-4 border-pink-600 relative z-20 mt-10">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between gap-8">
+      
+      <!-- Brand / About -->
+      <div class="mb-6 md:mb-0 max-w-sm text-left">
+        <h3 class="text-2xl font-bold text-pink-500 mb-4">ALUMNI PLATFORM</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/" class="hover:text-pink-500 transition no-underline text-gray-400">Home</a></li>
+          <li><a href="/dashboard" class="hover:text-pink-500 transition no-underline text-gray-400">Dashboard</a></li>
+          <li><a href="/jobs" class="hover:text-pink-500 transition no-underline text-gray-400">Jobs & Internships</a></li>
+          <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Alumni Profiles</a></li>
+          <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Students Profile</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal / Support -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Support</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Help Center</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Developer Info -->
+      <div class="text-right">
+        <div class="text-sm italic text-gray-500 mb-1">Designed & Developed by</div>
+        <div class="text-4xl text-pink-500" style="font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+        <div class="text-xs text-gray-600 mt-2">© 2026 Alumni Portal Project</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/script.js"></script>
+  <script>
+    document.getElementById('top-update-btn').addEventListener('click', function() {
+      document.getElementById('update-account-box').click();
+    });
+
+    document.getElementById('top-delete-btn').addEventListener('click', function() {
+      document.getElementById('delete-account-box').click();
+    });
+
+    document.getElementById('create-account-box').addEventListener('click', function() {
+      document.getElementById('main-options').style.display = 'none';
+      document.getElementById('register-container').style.display = 'flex';
+      document.getElementById('registerTitle').innerText = 'Create Your Account';
+      document.getElementById('submitButton').innerText = 'Create Account';
+      document.getElementById('email').readOnly = false;
+      initializeCustomMultiSelect('skills', 'selectedSkillsDisplay', 'skillsCheckboxesDropdown');
+    });
+
+    document.getElementById('update-account-box').addEventListener('click', function() {
+      document.getElementById('main-options').style.display = 'none';
+      document.getElementById('register-container').style.display = 'flex';
+      document.getElementById('registerTitle').innerText = 'Update Your Profile';
+      document.getElementById('submitButton').innerText = 'Update Account';
+      document.getElementById('email').readOnly = false; // Allow user to enter email for OTP
+      alert("Please enter your email address to verify and update your account.");
+    });
+
+    document.getElementById('delete-account-box').addEventListener('click', function() {
+      document.getElementById('main-options').style.display = 'none';
+      document.getElementById('register-container').style.display = 'flex';
+      document.getElementById('registerTitle').innerText = 'Delete Your Account';
+      document.getElementById('submitButton').innerText = 'Delete Account';
+      document.getElementById('email').readOnly = false;
+    });
+
+    const closeForm = () => {
+        document.getElementById('register-container').style.display = 'none';
+        document.getElementById('main-options').style.display = 'flex';
+    }
+
+    document.getElementById('backButton').addEventListener('click', closeForm);
+    document.getElementById('closeFormButton').addEventListener('click', closeForm);
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+      const statusMsg = document.getElementById("statusMsg");
+      statusMsg.style.display = "block";
+      
+      const skillsSelect = document.getElementById("skills");
+      const selectedSkills = [...skillsSelect.options].filter(option => option.selected).map(option => option.value);
+
+      const formData = {
+        fullName: document.getElementById("fullName").value,
+        registrationNumber: document.getElementById("registrationNumber").value,
+        collegeName: document.getElementById("collegeName").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        education: document.getElementById("education").value,
+        developerType: document.getElementById("developerType").value,
+        skills: selectedSkills,
+        company: document.getElementById("company").value,
+        batch: document.getElementById("batch").value,
+        yearsExperience: document.getElementById("yearsExperience").value,
+        experienceStartDate: document.getElementById("experienceStartDate").value,
+        about: document.getElementById("about").value
+      };
+
+      const profilePhoto = document.getElementById("profilePhoto").files[0];
+      const resumeFile = document.getElementById("resumeFile").files[0];
+
+      const handleFilesAndSubmit = () => {
+        const filePromises = [];
+
+        if (profilePhoto) {
+          filePromises.push(readFileAsDataURL(profilePhoto).then(result => {
+            formData.profilePhoto = result;
+          }));
+        }
+
+        if (resumeFile) {
+          filePromises.push(readFileAsDataURL(resumeFile).then(result => {
+            formData.resume = result;
+          }));
+        }
+
+        Promise.all(filePromises).then(() => {
+          const action = document.getElementById('submitButton').innerText.split(' ')[0].toLowerCase();
+          submitRegistration(formData, savedLang, statusMsg, action);
+        });
+      };
+
+      const readFileAsDataURL = (file) => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      };
+
+      handleFilesAndSubmit();
+    });
+
+    function submitRegistration(formData, lang, statusMsg, action) {
+      let endpoint = '';
+      let successMessage = '';
+      let body = formData;
+
+      if (action === 'create') {
+        endpoint = '/create-account';
+        successMessage = '✅ Account created successfully!';
+      } else if (action === 'update') {
+        endpoint = '/update-account';
+        successMessage = '✅ Account updated successfully!';
+      } else if (action === 'delete') {
+        if (!formData.email) {
+            alert("Please enter the email of the account to delete.");
+            return;
+        }
+        if (!confirm("Are you sure you want to delete the account with email: " + formData.email + "? This action cannot be undone.")) {
+            statusMsg.style.display = "none";
+            return;
+        }
+        endpoint = '/delete-account';
+        successMessage = '✅ Account deleted successfully!';
+        body = { email: formData.email };
+      }
+
+      statusMsg.style.color = "#007bff";
+      statusMsg.innerHTML = lang === 'hi' ? "Processing..." : "Processing...";
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          if (action === 'create') {
+            const balloon = document.getElementById('successMessageBalloon');
+            balloon.innerText = 'Your account is successfully created';
+            balloon.style.display = 'block'; // Make it visible
+            balloon.classList.add('show');
+            setTimeout(() => {
+              balloon.classList.remove('show');
+              balloon.style.display = 'none'; // Hide it again
+              window.location.href = "/profile-view?email=" + encodeURIComponent(formData.email);
+            }, 3000); // Show for 3 seconds
+          } else {
+            statusMsg.style.color = "#28a745";
+            statusMsg.innerHTML = successMessage;
+            if (action === 'update') {
+              setTimeout(() => {
+                window.location.href = "/profile-view?email=" + encodeURIComponent(formData.email);
+              }, 2000);
+            } else {
+              setTimeout(() => {
+                window.location.href = "/login";
+              }, 2000);
+            }
+          }
+        } else {
+          statusMsg.style.color = "#dc3545";
+          statusMsg.innerHTML = "❌ " + (data.message || "Error processing request");
+        }
+      })
+      .catch(error => {
+        statusMsg.style.color = "#dc3545";
+        statusMsg.innerHTML = "❌ Error: " + error.message;
+      });
+    }
+  </script>
+</body>
+</html>

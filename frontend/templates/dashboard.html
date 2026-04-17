@@ -1,0 +1,655 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 3D Text Effect */
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+    .text-3d {
+      text-shadow: 
+        0 1px 0 #ccc,
+        0 2px 0 #c9c9c9,
+        0 3px 0 #bbb,
+        0 4px 0 #b9b9b9,
+        0 5px 0 #aaa,
+        0 6px 1px rgba(0,0,0,.1),
+        0 0 5px rgba(0,0,0,.1),
+        0 1px 3px rgba(0,0,0,.3),
+        0 3px 5px rgba(0,0,0,.2),
+        0 5px 10px rgba(0,0,0,.25),
+        0 10px 10px rgba(0,0,0,.2),
+        0 20px 20px rgba(0,0,0,.15);
+    }
+
+    /* ================= STAR BACKGROUND MODAL STYLES ================= */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 3000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    @keyframes starMove {
+      from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+      to {background-position: 0 600px, 40px 660px, 130px 870px, 70px 700px;}
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    #accountModal {
+      background-color: #000;
+      background-image: 
+          radial-gradient(white, rgba(255,255,255,.2) 4px, transparent 6px),
+          radial-gradient(white, rgba(255,255,255,.15) 3px, transparent 5px),
+          radial-gradient(white, rgba(255,255,255,.1) 4px, transparent 6px),
+          radial-gradient(rgba(255,255,255,0.8), rgba(255,255,255,.1) 2px, transparent 3px);
+      background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+      background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+      animation: starMove 20s linear infinite;
+    }
+
+    #accountModal .modal-content {
+      background-color: white;
+      color: #333;
+      border: 1px solid #f5067d;
+      box-shadow: 0 0 25px rgba(245, 6, 125, 0.4);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      width: 90%;
+      max-width: 450px;
+      padding: 25px;
+      border-radius: 14px;
+      text-align: center;
+      max-height: 85vh; /* Limit height to fit screen */
+      overflow-y: auto; /* Enable vertical scrolling */
+    }
+
+    /* Custom Scrollbar Styling */
+    #accountModal .modal-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    #accountModal .modal-content::-webkit-scrollbar-track {
+      background: #f1f1f1; 
+    }
+    #accountModal .modal-content::-webkit-scrollbar-thumb {
+      background: #f5067d; 
+      border-radius: 4px;
+    }
+
+    #accountModal h2 {
+      color: #f5067d;
+      text-shadow: 0 0 5px rgba(245, 6, 125, 0.5);
+      margin-top: 0;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    #accountModal input, #accountModal select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 7px;
+      border: 1px solid #ccc;
+    }
+
+    #accountModal button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 7px;
+      background: #f8037e;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    
+    .label { display:block; margin:12px 0 6px; font-weight:600; text-align: left; }
+
+    @keyframes heroPanZoom {
+      0% { transform: scale(1.05) translate3d(-1%, -1%, 0); }
+      50% { transform: scale(1.12) translate3d(1%, 1%, 0); }
+      100% { transform: scale(1.08) translate3d(0, -1%, 0); }
+    }
+
+    .hero-background {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: -6%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1200ms ease-in-out;
+      animation: heroPanZoom 14s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+      transform: translateY(20px); /* Move image down slightly */
+    }
+
+    .hero-bg-layer.active {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="flex h-screen font-sans">
+
+<!-- TOP BAR WITH PROFILE BUTTON -->
+<div class="fixed top-2.5 right-4 z-50 flex gap-2.5 items-center">
+  <select id="languageSelect" onchange="changeLanguage()" class="py-1.5 px-2.5 bg-white border border-gray-300 rounded-md text-sm">
+    <option value="en">English</option>
+  </select>
+  <button onclick="logout()" class="bg-pink-600 text-white border-none py-1.5 px-3 rounded-md cursor-pointer text-sm font-bold shadow-lg hover:bg-pink-700 transition duration-300">Logout</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content flex-1 h-screen overflow-y-auto bg-white">
+  
+  <!-- Hero Section -->
+  <div id="hero-section" class="relative" style="min-height: 40vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1rem;">
+    <div class="hero-background">
+      <div id="hero-bg-a" class="hero-bg-layer active"></div>
+      <div id="hero-bg-b" class="hero-bg-layer"></div>
+    </div>
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="relative z-10 p-6 w-fit animate-[fadeIn_1s_ease-out]">
+      <h1 id="mainTitle" class="text-5xl font-extrabold text-white tracking-widest drop-shadow-xl mb-4 whitespace-nowrap" style="font-family: 'Segoe UI', sans-serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">WELCOME TO DASHBOARD</h1>
+      <div class="h-1 w-32 bg-gradient-to-r from-pink-500 to-yellow-500 mx-auto rounded-full mb-6 shadow-lg"></div>
+      <h2 id="subTitle" class="text-2xl text-white font-bold tracking-[0.15em] uppercase drop-shadow-lg" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">INTELLIGENT ALUMNI STUDENT PLATFORM</h2>
+      <div class="mt-8 animate-bounce text-white text-3xl cursor-pointer opacity-80 hover:opacity-100 transition" onclick="document.getElementById('boxes-section').scrollIntoView({behavior: 'smooth'})"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Boxes Section -->
+  <div id="boxes-section" class="relative z-10" style="min-height: 60vh; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 2rem 1rem; margin-top: 0rem;">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl w-full">
+      
+      <!-- AI Alumni Match -->
+      <a href="/ai-alumni-match" class="group bg-blue-500 backdrop-blur-sm p-10 rounded-3xl shadow-2xl hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 cursor-pointer no-underline border-b-8 border-blue-700">
+        <h3 class="text-2xl font-bold text-white mb-2">AI Alumni Match</h3>
+        <p class="text-white/90 font-medium">Connect with alumni based on skills and domain.</p>
+      </a>
+
+      <!-- Create Account -->
+      <div onclick="openRegister()" class="group bg-pink-500 backdrop-blur-sm p-10 rounded-3xl shadow-2xl hover:bg-rose-600 transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 cursor-pointer border-b-8 border-pink-700">
+        <h3 class="text-2xl font-bold text-white mb-2">Create Account</h3>
+        <p class="text-white/90 font-medium">Register or update your profile details.</p>
+      </div>
+
+      <!-- Alumni Profiles -->
+      <a href="/profile-view" class="group bg-purple-500 backdrop-blur-sm p-10 rounded-3xl shadow-2xl hover:bg-violet-600 transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 cursor-pointer no-underline border-b-8 border-purple-700">
+        <h3 class="text-2xl font-bold text-white mb-2">Alumni Profiles</h3>
+        <p class="text-white/90 font-medium">View and search through student profiles.</p>
+      </a>
+
+      <!-- Settings -->
+      <a href="/settings" class="group bg-teal-500 backdrop-blur-sm p-10 rounded-3xl shadow-2xl hover:bg-emerald-600 transition-all duration-300 transform hover:-translate-y-2 hover:scale-105 cursor-pointer no-underline border-b-8 border-teal-700">
+        <h3 class="text-2xl font-bold text-white mb-2">Settings</h3>
+        <p class="text-white/90 font-medium text-lg">Manage your account preferences.</p>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Standard Footer -->
+  <footer class="bg-gray-900 text-white py-10 border-t-4 border-pink-600 relative z-20 mt-10">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between gap-8">
+      
+      <!-- Brand / About -->
+      <div class="mb-6 md:mb-0 max-w-sm text-left">
+        <h3 class="text-2xl font-bold text-pink-500 mb-4">ALUMNI PLATFORM</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/" class="hover:text-pink-500 transition no-underline text-gray-400">Home</a></li>
+          <li><a href="/dashboard" class="hover:text-pink-500 transition no-underline text-gray-400">Dashboard</a></li>
+          <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Alumni Profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal / Support -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Support</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Help Center</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Developer Info -->
+      <div class="text-right">
+        <div class="text-sm italic text-gray-500 mb-1">Designed & Developed by</div>
+        <div class="text-4xl text-pink-500" style="font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+        <div class="text-xs text-gray-600 mt-2">Â© 2026 Alumni Portal Project</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= REGISTER MODAL ================= -->
+<div id="accountModal" class="modal">
+  <div class="modal-content">
+    <span class="text-2xl cursor-pointer float-right hover:text-pink-600" onclick="closeRegister()">&times;</span>
+
+    <!-- Mode Switching Buttons -->
+    <div class="flex justify-center gap-2 mb-4">
+      <button onclick="switchMode('create')" id="btn-create" class="bg-pink-600 text-white px-3 py-1 rounded text-xs font-bold opacity-100">Create</button>
+      <button onclick="switchMode('update')" id="btn-update" class="bg-pink-600 text-white px-3 py-1 rounded text-xs font-bold opacity-50">Update</button>
+      <button onclick="switchMode('delete')" id="btn-delete" class="bg-pink-600 text-white px-3 py-1 rounded text-xs font-bold opacity-50">Delete</button>
+    </div>
+
+    <h2 id="modalTitle">Create Your Account</h2>
+    <p class="text-gray-500 text-sm mb-4">Email OTP verification (demo)</p>
+
+    <div id="formFields">
+      <input type="text" id="regFullName" placeholder="Full Name">
+      <input type="text" id="regRegNo" placeholder="Registration Number">
+      <input type="text" id="regCollege" placeholder="College Name">
+
+      <label class="label">Course / Degree</label>
+      <select id="regCourse">
+        <option value="">Select Course</option>
+        <option value="B.Tech">B.Tech</option>
+        <option value="Diploma">Diploma</option>
+        <option value="Phyto">Phyto</option>
+        <option value="Agriculture">Agriculture</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label class="label">Duration (Start Year - Pass out Year)</label>
+      <div style="display: flex; gap: 10px;">
+        <div style="flex: 1;"><input type="number" id="regStartYear" placeholder="Start Year"></div>
+        <div style="flex: 1;"><input type="number" id="regEndYear" placeholder="End Year (Pass out)"></div>
+      </div>
+
+      <label class="label">Upload Profile Photo</label>
+      <input type="file" id="regPhoto">
+
+      <label class="label">Developer Type</label>
+      <select id="regDevType">
+        <option>Web Developer</option>
+        <option>AI / ML Developer</option>
+        <option>App Developer</option>
+        <option>Data Scientist</option>
+        <option>Cyber Security</option>
+      </select>
+    </div>
+
+    <input type="email" id="regEmail" placeholder="Gmail Address">
+    <input type="password" id="regPassword" placeholder="Create Password" class="w-full p-2 border rounded-lg mb-2">
+    <button onclick="sendOTP()">Send OTP</button>
+
+    <input type="text" id="regOtp" placeholder="Enter OTP">
+    <button id="actionBtn" onclick="verifyOTP()">Verify & Create Account</button>
+
+    <p id="statusMsg" class="mt-2"></p>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+  const serverHeroImages = {{ hero_images | tojson }};
+  const heroImages = (Array.isArray(serverHeroImages) && serverHeroImages.length > 0)
+    ? serverHeroImages
+    : [
+        "/static/images/images/alumni-management.png",
+        "/static/images/images/image.png",
+        "/static/images/images/istockphoto-2196433257-1024x1024.jpg",
+        "/static/images/images/login.jpg",
+        "/static/images/images/pexels-tima-miroshnichenko-5685961.jpg"
+      ];
+
+  function initHeroBackgroundSlider() {
+    const layerA = document.getElementById("hero-bg-a");
+    const layerB = document.getElementById("hero-bg-b");
+    if (!layerA || !layerB || heroImages.length === 0) return;
+
+    let imageIndex = 0;
+    let showingA = true;
+
+    layerA.style.backgroundImage = `url('${heroImages[imageIndex]}')`;
+
+    if (heroImages.length === 1) return;
+
+    setInterval(() => {
+      imageIndex = (imageIndex + 1) % heroImages.length;
+      const nextLayer = showingA ? layerB : layerA;
+      const currentLayer = showingA ? layerA : layerB;
+
+      nextLayer.style.backgroundImage = `url('${heroImages[imageIndex]}')`;
+      nextLayer.classList.add("active");
+      currentLayer.classList.remove("active");
+      showingA = !showingA;
+    }, 5000);
+  }
+
+  // Check if user is logged in
+  window.onload = function() {
+    initHeroBackgroundSlider();
+
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+      const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+      if (savedLang === 'hi') {
+        alert("कृपया पहले login करें");
+      } else {
+        alert("Please login first");
+      }
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1200);
+      return;
+    }
+  };
+
+  function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('userEmail');
+      window.location.href = "/";
+    }
+  }
+
+  function changeLanguage() {
+    const lang = document.getElementById("languageSelect").value;
+
+    const text = {
+      en: ["WELCOME TO DASHBOARD", "INTELLIGENT ALUMNI STUDENT PLATFORM"],
+      hi: ["à¤¡à¥ˆà¤¶à¤¬à¥‹à¤°à¥à¤¡ à¤®à¥‡à¤‚ à¤†à¤ªà¤•à¤¾ à¤¸à¥à¤µà¤¾à¤—à¤¤ à¤¹à¥ˆ", "à¤‡à¤‚à¤Ÿà¥‡à¤²à¤¿à¤œà¥‡à¤‚à¤Ÿ à¤à¤²à¥à¤®à¤¨à¥€ à¤¸à¥à¤Ÿà¥‚à¤¡à¥‡à¤‚à¤Ÿ à¤ªà¥à¤²à¥‡à¤Ÿà¤«à¥‰à¤°à¥à¤®"],
+      mr: ["à¤¡à¥…à¤¶à¤¬à¥‹à¤°à¥à¤¡à¤®à¤§à¥à¤¯à¥‡ à¤¸à¥à¤µà¤¾à¤—à¤¤ à¤†à¤¹à¥‡", "à¤‡à¤‚à¤Ÿà¥‡à¤²à¤¿à¤œà¥‡à¤‚à¤Ÿ à¤à¤²à¥à¤®à¤¨à¥€ à¤¸à¥à¤Ÿà¥à¤¡à¤‚à¤Ÿ à¤ªà¥à¤²à¥…à¤Ÿà¤«à¥‰à¤°à¥à¤®"],
+      ta: ["à®Ÿà®¾à®·à¯à®ªà¯‹à®°à¯à®Ÿà¯à®•à¯à®•à¯ à®µà®°à®µà¯‡à®±à¯à®•à®¿à®±à¯‹à®®à¯", "à®ªà¯à®¤à¯à®¤à®¿à®šà®¾à®²à®¿ à®®à¯à®©à¯à®©à®¾à®³à¯ à®®à®¾à®£à®µà®°à¯ à®¤à®³à®®à¯"],
+      te: ["à°¡à±à°¯à°¾à°·à±â€Œà°¬à±‹à°°à±à°¡à±â€Œà°•à± à°¸à±à°µà°¾à°—à°¤à°‚", "à°‡à°‚à°Ÿà±†à°²à°¿à°œà±†à°‚à°Ÿà± à°…à°²à±à°®à±à°¨à°¿ à°¸à±à°Ÿà±‚à°¡à±†à°‚à°Ÿà± à°ªà±à°²à°¾à°Ÿà±â€Œà°«à°¾à°°à°®à±"],
+      bn: ["à¦¡à§à¦¯à¦¾à¦¶à¦¬à§‹à¦°à§à¦¡à§‡ à¦¸à§à¦¬à¦¾à¦—à¦¤à¦®", "à¦‡à¦¨à§à¦Ÿà§‡à¦²à¦¿à¦œà§‡à¦¨à§à¦Ÿ à¦…à§à¦¯à¦¾à¦²à¦¾à¦®à¦¨à¦¾à¦‡ à¦¸à§à¦Ÿà§à¦¡à§‡à¦¨à§à¦Ÿ à¦ªà§à¦²à§à¦¯à¦¾à¦Ÿà¦«à¦°à§à¦®"]
+    };
+
+    document.getElementById("mainTitle").innerText = text[lang][0];
+    document.getElementById("subTitle").innerText = text[lang][1];
+  }
+
+  let currentMode = 'create';
+
+  function switchMode(mode) {
+    currentMode = mode;
+    const title = document.getElementById("modalTitle");
+    const btn = document.getElementById("actionBtn");
+    const fields = document.getElementById("formFields");
+    
+    document.getElementById("btn-create").style.opacity = "0.5";
+    document.getElementById("btn-update").style.opacity = "0.5";
+    document.getElementById("btn-delete").style.opacity = "0.5";
+    document.getElementById("btn-" + mode).style.opacity = "1";
+
+    if (mode === 'create') {
+      title.innerText = "Create Your Account";
+      btn.innerText = "Verify & Create Account";
+      fields.style.display = "block";
+    } else if (mode === 'update') {
+      title.innerText = "Update Your Account";
+      btn.innerText = "Verify & Update Account";
+      fields.style.display = "block";
+    } else if (mode === 'delete') {
+      title.innerText = "Delete Your Account";
+      btn.innerText = "Verify & Delete Account";
+      fields.style.display = "none";
+    }
+  }
+
+  function openRegister(){
+    switchMode('create');
+    document.getElementById("accountModal").style.display="block";
+  }
+  
+  function closeRegister(){
+    document.getElementById("accountModal").style.display="none";
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    const modal = document.getElementById("accountModal");
+    if (event.target == modal) {
+      closeRegister();
+    }
+  }
+
+  function sendOTP(){
+    const email = document.getElementById("regEmail").value;
+    const statusMsg = document.getElementById("statusMsg");
+    
+    if(!email){
+      alert("Please enter your Gmail address first.");
+      return;
+    }
+    
+    statusMsg.innerText = "Sending OTP to " + email + "...";
+    statusMsg.style.color = "blue";
+    
+    fetch("/send-otp", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: email})
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success){
+        statusMsg.innerText = "âœ… OTP sent successfully to " + email;
+        statusMsg.style.color = "green";
+      } else {
+        statusMsg.innerText = "âŒ Error: " + data.message;
+        statusMsg.style.color = "red";
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      statusMsg.innerText = "âŒ Network Error";
+      statusMsg.style.color = "red";
+    });
+  }
+
+  function verifyOTP(){
+    const email = document.getElementById("regEmail").value;
+    const otp = document.getElementById("regOtp").value;
+    const statusMsg = document.getElementById("statusMsg");
+    
+    if(!email || !otp){
+      alert("Please enter both Email and OTP.");
+      return;
+    }
+    
+    statusMsg.innerText = "Verifying OTP...";
+    statusMsg.style.color = "blue";
+    
+    fetch("/verify-otp", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: email, otp: otp})
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success){
+        if(currentMode === 'create'){
+          statusMsg.innerText = "âœ… OTP Verified! Creating Account...";
+          createAccount();
+        } else if(currentMode === 'update'){
+          statusMsg.innerText = "âœ… OTP Verified! Updating Account...";
+          updateAccount();
+        } else if(currentMode === 'delete'){
+          statusMsg.innerText = "âœ… OTP Verified! Deleting Account...";
+          deleteAccount();
+        }
+      } else {
+        statusMsg.innerText = "âŒ Invalid OTP. Please try again.";
+        statusMsg.style.color = "red";
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      statusMsg.innerText = "âŒ Error verifying OTP";
+      statusMsg.style.color = "red";
+    });
+  }
+
+  function createAccount(){
+    const fileInput = document.getElementById("regPhoto");
+    const file = fileInput.files[0];
+    
+    const sendData = (base64Photo) => {
+        const data = {
+          fullName: document.getElementById("regFullName").value,
+          registrationNumber: document.getElementById("regRegNo").value,
+          collegeName: document.getElementById("regCollege").value,
+          course: document.getElementById("regCourse").value,
+          startYear: document.getElementById("regStartYear").value,
+          endYear: document.getElementById("regEndYear").value,
+          developerType: document.getElementById("regDevType").value,
+          email: document.getElementById("regEmail").value,
+          password: document.getElementById("regPassword") ? document.getElementById("regPassword").value : "",
+          profilePhoto: base64Photo || ""
+        };
+        
+        fetch("/create-account", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(data => {
+          const statusMsg = document.getElementById("statusMsg");
+          if(data.success){
+            statusMsg.innerText = "Account Created Successfully!";
+            statusMsg.style.color = "green";
+            setTimeout(() => {
+              closeRegister();
+              alert("Account created! You can now login.");
+            }, 2000);
+          } else {
+            statusMsg.innerText = "Error creating account: " + data.message;
+            statusMsg.style.color = "red";
+          }
+        })
+        .catch(err => {
+          document.getElementById("statusMsg").innerText = "Server error during account creation";
+        });
+    };
+
+    if(file){
+        const reader = new FileReader();
+        reader.onloadend = function() {
+            sendData(reader.result);
+        }
+        reader.readAsDataURL(file);
+    } else {
+        sendData("");
+    }
+  }
+
+  function updateAccount(){
+    const fileInput = document.getElementById("regPhoto");
+    const file = fileInput.files[0];
+    
+    const sendData = (base64Photo) => {
+        const data = {
+          fullName: document.getElementById("regFullName").value,
+          registrationNumber: document.getElementById("regRegNo").value,
+          collegeName: document.getElementById("regCollege").value,
+          course: document.getElementById("regCourse").value,
+          startYear: document.getElementById("regStartYear").value,
+          endYear: document.getElementById("regEndYear").value,
+          developerType: document.getElementById("regDevType").value,
+          email: document.getElementById("regEmail").value,
+          password: document.getElementById("regPassword") ? document.getElementById("regPassword").value : ""
+        };
+        
+        if (base64Photo) {
+            data.profilePhoto = base64Photo;
+        }
+        
+        fetch("/update-account", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(data => {
+          const statusMsg = document.getElementById("statusMsg");
+          if(data.success){
+            statusMsg.innerText = "Account Updated Successfully!";
+            statusMsg.style.color = "green";
+            setTimeout(() => {
+              closeRegister();
+              alert("Account updated successfully!");
+            }, 2000);
+          } else {
+            statusMsg.innerText = "Error updating account: " + data.message;
+            statusMsg.style.color = "red";
+          }
+        })
+        .catch(err => {
+          document.getElementById("statusMsg").innerText = "Server error during account update";
+        });
+    };
+
+    if(file){
+        const reader = new FileReader();
+        reader.onloadend = function() {
+            sendData(reader.result);
+        }
+        reader.readAsDataURL(file);
+    } else {
+        sendData(null);
+    }
+  }
+
+  function deleteAccount(){
+    const email = document.getElementById("regEmail").value;
+    
+    fetch("/delete-account", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: email})
+    })
+    .then(res => res.json())
+    .then(data => {
+      const statusMsg = document.getElementById("statusMsg");
+      if(data.success){
+        statusMsg.innerText = "Account Deleted Successfully!";
+        statusMsg.style.color = "green";
+        setTimeout(() => {
+          closeRegister();
+          alert("Account deleted successfully!");
+          window.location.href = "/";
+        }, 2000);
+      } else {
+        statusMsg.innerText = "Error deleting account: " + data.message;
+        statusMsg.style.color = "red";
+      }
+    })
+    .catch(err => {
+      document.getElementById("statusMsg").innerText = "Server error during account deletion";
+    });
+  }
+</script>
+
+</body>
+</html>

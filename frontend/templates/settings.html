@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Top Bar -->
+    <div class="fixed top-0 left-0 w-full p-4 flex justify-between items-center z-50 bg-white shadow-md">
+        <h1 class="text-2xl font-bold text-pink-600 tracking-wider flex items-center gap-2">
+            <i class="fas fa-sliders-h"></i> SETTINGS
+        </h1>
+        <a href="/dashboard" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2 rounded-full transition text-sm font-bold no-underline">Dashboard</a>
+    </div>
+
+    <div class="container mx-auto mt-24 p-5 max-w-5xl pb-20">
+        
+        <!-- Profile Summary Card -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 flex flex-col md:flex-row items-center gap-6 border border-gray-100">
+            <div class="w-20 h-20 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 text-3xl font-bold border-4 border-white shadow-sm">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="text-center md:text-left">
+                <h2 class="text-2xl font-bold text-gray-800" id="settings-username">User</h2>
+                <p class="text-gray-500" id="settings-email">Loading...</p>
+                <span class="inline-block bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full mt-2 font-semibold">Active Member</span>
+            </div>
+            <div class="md:ml-auto">
+                 <a href="#" onclick="document.getElementById('update-account-box').click(); return false;" class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-2 rounded-full font-bold shadow-md transition transform hover:scale-105 no-underline text-sm flex items-center gap-2">
+                    <i class="fas fa-edit"></i> Edit Profile
+                 </a>
+                 <!-- Hidden trigger for update modal if on dashboard, but here we might need to redirect or use a modal -->
+                 <a href="/dashboard" onclick="sessionStorage.setItem('openUpdate', 'true');" class="hidden" id="update-account-box"></a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Sidebar Navigation -->
+            <div class="md:col-span-1">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden sticky top-24">
+                    <div class="p-4 bg-gray-50 border-b border-gray-100 font-bold text-gray-500 uppercase text-xs tracking-wider">
+                        Preferences
+                    </div>
+                    <nav class="flex flex-col">
+                        <a href="#account" class="px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-600 border-l-4 border-transparent hover:border-pink-600 transition flex items-center gap-3 font-medium">
+                            <i class="fas fa-user-cog w-5 text-center"></i> Account
+                        </a>
+                        <a href="#appearance" class="px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-600 border-l-4 border-transparent hover:border-pink-600 transition flex items-center gap-3 font-medium">
+                            <i class="fas fa-paint-brush w-5 text-center"></i> Appearance
+                        </a>
+                        <a href="#notifications" class="px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-600 border-l-4 border-transparent hover:border-pink-600 transition flex items-center gap-3 font-medium">
+                            <i class="fas fa-bell w-5 text-center"></i> Notifications
+                        </a>
+                        <a href="#privacy" class="px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-600 border-l-4 border-transparent hover:border-pink-600 transition flex items-center gap-3 font-medium">
+                            <i class="fas fa-shield-alt w-5 text-center"></i> Privacy
+                        </a>
+                        <a href="#help" class="px-4 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-600 border-l-4 border-transparent hover:border-pink-600 transition flex items-center gap-3 font-medium">
+                            <i class="fas fa-question-circle w-5 text-center"></i> Help & Support
+                        </a>
+                        <a href="#danger" class="px-4 py-3 text-red-600 hover:bg-red-50 border-l-4 border-transparent hover:border-red-600 transition flex items-center gap-3 font-medium">
+                            <i class="fas fa-trash-alt w-5 text-center"></i> Danger Zone
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Settings Content -->
+            <div class="md:col-span-3 space-y-6">
+                
+                <!-- Account Settings -->
+                <div id="account" class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-800 mb-6 pb-2 border-b border-gray-100 flex items-center gap-2">
+                        <i class="fas fa-user-circle text-pink-500"></i> Account Settings
+                    </h3>
+                    
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Change Password</h4>
+                            <p class="text-sm text-gray-500">Update your login password regularly for security</p>
+                        </div>
+                        <button onclick="openChangePasswordModal()" class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg font-bold text-sm transition shadow-sm">Change</button>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Language Preference</h4>
+                            <p class="text-sm text-gray-500">Select your preferred language</p>
+                        </div>
+                        <select class="bg-gray-50 border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-pink-500 focus:border-pink-500 block p-2.5">
+                            <option>English</option>
+                            <option>Hindi</option>
+                            <option>Spanish</option>
+                        </select>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Two-Factor Authentication</h4>
+                            <p class="text-sm text-gray-500">Add an extra layer of security</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-600"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Appearance -->
+                <div id="appearance" class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-800 mb-6 pb-2 border-b border-gray-100 flex items-center gap-2">
+                        <i class="fas fa-paint-brush text-pink-500"></i> Appearance
+                    </h3>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Dark Mode</h4>
+                            <p class="text-sm text-gray-500">Switch between light and dark themes</p>
+                        </div>
+                        <button onclick="toggleDarkMode()" id="darkModeBtn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-bold text-sm transition hover:bg-gray-300">
+                            🌙 Enable Dark Mode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div id="notifications" class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-800 mb-6 pb-2 border-b border-gray-100 flex items-center gap-2">
+                        <i class="fas fa-bell text-pink-500"></i> Notifications
+                    </h3>
+                    
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Email Notifications</h4>
+                            <p class="text-sm text-gray-500">Receive emails about new jobs and connections</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-600"></div>
+                        </label>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Job Alerts</h4>
+                            <p class="text-sm text-gray-500">Get notified when new jobs are posted</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-600"></div>
+                        </label>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Chat Messages</h4>
+                            <p class="text-sm text-gray-500">Receive notifications for new messages</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-600"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Privacy -->
+                <div id="privacy" class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-800 mb-6 pb-2 border-b border-gray-100 flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-pink-500"></i> Privacy & Security
+                    </h3>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-gray-700">Profile Visibility</h4>
+                            <p class="text-sm text-gray-500">Make your profile visible to alumni</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-600"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Help & Support -->
+                <div id="help" class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-800 mb-6 pb-2 border-b border-gray-100 flex items-center gap-2">
+                        <i class="fas fa-question-circle text-pink-500"></i> Help & Support
+                    </h3>
+                    <div class="space-y-4">
+                        <a href="#" class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-pink-50 transition group no-underline">
+                            <span class="font-semibold text-gray-700 group-hover:text-pink-600">FAQs</span>
+                            <i class="fas fa-chevron-right text-gray-400 group-hover:text-pink-500"></i>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-pink-50 transition group no-underline">
+                            <span class="font-semibold text-gray-700 group-hover:text-pink-600">Contact Support</span>
+                            <i class="fas fa-chevron-right text-gray-400 group-hover:text-pink-500"></i>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-pink-50 transition group no-underline">
+                            <span class="font-semibold text-gray-700 group-hover:text-pink-600">Terms & Conditions</span>
+                            <i class="fas fa-chevron-right text-gray-400 group-hover:text-pink-500"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div id="danger" class="bg-red-50 border border-red-200 rounded-xl shadow-md p-6">
+                    <h3 class="text-lg font-bold text-red-600 mb-4 border-b border-red-200 pb-2 flex items-center gap-2">
+                        <i class="fas fa-exclamation-triangle"></i> Danger Zone
+                    </h3>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-red-700">Delete Account</h4>
+                            <p class="text-sm text-red-500">Permanently remove your account and data</p>
+                        </div>
+                        <button onclick="deleteAccount()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg font-bold text-sm transition shadow-md">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-6 rounded-xl shadow-2xl w-96">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Change Password</h3>
+            
+            <label class="block text-sm font-bold text-gray-700 mb-1">New Password</label>
+            <input type="password" id="newPassword" class="w-full p-2 border rounded-lg mb-4" placeholder="Enter new password">
+            
+            <div class="flex justify-end gap-2">
+                <button onclick="closeChangePasswordModal()" class="px-4 py-2 bg-gray-300 rounded-lg font-bold">Cancel</button>
+                <button onclick="submitChangePassword()" class="px-4 py-2 bg-pink-600 text-white rounded-lg font-bold hover:bg-pink-700">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Standard Footer -->
+    <footer class="bg-gray-900 text-white py-10 border-t-4 border-pink-600 relative z-20 mt-10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between gap-8">
+        
+        <!-- Brand / About -->
+        <div class="mb-6 md:mb-0 max-w-sm text-left">
+            <h3 class="text-2xl font-bold text-pink-500 mb-4">ALUMNI PLATFORM</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+            Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="text-left">
+            <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Quick Links</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="/" class="hover:text-pink-500 transition no-underline text-gray-400">Home</a></li>
+            <li><a href="/dashboard" class="hover:text-pink-500 transition no-underline text-gray-400">Dashboard</a></li>
+            <li><a href="/jobs" class="hover:text-pink-500 transition no-underline text-gray-400">Jobs & Internships</a></li>
+            <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Alumni Profiles</a></li>
+            <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Students Profile</a></li>
+            </ul>
+        </div>
+
+        <!-- Legal / Support -->
+        <div class="text-left">
+            <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Support</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Help Center</a></li>
+            <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Developer Info -->
+        <div class="text-right">
+            <div class="text-sm italic text-gray-500 mb-1">Designed & Developed by</div>
+            <div class="text-4xl text-pink-500" style="font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+            <div class="text-xs text-gray-600 mt-2">© 2026 Alumni Portal Project</div>
+        </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load user info
+        document.addEventListener("DOMContentLoaded", function() {
+            const email = sessionStorage.getItem('userEmail') || 'Guest';
+            document.getElementById('settings-email').innerText = email;
+            
+            // Check Dark Mode
+            if(localStorage.getItem('darkMode') === 'enabled'){
+                document.body.classList.add('bg-gray-900', 'text-white');
+                document.getElementById('darkModeBtn').innerText = "☀️ Disable Dark Mode";
+            }
+        });
+
+        function toggleDarkMode() {
+            const body = document.body;
+            const btn = document.getElementById('darkModeBtn');
+            if (body.classList.contains('bg-gray-900')) {
+                body.classList.remove('bg-gray-900', 'text-white');
+                body.classList.add('bg-gray-100');
+                localStorage.setItem('darkMode', 'disabled');
+                btn.innerText = "🌙 Enable Dark Mode";
+            } else {
+                body.classList.remove('bg-gray-100');
+                body.classList.add('bg-gray-900', 'text-white');
+                localStorage.setItem('darkMode', 'enabled');
+                btn.innerText = "☀️ Disable Dark Mode";
+            }
+        }
+
+        function openChangePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('hidden');
+            document.getElementById('passwordModal').classList.add('flex');
+        }
+
+        function closeChangePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+            document.getElementById('passwordModal').classList.remove('flex');
+        }
+
+        function submitChangePassword() {
+            const newPassword = document.getElementById('newPassword').value;
+            const email = sessionStorage.getItem('userEmail');
+
+            if (!newPassword) return alert("Please enter a new password");
+
+            fetch('/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, newPassword: newPassword })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if(data.success) closeChangePasswordModal();
+            });
+        }
+
+        function deleteAccount() {
+            if (confirm("Are you sure you want to delete your account? This action cannot be undone.")) {
+                // Try to get email from session
+                let email = sessionStorage.getItem('userEmail');
+                
+                // If not in session, ask user
+                if (!email) {
+                    email = prompt("Please enter your email address to confirm deletion:");
+                }
+                
+                if (!email) return;
+
+                fetch('/delete-account', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Account deleted successfully.");
+                        sessionStorage.clear();
+                        window.location.href = "/";
+                    } else {
+                        alert("Failed to delete account: " + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("An error occurred while deleting your account.");
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>

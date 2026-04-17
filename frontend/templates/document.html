@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fill Document</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    /* Star Background Animation */
+    @keyframes starMove {
+      from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+      to {background-position: 0 600px, 40px 660px, 130px 870px, 70px 700px;}
+    }
+    .doc-body {
+      background-color: #000 !important;
+      background-image: 
+          radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+          radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+          radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px),
+          radial-gradient(rgba(255,255,255,0.4), rgba(255,255,255,.1) 2px, transparent 3px) !important;
+      background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px !important;
+      background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+      animation: starMove 20s linear infinite !important;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .doc-container {
+      margin-top: 50px;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body class="doc-body">
+
+  <div class="doc-container">
+
+    <!-- Header row inside ground -->
+    <div class="doc-header">
+      <span class="icon-btn" onclick="goBack()">←</span>
+      <h1 class="doc-title">Fill Your Details</h1>
+      <span class="icon-btn" onclick="closePage()">✕</span>
+    </div>
+
+    <p class="doc-subtitle">Please provide accurate information</p>
+
+    <form class="doc-form">
+
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your full name" required>
+
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Enrollment Number</label>
+      <input type="text" placeholder="Enter enrollment number" required>
+
+      <label>Select Role</label>
+      <select required>
+        <option value="">Choose role</option>
+        <option>Student</option>
+        <option>Alumni</option>
+      </select>
+
+      <label>Department</label>
+      <input type="text" placeholder="Enter department name" required>
+
+      <label>Upload Your Image</label>
+      <input type="file" accept="image/*" required>
+
+      <p class="doc-subtitle">You will be redirected to the dashboard automatically.</p>
+
+      <button type="button" onclick="goToDashboard()">
+        CONTINUE TO DASHBOARD
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- Standard Footer (Inline Styles for Non-Tailwind Page) -->
+  <footer style="background-color: #111827; color: white; padding: 2.5rem 0; border-top: 4px solid #db2777; position: relative; z-index: 20; margin-top: auto; font-family: 'Segoe UI', sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+      
+      <!-- Brand -->
+      <div style="flex: 1 1 300px; text-align: left;">
+        <h3 style="font-size: 1.5rem; font-weight: bold; color: #ec4899; margin-bottom: 1rem;">ALUMNI PLATFORM</h3>
+        <p style="color: #9ca3af; font-size: 0.875rem; line-height: 1.6;">
+          Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div style="flex: 1 1 150px; text-align: left;">
+        <h4 style="font-size: 1.125rem; font-weight: bold; color: white; margin-bottom: 1rem; border-bottom: 2px solid #db2777; display: inline-block; padding-bottom: 4px;">Quick Links</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: #9ca3af;">
+          <li style="margin-bottom: 0.5rem;"><a href="/" style="color: #9ca3af; text-decoration: none;">Home</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/dashboard" style="color: #9ca3af; text-decoration: none;">Dashboard</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/jobs" style="color: #9ca3af; text-decoration: none;">Jobs & Internships</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="/profile-view" style="color: #9ca3af; text-decoration: none;">Alumni Profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div style="flex: 1 1 150px; text-align: left;">
+        <h4 style="font-size: 1.125rem; font-weight: bold; color: white; margin-bottom: 1rem; border-bottom: 2px solid #db2777; display: inline-block; padding-bottom: 4px;">Support</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: #9ca3af;">
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Help Center</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Privacy Policy</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Terms of Service</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Developer -->
+      <div style="flex: 1 1 200px; text-align: right;">
+        <div style="font-size: 0.875rem; font-style: italic; color: #6b7280; margin-bottom: 0.25rem;">Designed & Developed by</div>
+        <div style="font-size: 2.25rem; color: #ec4899; font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+        <div style="font-size: 0.75rem; color: #4b5563; margin-top: 0.5rem;">© 2026 Alumni Portal Project</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function closePage() {
+      window.location.href = "/";
+    }
+
+    function goToDashboard() {
+      window.location.href = "/dashboard";
+    }
+
+    // Redirect to dashboard automatically after 3 seconds
+    // setTimeout(goToDashboard, 3000); // Removed auto redirect so user can fill form
+  </script>
+
+</body>
+</html>

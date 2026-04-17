@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alumni Student Profiles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    /* Star Background Animation */
+    @keyframes starMove {
+      from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+      to {background-position: 0 600px, 40px 660px, 130px 870px, 70px 700px;}
+    }
+    body {
+      background-color: #000;
+      background-image: 
+          radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+          radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+          radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px),
+          radial-gradient(rgba(255,255,255,0.4), rgba(255,255,255,.1) 2px, transparent 3px);
+      background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+      background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+      animation: starMove 20s linear infinite;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+  <button class="fixed top-2.5 left-2.5 bg-pink-600 text-white w-10 h-10 rounded-full text-2xl flex items-center justify-center cursor-pointer z-50 border-none" onclick="toggleTopBar()">☰</button>
+  <div class="top-bar fixed top-0 right-0 w-full p-3 bg-white shadow-md z-40 hidden">
+    <div class="flex justify-end gap-3">
+      <a href="/dashboard" class="bg-pink-600 text-white border-none py-1 px-3 rounded-md cursor-pointer text-xs no-underline">Dashboard</a>
+      <a href="/register" class="bg-pink-600 text-white border-none py-1 px-3 rounded-md cursor-pointer text-xs no-underline">Create Account</a>
+      <button class="bg-blue-500 text-white border-none py-1 px-3 rounded-md cursor-pointer text-xs" onclick="window.location.href='/profile-view'">
+        👤 Check Alumni Profiles
+      </button>
+      <select id="language-switcher" onchange="changeLanguage()" class="py-1 px-2 border border-gray-300 rounded-md bg-white text-xs">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+      </select>
+      <button onclick="logout()" class="bg-pink-600 text-white border-none py-1 px-3 rounded-md cursor-pointer text-xs no-underline">Logout</button>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto my-5 p-5 flex-grow w-full">
+    <h1 id="pageTitle" class="text-center mb-8 text-3xl font-bold text-white">Alumni Student Profiles</h1>
+    
+    <div class="bg-white p-5 rounded-lg mb-5 shadow-md">
+      <input type="text" id="searchInput" placeholder="Search by name, email, domain, skills..." onkeyup="searchProfiles()" class="w-full p-3 text-base border-2 border-gray-300 rounded-lg">
+    </div>
+
+    <div id="profilesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Profiles will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Standard Footer -->
+  <footer class="bg-gray-900 text-white py-10 border-t-4 border-pink-600 relative z-20 mt-10">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between gap-8">
+      
+      <!-- Brand / About -->
+      <div class="mb-6 md:mb-0 max-w-sm text-left">
+        <h3 class="text-2xl font-bold text-pink-500 mb-4">ALUMNI PLATFORM</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/" class="hover:text-pink-500 transition no-underline text-gray-400">Home</a></li>
+          <li><a href="/dashboard" class="hover:text-pink-500 transition no-underline text-gray-400">Dashboard</a></li>
+          <li><a href="/jobs" class="hover:text-pink-500 transition no-underline text-gray-400">Jobs & Internships</a></li>
+          <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Alumni Profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal / Support -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Support</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Help Center</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Developer Info -->
+      <div class="text-right">
+        <div class="text-sm italic text-gray-500 mb-1">Designed & Developed by</div>
+        <div class="text-4xl text-pink-500" style="font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+        <div class="text-xs text-gray-600 mt-2">© 2026 Alumni Portal Project</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let allProfiles = [];
+
+    function loadProfiles() {
+      fetch("/get-all-profiles")
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            allProfiles = data.profiles || [];
+            displayProfiles(allProfiles);
+          } else {
+            document.getElementById("profilesContainer").innerHTML = 
+              '<div class="text-center p-10 text-gray-500 col-span-full">No profiles found. <a href="/register" class="text-blue-500">Create your account</a> to get started!</div>';
+          }
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          document.getElementById("profilesContainer").innerHTML = 
+            '<div class="text-center p-10 text-gray-500 col-span-full">Error loading profiles. Please try again later.</div>';
+        });
+    }
+
+    function displayProfiles(profiles) {
+      const container = document.getElementById("profilesContainer");
+      if (profiles.length === 0) {
+        container.innerHTML = '<div class="text-center p-10 text-gray-500 col-span-full">No profiles match your search.</div>';
+        return;
+      }
+
+      container.innerHTML = profiles.map(profile => {
+        const name = profile.Name || profile.fullName || "Unknown";
+        const email = profile.Email || profile.email || "";
+        const domain = profile.Domain || profile.developerType || "Not specified";
+        const company = profile.Company || profile.company || "Not specified";
+        const skills = profile.Skills || profile.skills || [];
+        const batch = profile.Batch || profile.batch || "";
+        const about = profile.About || profile.about || "";
+        const avatar = profile.profilePhoto || "";
+        
+        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        const skillsArray = Array.isArray(skills) ? skills : (typeof skills === 'string' ? skills.split(',') : []);
+
+        return `
+          <div class="bg-white rounded-lg p-6 shadow-md transition-transform transform hover:-translate-y-1 hover:shadow-xl cursor-pointer flex flex-col items-center text-center" onclick="viewProfile('${email}')">
+            
+            <!-- Image Ground/Container -->
+            <div class="mb-4 p-1 rounded-full bg-pink-50 border-4 border-pink-600 shadow-lg">
+              ${avatar ? 
+                `<img src="${avatar}" class="w-32 h-32 rounded-full bg-white object-cover border-2 border-white">` :
+                `<div class="w-32 h-32 rounded-full bg-gradient-to-r from-purple-500 to-indigo-600 flex items-center justify-center text-white text-4xl font-bold border-2 border-white">${initials}</div>`
+              }
+            </div>
+
+            <div class="mb-4">
+              <h3 class="m-0 text-gray-800 text-xl font-bold">${name}</h3>
+              <p class="m-0 text-pink-600 font-medium">${domain}</p>
+            </div>
+
+            <div class="w-full mt-2 pt-4 border-t border-gray-200 text-left">
+              ${company !== "Not specified" ? `<div class="my-2 text-sm"><strong>Company:</strong> ${company}</div>` : ''}
+              ${batch ? `<div class="my-2 text-sm"><strong>Batch:</strong> ${batch}</div>` : ''}
+              ${about ? `<div class="my-2 text-sm"><strong>About:</strong> ${about.substring(0, 100)}${about.length > 100 ? '...' : ''}</div>` : ''}
+              ${skillsArray.length > 0 ? `
+                <div class="my-2 text-sm">
+                  <strong>Skills:</strong>
+                  <div class="flex flex-wrap gap-2 mt-2">
+                    ${skillsArray.slice(0, 5).map(skill => `<span class="bg-gray-200 py-1 px-3 rounded-full text-xs text-gray-700">${skill.trim()}</span>`).join('')}
+                    ${skillsArray.length > 5 ? `<span class="bg-gray-200 py-1 px-3 rounded-full text-xs text-gray-700">+${skillsArray.length - 5} more</span>` : ''}
+                  </div>
+                </div>
+              ` : ''}
+              <div class="my-2 text-sm"><strong>Email:</strong> ${email}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function searchProfiles() {
+      const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+      if (!searchTerm) {
+        displayProfiles(allProfiles);
+        return;
+      }
+
+      const filtered = allProfiles.filter(profile => {
+        const name = (profile.Name || profile.fullName || "").toLowerCase();
+        const email = (profile.Email || profile.email || "").toLowerCase();
+        const domain = (profile.Domain || profile.developerType || "").toLowerCase();
+        const skills = Array.isArray(profile.Skills || profile.skills) 
+          ? (profile.Skills || profile.skills).join(' ').toLowerCase()
+          : (profile.Skills || profile.skills || "").toLowerCase();
+        const company = (profile.Company || profile.company || "").toLowerCase();
+
+        return name.includes(searchTerm) || 
+               email.includes(searchTerm) || 
+               domain.includes(searchTerm) || 
+               skills.includes(searchTerm) ||
+               company.includes(searchTerm);
+      });
+
+      displayProfiles(filtered);
+    }
+
+    function viewProfile(email) {
+      window.location.href = `/profile-detail?email=${encodeURIComponent(email)}`;
+    }
+
+    function changeLanguage() {
+      const lang = document.getElementById("language-switcher").value;
+      localStorage.setItem('selectedLanguage', lang);
+      if (lang === 'hi') {
+        document.getElementById("pageTitle").innerText = "Alumni Student Profiles";
+        document.getElementById("searchInput").placeholder = "Name, email, domain, skills से search करें...";
+      } else {
+        document.getElementById("pageTitle").innerText = "Alumni Student Profiles";
+        document.getElementById("searchInput").placeholder = "Search by name, email, domain, skills...";
+      }
+    }
+
+    // Load profiles on page load
+    document.addEventListener("DOMContentLoaded", function() {
+      const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+      document.getElementById("language-switcher").value = savedLang;
+      changeLanguage();
+      loadProfiles();
+    });
+
+    function toggleTopBar() {
+      document.querySelector('.top-bar').classList.toggle('hidden');
+    }
+
+    function logout() {
+      if (confirm("Are you sure you want to logout?")) {
+        sessionStorage.removeItem('isLoggedIn');
+        sessionStorage.removeItem('userEmail');
+        window.location.href = "/";
+      }
+    }
+
+    // Ensure browser back from this page goes to dashboard.
+    // This helps users who want one-step back navigation from Alumni Profiles.
+    function handleBackToDashboard() {
+      // Push a fake history entry so back always triggers popstate.
+      window.history.pushState({page: 'profile-view'}, '', window.location.href);
+      window.addEventListener('popstate', function (event) {
+        window.location.href = '/dashboard';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+      document.getElementById("language-switcher").value = savedLang;
+      changeLanguage();
+      loadProfiles();
+      handleBackToDashboard();
+    });
+  </script>
+</body>
+</html>

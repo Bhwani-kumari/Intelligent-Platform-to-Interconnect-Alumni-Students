@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for eye icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    /* Fix for language dropdown options visibility */
+    select option {
+      color: black;
+      background-color: white;
+    }
+    
+    /* 3D Text Effect */
+    .text-3d {
+      text-shadow: 
+        0 1px 0 #ccc,
+        0 2px 0 #c9c9c9,
+        0 3px 0 #bbb,
+        0 4px 0 #b9b9b9,
+        0 5px 0 #aaa,
+        0 6px 1px rgba(0,0,0,.1),
+        0 0 5px rgba(0,0,0,.1),
+        0 1px 3px rgba(0,0,0,.3),
+        0 3px 5px rgba(0,0,0,.2),
+        0 5px 10px rgba(0,0,0,.25),
+        0 10px 10px rgba(0,0,0,.2),
+        0 20px 20px rgba(0,0,0,.15);
+    }
+  </style>
+</head>
+
+<body class="bg-cover bg-no-repeat font-sans" style="background-image: url(/static/images/images/login.jpg); background-position: center 0px;">
+  <div class="absolute top-2.5 right-2.5 flex justify-end items-center gap-4 z-50">
+    <select id="language-switcher" onchange="changeLanguage()" class="h-12 bg-pink-600 text-white border-none px-6 rounded-lg cursor-pointer text-base font-bold shadow-lg hover:bg-pink-700 transition duration-300 focus:outline-none">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="es">Spanish</option>
+      <option value="fr">French</option>
+      <option value="de">German</option>
+      <option value="zh">Chinese</option>
+      <option value="ja">Japanese</option>
+      <option value="ko">Korean</option>
+      <option value="ar">Arabic</option>
+      <option value="ru">Russian</option>
+    </select>
+    <button onclick="logout()" class="h-12 bg-pink-600 text-white border-none px-6 rounded-lg cursor-pointer text-base font-bold no-underline shadow-lg hover:bg-pink-700 transition duration-300">Logout</button>
+  </div>
+
+  <div class="min-h-screen flex flex-row justify-between items-center relative z-10 px-10 md:px-20">
+    <!-- Left Side: Project Title -->
+    <div class="text-left max-w-2xl">
+      <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-widest drop-shadow-xl leading-tight" style="font-family: 'Segoe UI', sans-serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">
+        INTELLIGENT ALUMNI <br> STUDENT PLATFORM
+      </h1>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="bg-white bg-opacity-95 w-96 p-8 rounded-2xl shadow-2xl animate-[fadeIn_0.3s_ease-out]">
+      <!-- Toggle Buttons -->
+      <div class="flex justify-center gap-8 mb-6 border-b border-gray-200 pb-2">
+        <button id="btn-show-login" onclick="showLoginForm()" class="text-pink-600 font-bold border-b-2 border-pink-600 pb-1 transition text-lg">Login</button>
+        <button id="btn-show-register" onclick="showRegisterForm()" class="text-gray-500 font-bold hover:text-pink-600 transition pb-1 text-lg">Registration</button>
+      </div>
+
+      <!-- Login Section -->
+      <div id="login-section">
+        <h2 class="m-0 text-pink-600 text-2xl font-bold mb-2" data-translate="signIn">Sign In</h2>
+        <p class="text-sm text-gray-500 mb-6" data-translate="accessYourAccountSecurely">Access your account securely</p>
+
+        <!-- Email -->
+        <input type="email" id="email" placeholder="Enter your email address" class="w-full p-3 my-2 rounded-lg border border-gray-300">
+
+        <!-- Password with icon -->
+        <div class="relative">
+          <input type="password" id="password" placeholder="Enter your password" class="w-full p-3 my-2 rounded-lg border border-gray-300">
+          <i class="fa-solid fa-eye absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500" id="togglePassword" onclick="togglePassword()"></i>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <p class="text-right text-sm mt-2"><a href="#" onclick="openForgotPasswordModal()" class="text-pink-600 hover:underline">Forgot Password?</a></p>
+
+        <button onclick="login()" data-translate="signInButton" class="w-full p-3 mt-6 border-none rounded-full font-bold cursor-pointer bg-pink-600 text-white hover:bg-pink-500 shadow-lg transition transform hover:scale-105">SIGN IN</button>
+      </div>
+
+      <!-- Register Section -->
+      <div id="register-section" class="hidden">
+        <h2 class="m-0 text-pink-600 text-2xl font-bold mb-2">Registration</h2>
+        <p class="text-sm text-gray-500 mb-4">Fill your details to register</p>
+        
+        <input type="text" id="reg-name" placeholder="Student Name" class="w-full p-3 my-2 rounded-lg border border-gray-300">
+        <input type="text" id="reg-no" placeholder="Registration Number" class="w-full p-3 my-2 rounded-lg border border-gray-300">
+        <input type="date" id="reg-dob" placeholder="Date of Birth" class="w-full p-3 my-2 rounded-lg border border-gray-300 text-gray-500">
+        <select id="reg-year" class="w-full p-3 my-2 rounded-lg border border-gray-300 text-gray-500 bg-white">
+          <option value="">Select Year</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+          <option value="4th Year">4th Year</option>
+        </select>
+        <input type="email" id="reg-email" placeholder="Gmail Address" class="w-full p-3 my-2 rounded-lg border border-gray-300">
+        <input type="password" id="reg-password" placeholder="Create Password" class="w-full p-3 my-2 rounded-lg border border-gray-300">
+        <input type="password" id="reg-confirm-password" placeholder="Confirm Password" class="w-full p-3 my-2 rounded-lg border border-gray-300">
+
+        <button onclick="registerUser()" class="w-full p-3 mt-4 border-none rounded-full font-bold cursor-pointer bg-pink-600 text-white hover:bg-pink-500 shadow-lg transition transform hover:scale-105">REGISTER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Modal -->
+  <div id="document-modal" class="fixed z-20 left-0 top-0 w-full h-full overflow-auto bg-black bg-opacity-40" style="display: none;">
+    <div class="bg-white my-36 mx-auto p-5 border border-gray-400 w-4/5 max-w-lg rounded-lg relative">
+      <span class="text-gray-400 float-right text-3xl font-bold cursor-pointer hover:text-black focus:text-black" onclick="closeDocumentModal()">&times;</span>
+      <h2 data-translate="logFile">Log File</h2>
+      <form id="log-file-form">
+        <textarea name="about" placeholder="Enter your details or log content here..." class="w-full p-3 my-2.5 rounded-lg border border-gray-300"></textarea>
+        <button type="submit" data-translate="submit" class="w-full p-3 mt-2.5 border-none rounded-full font-bold cursor-pointer bg-pink-600 text-white">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logout Modal -->
+  <div id="logout-modal" class="fixed z-20 left-0 top-0 w-full h-full overflow-auto bg-black bg-opacity-40" style="display: none;">
+    <div class="bg-white my-36 mx-auto p-5 border border-gray-400 w-4/5 max-w-lg rounded-lg relative">
+      <span class="text-gray-400 float-right text-3xl font-bold cursor-pointer hover:text-black focus:text-black" onclick="closeLogoutModal()">&times;</span>
+      <h2 data-translate="logout">Logout</h2>
+      <p data-translate="areYouSureYouWantToLogout">Are you sure you want to logout?</p>
+      <button onclick="logout()" data-translate="logout" class="w-full p-3 mt-2.5 border-none rounded-full font-bold cursor-pointer bg-pink-600 text-white">Logout</button>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-password-modal-overlay" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden flex items-center justify-center backdrop-blur-sm" onclick="if(event.target === this) closeForgotPasswordModal()">
+    <div class="bg-white bg-opacity-95 w-96 p-6 mx-auto rounded-2xl shadow-2xl relative animate-[fadeIn_0.3s_ease-out]">
+      <span class="absolute top-3 right-4 text-3xl cursor-pointer text-gray-500 hover:text-pink-600 transition" onclick="closeForgotPasswordModal()">&times;</span>
+      
+      <h2 class="m-0 text-pink-600 mb-4">Reset Password</h2>
+      
+      <div id="fp-step-1">
+          <p class="text-sm text-gray-500 mb-3">Enter your email to receive an OTP.</p>
+          <input type="email" id="fp-email" placeholder="Enter your email address" class="w-full p-2.5 my-2 rounded-lg border border-gray-300">
+          <button onclick="sendForgotPasswordOTP()" class="w-full p-2.5 mt-4 border-none rounded-full font-bold cursor-pointer bg-pink-600 text-white hover:bg-pink-500">Send OTP</button>
+      </div>
+
+      <div id="fp-step-2" class="hidden">
+          <p class="text-sm text-gray-500 mb-3">Enter OTP and your new password.</p>
+          <input type="text" id="fp-otp" placeholder="Enter OTP" class="w-full p-2.5 my-2 rounded-lg border border-gray-300 text-center tracking-widest">
+          <input type="password" id="fp-new-password" placeholder="New Password" class="w-full p-2.5 my-2 rounded-lg border border-gray-300">
+          <button onclick="verifyAndResetPassword()" class="w-full p-2.5 mt-4 border-none rounded-full font-bold cursor-pointer bg-pink-600 text-white hover:bg-pink-500">Reset Password</button>
+      </div>
+      
+      <p id="fp-status" class="text-center text-sm mt-3 text-gray-600"></p>
+      <p class="text-center text-sm mt-4"><a href="#" onclick="closeForgotPasswordModal(); openLoginModal();" class="text-pink-600 hover:underline">Back to Login</a></p>
+    </div>
+  </div>
+
+  <!-- Standard Footer -->
+  <footer class="bg-gray-900 text-white py-10 border-t-4 border-pink-600 relative z-20 mt-10">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between gap-8">
+      
+      <!-- Brand / About -->
+      <div class="mb-6 md:mb-0 max-w-sm text-left">
+        <h3 class="text-2xl font-bold text-pink-500 mb-4">ALUMNI PLATFORM</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Connecting students and alumni for a brighter future. Bridging the gap between academic learning and industry requirements.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="/" class="hover:text-pink-500 transition no-underline text-gray-400">Home</a></li>
+          <li><a href="/dashboard" class="hover:text-pink-500 transition no-underline text-gray-400">Dashboard</a></li>
+          <li><a href="/jobs" class="hover:text-pink-500 transition no-underline text-gray-400">Jobs & Internships</a></li>
+          <li><a href="/profile-view" class="hover:text-pink-500 transition no-underline text-gray-400">Alumni Profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal / Support -->
+      <div class="text-left">
+        <h4 class="text-lg font-bold text-white mb-4 border-b-2 border-pink-600 inline-block pb-1">Support</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Help Center</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-pink-500 transition no-underline text-gray-400">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Developer Info -->
+      <div class="text-right">
+        <div class="text-sm italic text-gray-500 mb-1">Designed & Developed by</div>
+        <div class="text-4xl text-pink-500" style="font-family: 'Great Vibes', cursive;">Bhwani Kumari</div>
+        <div class="text-xs text-gray-600 mt-2">© 2026 Alumni Portal Project</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/script.js"></script>
+  <script>
+    function openForgotPasswordModal() {
+      document.getElementById('forgot-password-modal-overlay').classList.remove('hidden');
+      document.getElementById('fp-step-1').classList.remove('hidden');
+      document.getElementById('fp-step-2').classList.add('hidden');
+      document.getElementById('fp-email').value = '';
+      document.getElementById('fp-otp').value = '';
+      document.getElementById('fp-new-password').value = '';
+      document.getElementById('fp-status').innerText = '';
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgot-password-modal-overlay').classList.add('hidden');
+    }
+
+    function sendForgotPasswordOTP() {
+      const email = document.getElementById('fp-email').value;
+      const status = document.getElementById('fp-status');
+      
+      if (!email) {
+          status.innerText = "Please enter your email.";
+          status.style.color = "red";
+          return;
+      }
+      
+      status.innerText = "Sending OTP...";
+      status.style.color = "blue";
+      
+      fetch("/send-otp", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({email: email})
+      })
+      .then(res => res.json())
+      .then(data => {
+          if(data.success){
+              status.innerText = data.message;
+              status.style.color = "green";
+              document.getElementById('fp-step-1').classList.add('hidden');
+              document.getElementById('fp-step-2').classList.remove('hidden');
+          } else {
+              status.innerText = data.message;
+              status.style.color = "red";
+          }
+      })
+      .catch(err => {
+          status.innerText = "Error sending OTP.";
+          status.style.color = "red";
+      });
+    }
+
+    function verifyAndResetPassword() {
+      const email = document.getElementById('fp-email').value;
+      const otp = document.getElementById('fp-otp').value;
+      const newPassword = document.getElementById('fp-new-password').value;
+      const status = document.getElementById('fp-status');
+      
+      if (!otp || !newPassword) {
+          status.innerText = "Please enter OTP and new password.";
+          status.style.color = "red";
+          return;
+      }
+      
+      status.innerText = "Verifying...";
+      status.style.color = "blue";
+      
+      // First verify OTP
+      fetch("/verify-otp", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({email: email, otp: otp})
+      })
+      .then(res => res.json())
+      .then(data => {
+          if(data.success){
+              // OTP verified, now reset password
+              status.innerText = "OTP Verified. Resetting password...";
+              
+              fetch("/reset-password", {
+                  method: "POST",
+                  headers: {"Content-Type": "application/json"},
+                  body: JSON.stringify({email: email, new_password: newPassword})
+              })
+              .then(res => res.json())
+              .then(resetData => {
+                  if(resetData.success){
+                      status.innerText = "Password reset successful! Redirecting to login...";
+                      status.style.color = "green";
+                      setTimeout(() => {
+                          closeForgotPasswordModal();
+                          // No need to open login modal, form is always visible
+                      }, 2000);
+                  } else {
+                      status.innerText = resetData.message;
+                      status.style.color = "red";
+                  }
+              });
+          } else {
+              status.innerText = "Invalid OTP.";
+              status.style.color = "red";
+          }
+      })
+      .catch(err => {
+          status.innerText = "Error processing request.";
+          status.style.color = "red";
+      });
+    }
+  </script>
+</body>
+</html>
